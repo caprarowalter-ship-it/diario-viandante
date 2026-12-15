@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diario Viandante — Vette, Tracce GPS e Strade 4x4</title>
+  <meta name="description" content="Diario interattivo e mappa personale di undici anni di avventure tra 4x4, bici, alpinismo, trekking, trail running e nuove mete da esplorare." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4b3a'/%3E%3Cpolygon points='4,24 12,10 18,19 22,13 28,24' fill='none' stroke='%23f8f6f0' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='8' r='2.5' fill='%23c45b28'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 18 9 7 14 14 17 10 21 18 3 18"></polygon>
+            <circle cx="17.5" cy="5.5" r="2"></circle>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-name" id="siteTitleHeading">Diario Viandante</p>
+          <p class="brand-sub" id="siteSubtitle">Vette, tracce e strade · 4x4, bici, alpinismo, trail e viaggi</p>
+        </div>
+      </div>
+
+      <nav class="header-nav" role="tablist" aria-label="Sezioni del diario">
+        <button id="tabMap" class="nav-tab" role="tab" aria-selected="true" aria-controls="viewMap" data-view="map">Mappa</button>
+        <button id="tabDiary" class="nav-tab" role="tab" aria-selected="false" aria-controls="viewDiary" data-view="diary">Diario</button>
+        <button id="tabStories" class="nav-tab" role="tab" aria-selected="false" aria-controls="viewStories" data-view="stories">Racconti</button>
+        <button id="tabPeaks" class="nav-tab" role="tab" aria-selected="false" aria-controls="viewPeaks" data-view="peaks">Vette &amp; Vie</button>
+        <button id="tabPlanner" class="nav-tab" role="tab" aria-selected="false" aria-controls="viewPlanner" data-view="planner">Dove Andare <span>(<span id="wishCountTab">0</span>)</span></button>
+        <button id="tabStats" class="nav-tab" role="tab" aria-selected="false" aria-controls="viewStats" data-view="stats">La Mia Storia</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btnPublicPreview" class="btn btn-sm" type="button" aria-pressed="false" title="Simula cosa vedono i visitatori con Privacy Zone attiva">Anteprima Pubblica</button>
+        <button id="btnOpenImport" class="btn" type="button">Importa</button>
+        <button id="btnAddNew" class="btn btn-primary" type="button">+ Nuova uscita</button>
+        <button id="btnSettings" class="btn" type="button">Backup &amp; Profilo</button>
+        <button id="btnThemeToggle" class="btn btn-icon" type="button" aria-label="Cambia tema chiaro o scuro" title="Cambia tema">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="publicPrivacyBanner" class="public-privacy-banner" hidden>
+    <span id="publicPrivacyBannerText">Anteprima Pubblica attiva · Privacy Zone casa (2 km) applicata · Uscite private nascoste</span>
+    <button id="btnExitPublicPreview" class="btn btn-sm" type="button">Torna alla vista personale</button>
+  </div>
+
+  <main class="app-main">
+    <!-- View 1: Map & Diary -->
+    <section id="viewMap" class="view-section" role="tabpanel" aria-labelledby="tabMap">
+      <!-- Editorial Expedition Hero -->
+      <section class="expedition-hero" aria-label="Riepilogo della mia storia outdoor">
+        <div class="hero-inner">
+          <div>
+            <p class="hero-kicker" id="heroKicker">Diario Outdoor · Dal 2015 ad oggi</p>
+            <h1 class="hero-title" id="heroTitle">Ogni vetta, ogni sterrato, ogni strada.</h1>
+            <p class="hero-lead" id="heroLead">
+              Tutte le mie tracce GPS tra Alpi, Appennini e sentieri di casa, pronte ad accogliere i viaggi in Dacia Duster 4x4, le foto e le prossime spedizioni.
+            </p>
+            <div class="hero-actions">
+              <button class="hero-btn" data-region="alps" type="button">Alpi &amp; 4.000 m</button>
+              <button class="hero-btn" data-region="abruzzo" type="button">Appennino &amp; Abruzzo</button>
+              <button class="hero-btn" data-region="mainarde" type="button">Mainarde &amp; Lazio</button>
+              <button class="hero-btn" id="btnHeroGpsOnly" type="button">Mostra solo tracce GPS</button>
+              <button class="hero-btn hero-btn-warm" id="btnHeroPick4x4" type="button">+ Segna giro 4x4 sulla mappa</button>
+            </div>
+          </div>
+
+          <div class="hero-metrics" id="heroMetrics" aria-label="Numeri chiave"></div>
+        </div>
+      </section>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-group" role="group" aria-label="Filtra per stato e anno">
+          <button class="chip" data-status="all" aria-pressed="true" type="button">Tutti</button>
+          <button class="chip" data-status="done" aria-pressed="false" type="button">Fatti</button>
+          <button class="chip" data-status="wishlist" aria-pressed="false" type="button">Da fare</button>
+          <button class="chip" id="chipTracksOnly" aria-pressed="false" type="button">Solo tracce complete</button>
+          <label for="yearFilter" class="visually-hidden">Filtra per anno</label>
+          <select id="yearFilter" class="btn btn-sm" aria-label="Filtra per anno">
+            <option value="all">Tutti gli anni</option>
+          </select>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filtra per attività">
+          <button class="chip" data-cat="all" aria-pressed="true" type="button">Tutte</button>
+          <button class="chip" data-cat="offroad" aria-pressed="false" type="button"><span class="chip-dot" style="background:var(--cat-offroad)"></span>4x4</button>
+          <button class="chip" data-cat="bici" aria-pressed="false" type="button"><span class="chip-dot" style="background:var(--cat-bici)"></span>Bici</button>
+          <button class="chip" data-cat="alpinismo" aria-pressed="false" type="button"><span class="chip-dot" style="background:var(--cat-alpinismo)"></span>Alpinismo</button>
+          <button class="chip" data-cat="trekking" aria-pressed="false" type="button"><span class="chip-dot" style="background:var(--cat-trekking)"></span>Trekking</button>
+          <button class="chip" data-cat="trail" aria-pressed="false" type="button"><span class="chip-dot" style="background:var(--cat-trail)"></span>Trail</button>
+          <button class="chip" data-cat="corsa" aria-pressed="false" type="button"><span class="chip-dot" style="background:var(--cat-corsa)"></span>Corsa</button>
+          <button class="chip" data-cat="gita" aria-pressed="false" type="button"><span class="chip-dot" style="background:var(--cat-gita)"></span>Gite</button>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Cerca cima, passo, paese, sport..." aria-label="Cerca nelle avventure" />
+        </div>
+      </div>
+
+      <!-- Interactive Map + Side Diary -->
+      <div class="atlas-grid">
+        <div class="map-panel">
+          <div class="map-toolbar">
+            <div class="map-presets">
+              <button class="btn btn-sm" data-preset="italy" type="button">Italia</button>
+              <button class="btn btn-sm" data-preset="alps" type="button">Alpi &amp; 4.000 m</button>
+              <button class="btn btn-sm" data-preset="abruzzo" type="button">Abruzzo &amp; Mainarde</button>
+              <button class="btn btn-sm" data-preset="europe" type="button">Europa</button>
+              <button class="btn btn-sm" data-preset="world" type="button">Mondo</button>
+              <button class="btn btn-sm" data-preset="fit" type="button">Adatta</button>
+            </div>
+            <div class="map-presets">
+              <button id="btnOpen3d" class="btn btn-sm btn-primary" type="button" title="Apri rilievo 3D e replay animato della salita">Vista 3D &amp; Replay</button>
+              <label for="mapLayerSelect" class="visually-hidden">Stile mappa</label>
+              <select id="mapLayerSelect" class="btn btn-sm" aria-label="Stile mappa">
+                <option value="vector">Mappa Vettoriale (Offline)</option>
+                <option value="maplibre3d">MapLibre 3D · Montagne Reali (Live)</option>
+                <option value="topo">OpenTopoMap (Montagna Live)</option>
+                <option value="osm">OpenStreetMap (Strade Live)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="mapStage" class="map-stage">
+            <canvas id="atlasCanvas" aria-label="Mappa interattiva dei viaggi e delle tracce GPS"></canvas>
+            <div id="maplibreStage" class="maplibre-stage" hidden aria-label="Mappa 3D topografica MapLibre"></div>
+            <div id="pickBanner" class="map-pick-banner" hidden>
+              <span>Clicca sulla mappa per posizionare il nuovo punto</span>
+              <button id="btnCancelPick" class="btn btn-sm" type="button" style="padding:2px 8px;">Annulla</button>
+            </div>
+            <div id="mapTooltip" class="map-tooltip" hidden></div>
+            <div class="map-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-solid" style="background:var(--cat-alpinismo)"></span> Alpinismo</span>
+              <span class="legend-item"><span class="legend-solid" style="background:var(--cat-bici)"></span> Bici</span>
+              <span class="legend-item"><span class="legend-solid" style="background:var(--cat-offroad)"></span> 4x4</span>
+              <span class="legend-item"><span class="legend-wish"></span> Da fare</span>
+            </div>
+            <div class="map-zoom-controls">
+              <button id="btnZoomIn" class="btn btn-icon" type="button" aria-label="Ingrandisci mappa" title="Zoom +">+</button>
+              <button id="btnZoomOut" class="btn btn-icon" type="button" aria-label="Riduci mappa" title="Zoom −">−</button>
+            </div>
+          </div>
+
+          <div class="map-attribution">
+            <span id="mapCoordsReadout">Trascina · Rotella per zoom · Clicca i cerchi numerati per esplorare la zona</span>
+            <span id="mapTileCredit">Cartografia vettoriale Natural Earth</span>
+          </div>
+        </div>
+
+        <aside class="list-panel" aria-label="Diario delle uscite">
+          <div class="list-header">
+            <h2 id="listHeading">Uscite (0)</h2>
+            <select id="sortSelect" class="btn btn-sm" aria-label="Ordina uscite">
+              <option value="date-desc">Più recenti</option>
+              <option value="alt-desc">Quota più alta</option>
+              <option value="elev-desc">Più dislivello D+</option>
+              <option value="km-desc">Più km</option>
+            </select>
+          </div>
+          <div id="adventureList" class="adventure-list"></div>
+        </aside>
+      </div>
+
+      <!-- Curated Highlights ("Le Mie Imprese") -->
+      <section class="highlights-section" aria-label="I miei record e le imprese più belle">
+        <div class="section-head">
+          <div>
+            <h2>Le Mie Imprese</h2>
+            <p>I record reali estratti dal tuo storico: clicca una scheda per volare subito sulla traccia GPS.</p>
+          </div>
+          <button id="btnPickOnMap" class="btn btn-sm btn-warm" type="button">+ Segna un giro 4x4 sulla mappa</button>
+        </div>
+        <div id="highlightsGrid" class="highlights-grid"></div>
+      </section>
+    </section>
+
+    <!-- View 2: Editorial Travel & Expedition Diary -->
+    <section id="viewDiary" class="view-section" role="tabpanel" aria-labelledby="tabDiary" hidden>
+      <div class="diary-head">
+        <div>
+          <h2>Diario di Bordo</h2>
+          <p id="diarySubtitle">I tuoi racconti illustrati, le vette sopra i 2.000 m, i giri 4x4 in Duster e le giornate da ricordare — organizzati mese per mese.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="btnWriteDiary" class="btn btn-primary" type="button">+ Scrivi pagina di diario</button>
+        </div>
+      </div>
+
+      <div class="diary-toolbar">
+        <div class="filter-group" role="group" aria-label="Mostra nel diario">
+          <button class="chip" data-diary-mode="highlights" aria-pressed="true" type="button">Imprese &amp; Racconti</button>
+          <button class="chip" data-diary-mode="stories" aria-pressed="false" type="button">Solo con racconto / foto</button>
+          <button class="chip" data-diary-mode="all" aria-pressed="false" type="button">Tutte le uscite</button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filtra diario">
+          <label for="diaryCatFilter" class="visually-hidden">Filtra diario per disciplina</label>
+          <select id="diaryCatFilter" class="btn btn-sm" aria-label="Disciplina diario">
+            <option value="all">Tutte le discipline</option>
+            <option value="offroad">Off-road 4x4</option>
+            <option value="alpinismo">Alpinismo / Scialpinismo</option>
+            <option value="bici">Bici</option>
+            <option value="trekking">Trekking</option>
+            <option value="trail">Trail running</option>
+            <option value="corsa">Corsa</option>
+            <option value="gita">Gite &amp; Viaggi</option>
+          </select>
+          <label for="diaryYearFilter" class="visually-hidden">Filtra diario per anno</label>
+          <select id="diaryYearFilter" class="btn btn-sm" aria-label="Anno diario">
+            <option value="all">Tutti gli anni</option>
+          </select>
+          <div class="search-wrap" style="min-width:190px; max-width:260px;">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="diarySearch" class="search-input" type="search" placeholder="Cerca nei ricordi..." aria-label="Cerca nel diario" />
+          </div>
+        </div>
+      </div>
+
+      <div id="diaryStream" class="diary-stream"></div>
+    </section>
+
+    <!-- View 2b: Scrollytelling Expeditions ("Racconti su Mappa & 3D") -->
+    <section id="viewStories" class="view-section" role="tabpanel" aria-labelledby="tabStories" hidden>
+      <div class="story-head">
+        <div>
+          <h2>Racconti su Mappa</h2>
+          <p id="storySubtitle">Scorri le tappe delle tue grandi spedizioni: la mappa a fianco vola automaticamente su ogni cima, disegna la traccia GPS e passa al rilievo 3D.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="btnStoryOpen3d" class="btn btn-sm btn-primary" type="button">Apri tappa in 3D a schermo intero</button>
+        </div>
+      </div>
+
+      <div id="storyPicker" class="story-picker" role="group" aria-label="Scegli spedizione"></div>
+
+      <div class="story-layout">
+        <div id="storyChapters" class="story-chapters"></div>
+
+        <aside id="storyStageCol" class="story-stage-col" aria-label="Mappa sincronizzata del racconto">
+          <div class="story-stage-bar">
+            <span id="storyStageTitle" class="story-stage-title">Spedizione</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btnStoryMode2d" class="chip" aria-pressed="false" type="button">Mappa 2D</button>
+              <button id="btnStoryMode3d" class="chip" aria-pressed="true" type="button">Rilievo 3D</button>
+              <button id="btnStoryPrev" class="btn btn-sm" type="button" aria-label="Tappa precedente">←</button>
+              <button id="btnStoryNext" class="btn btn-sm" type="button" aria-label="Tappa successiva">→</button>
+            </div>
+          </div>
+          <div class="story-canvas-wrap">
+            <canvas id="storyCanvas" aria-label="Mappa e profilo 3D sincronizzati col racconto"></canvas>
+            <div class="replay3d-overlay-hud">
+              <span id="storyHudBadge" class="replay3d-pill">Tappa 1</span>
+              <span id="storyHudElev" class="replay3d-pill">Trascina per ruotare in 3D</span>
+            </div>
+          </div>
+          <div class="story-hud">
+            <span id="storyHudStats">—</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button id="btnStoryPlay" class="btn btn-sm btn-primary" type="button">▶ Replay</button>
+              <button id="btnStoryFlyMain" class="btn btn-sm" type="button">Apri in Mappa</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- View 3: Recognized Summits & GPX Routes ("Vette & Vie") -->
+    <section id="viewPeaks" class="view-section" role="tabpanel" aria-labelledby="tabPeaks" hidden>
+      <div class="peaks-head">
+        <div>
+          <h2>Vette &amp; Vie Riconosciute</h2>
+          <p id="peaksSubtitle">Albo completo delle montagne visitate, delle cime raggiunte e delle vie, creste, ferrate e cascate di ghiaccio riconosciute direttamente dalle tue tracce GPS/FIT.</p>
+        </div>
+      </div>
+
+      <div id="peaksSummary" class="peaks-summary" aria-label="Riepilogo vette e vie"></div>
+
+      <div class="peaks-toolbar">
+        <div class="filter-group" role="group" aria-label="Filtra per massiccio o gruppo">
+          <button class="chip" data-peaks-group="all" aria-pressed="true" type="button">Tutti i gruppi</button>
+          <button class="chip" data-peaks-group="4000" aria-pressed="false" type="button">4.000 m</button>
+          <button class="chip" data-peaks-group="bianco" aria-pressed="false" type="button">Monte Bianco</button>
+          <button class="chip" data-peaks-group="alpi" aria-pressed="false" type="button">Alpi &amp; Svizzera</button>
+          <button class="chip" data-peaks-group="dolomiti" aria-pressed="false" type="button">Dolomiti &amp; Giulie</button>
+          <button class="chip" data-peaks-group="gransasso" aria-pressed="false" type="button">Gran Sasso</button>
+          <button class="chip" data-peaks-group="appennino" aria-pressed="false" type="button">Appennino &amp; Mainarde</button>
+          <button class="chip" data-peaks-group="ghiaccio" aria-pressed="false" type="button">Ghiaccio &amp; Roccia</button>
+        </div>
+
+        <div class="filter-group">
+          <button class="chip" id="chipPeaksGpxOnly" aria-pressed="false" type="button">Solo vie GPX complete</button>
+          <div class="search-wrap" style="min-width:190px; max-width:260px;">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="peaksSearch" class="search-input" type="search" placeholder="Cerca cima, via, ferrata, rifugio..." aria-label="Cerca nelle vette e vie" />
+          </div>
+        </div>
+      </div>
+
+      <div id="peaksCatalog" class="peaks-catalog"></div>
+    </section>
+
+    <!-- View 4: Wishlist & Expedition Planner -->
+    <section id="viewPlanner" class="view-section" role="tabpanel" aria-labelledby="tabPlanner" hidden>
+      <div class="section-head" style="margin-bottom: 14px;">
+        <div>
+          <h2>Dove Voglio Andare</h2>
+          <p>Programma le prossime vette, piste 4x4 in Dacia Duster e viaggi con stagione, budget e checklist.</p>
+        </div>
+        <button id="btnAddWishlist" class="btn btn-warm" type="button">+ Nuova meta da programmare</button>
+      </div>
+      <div id="plannerGrid" class="planner-grid"></div>
+      <div id="plannerTemplatesWrap" hidden>
+        <div class="section-head" style="margin-top: 22px;">
+          <div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:17px;">Spunti pronti da aggiungere con 1 click</h3>
+            <p>Idee classiche per Duster 4x4, bici e alta montagna (puoi modificarle o ignorarle).</p>
+          </div>
+        </div>
+        <div id="plannerTemplates" class="planner-templates"></div>
+      </div>
+    </section>
+
+    <!-- View 3: History & Statistics -->
+    <section id="viewStats" class="view-section" role="tabpanel" aria-labelledby="tabStats" hidden>
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      <div class="panel-card" style="margin-bottom: 14px;">
+        <div class="section-head" style="margin-bottom: 10px;">
+          <div>
+            <h3 style="margin:0;">Calendario delle 11 Stagioni (2015 → 2026)</h3>
+            <p style="margin:2px 0 0; font-size:12px;">Numero di uscite mese per mese. Clicca un anno per filtrare subito la mappa.</p>
+          </div>
+        </div>
+        <div id="statsHeatmap" class="heatmap-wrap"></div>
+      </div>
+
+      <div class="stats-split">
+        <div class="panel-card">
+          <h3>Chilometri per disciplina</h3>
+          <div id="statsByCat"></div>
+        </div>
+        <div class="panel-card">
+          <h3>Andamento anno per anno</h3>
+          <div id="statsByYear"></div>
+        </div>
+        <div class="panel-card">
+          <h3>Paesi esplorati &amp; Vette più alte</h3>
+          <div id="statsCountries" class="country-tags" style="margin-bottom:14px;"></div>
+          <h4 style="margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Top 8 quote raggiunte</h4>
+          <div id="statsPeaks"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span id="footerBio">Diario Viandante · Privacy Zone attiva · Dati locali salvati nel browser (IndexedDB). Trascina foto, tracce Garmin/Strava o Google Maps in qualsiasi punto della pagina per aggiungerli.</span>
+    <div id="footerSupportWrap" style="display:flex; align-items:center; gap:8px;">
+      <a id="footerSupportLink" class="btn btn-sm btn-warm" href="#" target="_blank" rel="noopener noreferrer" hidden>Offrimi un caffè / 5L di gasolio</a>
+    </div>
+  </footer>
+
+  <!-- Full-Window Drag & Drop Overlay -->
+  <div id="globalDropOverlay" class="global-drop-overlay" hidden>
+    <div class="global-drop-box">
+      <h2>Rilascia qui i tuoi file</h2>
+      <p>Supporta foto (WebP + EXIF GPS), JSON dal MacBook (<code>orizzonti_foto_meta.json</code>, <code>orizzonti_note.json</code>), tracce Garmin/Strava (.fit, .gpx, .tcx, .zip, .csv), Google Maps Spostamenti e backup Orizzonti.</p>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs -->
+  <input id="photoInput" type="file" accept="image/*" multiple hidden />
+  <input id="trackInput" type="file" accept=".fit,.gz,.zip,.gpx,.tcx,.csv,.json,application/zip,application/json,text/csv" multiple hidden />
+  <input id="attachPhotoInput" type="file" accept="image/*" multiple hidden />
+
+  <!-- Dialog: Unified Importer -->
+  <dialog id="importDialog" class="app-dialog" closedby="any" aria-labelledby="importDialogTitle">
+    <div class="dialog-head">
+      <h2 id="importDialogTitle">Importa foto, note, tracce e percorsi 4x4</h2>
+      <button type="button" class="btn btn-icon" data-close-dialog="importDialog" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div id="dropZone" class="import-drop-box">
+        <h3>Trascina qui i file oppure scegli cosa aggiungere</h3>
+        <p>Tutto viene elaborato in locale: foto compresse automaticamente in <strong>WebP</strong>, JSON estratti dal MacBook (<code>orizzonti_foto_meta.json</code> e <code>orizzonti_note.json</code>), Garmin/Strava (.fit, .gpx, .tcx, .zip), Google Maps (<code>location-history.json</code>) e giri 4x4 a memoria.</p>
+        <div class="import-btn-grid">
+          <button id="btnImportPhotos" class="btn" type="button">Carica foto (WebP + EXIF)</button>
+          <button id="btnImportGarmin" class="btn" type="button">JSON Mac / Garmin / Maps</button>
+          <button id="btnImportPick4x4" class="btn btn-warm" type="button">Segna giro 4x4 su mappa</button>
+        </div>
+      </div>
+      <div style="font-size:12px; color:var(--muted); line-height:1.55;">
+        <strong>Abbinamento automatico:</strong> le 15.000+ foto di <code>orizzonti_foto_meta.json</code> si abbinano alle 2.364 tracce Garmin e ricostruiscono automaticamente i viaggi 4x4 fuori casa; <code>orizzonti_note.json</code> popola subito <strong>Dove Andare</strong>!
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" data-close-dialog="importDialog">Chiudi</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Add / Edit Adventure -->
+  <dialog id="editorDialog" class="app-dialog" closedby="any" aria-labelledby="editorTitle">
+    <form id="editorForm" novalidate>
+      <div class="dialog-head">
+        <h2 id="editorTitle">Nuova uscita</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog="editorDialog" aria-label="Chiudi finestra">✕</button>
+      </div>
+      <div class="dialog-body">
+        <input type="hidden" id="fId" />
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="fStatus">Stato</label>
+            <select id="fStatus" name="status">
+              <option value="done">Fatto (nella mia storia)</option>
+              <option value="wishlist">Da fare (prossima meta)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fCategory">Disciplina</label>
+            <select id="fCategory" name="category">
+              <option value="offroad">Off-road 4x4</option>
+              <option value="bici">Bici (MTB / Gravel / Strada)</option>
+              <option value="alpinismo">Alpinismo / Scialpinismo</option>
+              <option value="trekking">Trekking / Escursioni</option>
+              <option value="trail">Trail running</option>
+              <option value="corsa">Corsa su strada</option>
+              <option value="gita">Gita &amp; Viaggio</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <label for="fTitle">Titolo della meta o uscita *</label>
+            <input id="fTitle" name="title" type="text" required minlength="2" placeholder="Es. Alta Via del Sale, Monte Rosa 4.563 m..." data-error="errTitle" />
+            <span id="errTitle" class="error-msg">Inserisci un titolo di almeno 2 caratteri.</span>
+          </div>
+
+          <div class="field">
+            <label for="fLocation">Località / Zona</label>
+            <input id="fLocation" name="location" type="text" placeholder="Es. Alpi Marittime, Gran Sasso, Mainarde" />
+          </div>
+          <div class="field">
+            <label for="fCountry">Paese</label>
+            <input id="fCountry" name="country" type="text" placeholder="Es. Italia, Francia, Svizzera..." />
+          </div>
+
+          <div class="field">
+            <label for="fLat">Latitudine *</label>
+            <input id="fLat" name="lat" type="number" step="0.0001" min="-85" max="85" required placeholder="44.1320" data-error="errLat" />
+            <span id="errLat" class="error-msg">Inserisci una latitudine valida (-85 a 85).</span>
+          </div>
+          <div class="field">
+            <label for="fLon">Longitudine *</label>
+            <input id="fLon" name="lon" type="number" step="0.0001" min="-180" max="180" required placeholder="7.6240" data-error="errLon" />
+            <span id="errLon" class="error-msg">Inserisci una longitudine valida (-180 a 180).</span>
+          </div>
+
+          <div class="field">
+            <label for="fDate">Data (o data obiettivo)</label>
+            <input id="fDate" name="date" type="date" />
+          </div>
+          <div class="field">
+            <label for="fSeason">Stagione migliore</label>
+            <select id="fSeason" name="season">
+              <option value="Estate">Estate</option>
+              <option value="Primavera">Primavera</option>
+              <option value="Autunno">Autunno</option>
+              <option value="Inverno">Inverno</option>
+              <option value="Tutto l'anno">Tutto l'anno</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fKm">Distanza (km)</label>
+            <input id="fKm" name="km" type="number" min="0" step="0.1" placeholder="Es. 42.5" />
+          </div>
+          <div class="field">
+            <label for="fElev">Dislivello D+ (m)</label>
+            <input id="fElev" name="elevGain" type="number" min="0" step="1" placeholder="Es. 1450" />
+          </div>
+
+          <div class="field">
+            <label for="fAlt">Quota massima (m)</label>
+            <input id="fAlt" name="maxAlt" type="number" min="0" max="9000" step="1" placeholder="Es. 2750" />
+          </div>
+          <div class="field">
+            <label for="fBudget">Budget stimato (€)</label>
+            <input id="fBudget" name="budget" type="number" min="0" step="10" placeholder="Opzionale (per mete da fare)" />
+          </div>
+
+          <div class="field">
+            <label for="fGear">Mezzo / Attrezzatura</label>
+            <input id="fGear" name="gear" type="text" placeholder="Es. Dacia Duster 4x4 1.5 dCi, MTB, Ramponi..." />
+          </div>
+          <div class="field">
+            <label for="fMood">Atmosfera / Meteo (Diario)</label>
+            <input id="fMood" name="mood" type="text" list="moodSuggestions" placeholder="Es. Alba limpida, Vetta epica, Fango &amp; sterrato..." />
+            <datalist id="moodSuggestions">
+              <option value="Alba limpida"></option>
+              <option value="Vetta epica"></option>
+              <option value="Fango &amp; sterrato"></option>
+              <option value="Bivacco / Notte fuori"></option>
+              <option value="Sole &amp; cresta"></option>
+              <option value="Pioggia &amp; vento"></option>
+              <option value="Giornata perfetta"></option>
+              <option value="Neve &amp; ghiaccio"></option>
+            </datalist>
+          </div>
+
+          <div class="field field-full">
+            <label class="switch-row" for="fPrivate">
+              <span><strong>Uscita privata</strong><small>Resta visibile solo a te e viene esclusa da Anteprima Pubblica ed export pubblico</small></span>
+              <input id="fPrivate" name="isPrivate" type="checkbox" switch />
+            </label>
+          </div>
+
+          <div class="field field-full">
+            <label for="fNotes">Diario, racconto e note tecniche</label>
+            <textarea id="fNotes" name="notes" rows="4" placeholder="Racconta la giornata, le sensazioni in vetta o sullo sterrato, rifugi, bivacchi o cosa ricordare..."></textarea>
+          </div>
+
+          <div class="field field-full">
+            <label for="fChecklist">Checklist preparazione (una voce per riga — ideale per "Da fare")</label>
+            <textarea id="fChecklist" name="checklist" rows="3" placeholder="Es. Controllo gomme A/T e pressione&#10;Prenotare pedaggio / rifugio&#10;Scaricare traccia offline"></textarea>
+          </div>
+
+          <div class="field field-full">
+            <label>Foto (compresse in WebP) e traccia GPS</label>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <input id="fPhotoInput" type="file" accept="image/*" multiple hidden />
+              <input id="fTrackInput" type="file" accept=".fit,.gz,.gpx,.tcx" hidden />
+              <button id="btnFormAddPhoto" class="btn btn-sm" type="button">+ Aggiungi foto</button>
+              <button id="btnFormAddTrack" class="btn btn-sm" type="button">+ Allega traccia (.fit/.gpx/.tcx)</button>
+              <span id="formTrackStatus" style="font-size:12px; color:var(--muted); align-self:center;"></span>
+            </div>
+            <div id="formPhotoPreview" class="photo-preview-strip"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <button type="button" class="btn" data-close-dialog="editorDialog">Annulla</button>
+        <button type="submit" class="btn btn-primary">Salva uscita</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Adventure Detail -->
+  <dialog id="detailDialog" class="app-dialog" closedby="any" aria-labelledby="detailTitle">
+    <div class="dialog-head">
+      <div style="min-width:0;">
+        <div id="detailBadges" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;"></div>
+        <h2 id="detailTitle">Dettaglio</h2>
+      </div>
+      <button type="button" class="btn btn-icon" data-close-dialog="detailDialog" aria-label="Chiudi">✕</button>
+    </div>
+    <div id="detailBody" class="dialog-body"></div>
+    <div class="dialog-foot" style="justify-content: space-between;">
+      <button id="btnDetailDelete" type="button" class="btn btn-danger btn-sm">Elimina</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btnDetail3d" type="button" class="btn btn-sm btn-primary" hidden>Replay 3D</button>
+        <button id="btnDetailAddPhoto" type="button" class="btn btn-sm">+ Aggiungi foto</button>
+        <a id="btnDetailExternalMap" class="btn btn-sm" href="#" target="_blank" rel="noopener noreferrer">Apri su Google Maps</a>
+        <button id="btnDetailGpx" type="button" class="btn btn-sm" hidden>Scarica GPX</button>
+        <button id="btnDetailEdit" type="button" class="btn btn-sm">Modifica</button>
+        <button type="button" class="btn btn-sm" data-close-dialog="detailDialog">Chiudi</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog: 3D Terrain & Animated Track Replay -->
+  <dialog id="replay3dDialog" class="app-dialog dialog-wide" closedby="any" aria-labelledby="replay3dTitle">
+    <div class="dialog-head">
+      <div style="min-width:0;">
+        <h2 id="replay3dTitle">Rilievo 3D &amp; Replay Animato</h2>
+        <p id="replay3dSub" style="margin:2px 0 0; font-size:12px; color:var(--muted);">Trascina per ruotare 360° · Premi Play per ripercorrere la salita sul profilo 3D</p>
+      </div>
+      <button type="button" class="btn btn-icon" data-close-dialog="replay3dDialog" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+        <label for="replay3dSelect" class="visually-hidden">Scegli traccia GPS in 3D</label>
+        <select id="replay3dSelect" class="btn btn-sm" style="flex:1; min-width:240px; text-align:left;" aria-label="Scegli traccia GPS in 3D"></select>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="btn3dSpeed" class="btn btn-sm" type="button" title="Velocità replay">1×</button>
+          <button id="btn3dResetCam" class="btn btn-sm" type="button">Reset camera</button>
+        </div>
+      </div>
+
+      <div id="replay3dStage" class="replay3d-stage">
+        <canvas id="canvas3d" aria-label="Visualizzazione 3D della traccia GPS e del rilievo"></canvas>
+        <div class="replay3d-overlay-hud">
+          <span id="hud3dPeak" class="replay3d-pill">Monte Rosa</span>
+          <span id="hud3dLive" class="replay3d-pill">Quota: — · Km: —</span>
+        </div>
+      </div>
+
+      <div class="replay3d-controls">
+        <button id="btn3dPlay" class="btn btn-sm btn-primary" type="button">▶ Play</button>
+        <input id="slider3dProgress" type="range" min="0" max="1000" value="1000" aria-label="Avanzamento replay" />
+        <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px;">
+          Inclinazione
+          <input id="slider3dPitch" type="range" min="18" max="68" value="38" style="width:82px; min-width:82px;" aria-label="Inclinazione camera 3D" />
+        </label>
+        <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px;">
+          Rilievo
+          <input id="slider3dExag" type="range" min="1" max="3.5" step="0.1" value="1.9" style="width:82px; min-width:82px;" aria-label="Esagerazione rilievo 3D" />
+        </label>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button id="btn3dGoMap" type="button" class="btn btn-sm">Vedi traccia sulla Mappa</button>
+      <button type="button" class="btn btn-primary btn-sm" data-close-dialog="replay3dDialog">Chiudi</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Backup & Profile -->
+  <dialog id="settingsDialog" class="app-dialog" closedby="any" aria-labelledby="settingsTitle">
+    <form id="settingsForm" novalidate>
+      <div class="dialog-head">
+        <h2 id="settingsTitle">Profilo, Privacy Zone e backup</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog="settingsDialog" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="sTitle">Nome del sito</label>
+            <input id="sTitle" type="text" placeholder="Diario Viandante" />
+          </div>
+          <div class="field field-full">
+            <label for="sSubtitle">Sottotitolo / Motto</label>
+            <input id="sSubtitle" type="text" placeholder="Vette, tracce e strade · 4x4, bici, alpinismo, trail e viaggi" />
+          </div>
+          <div class="field field-full">
+            <label for="sSupportUrl">Link donazioni / supporto opzionale (es. Ko-fi, Buy Me a Coffee)</label>
+            <input id="sSupportUrl" type="url" placeholder="https://ko-fi.com/tuonome" data-error="errSupportUrl" />
+            <span id="errSupportUrl" class="error-msg">Inserisci un URL valido che inizi con https://</span>
+          </div>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--border); width:100%;" />
+
+        <div class="privacy-box">
+          <h3 style="margin:0; font-size:14px;">Privacy Zone attorno a casa</h3>
+          <label class="switch-row" for="sPrivacyEnabled">
+            <span><strong>Proteggi zona casa</strong><small>Taglia automaticamente i punti GPS entro il raggio scelto in Anteprima Pubblica e nell'export pubblico</small></span>
+            <input id="sPrivacyEnabled" type="checkbox" switch />
+          </label>
+          <label class="switch-row" for="sPrivacyShowRing">
+            <span><strong>Mostra cerchio protetto sulla mappa</strong><small>Visibile solo a te nella vista personale per controllare cosa viene coperto</small></span>
+            <input id="sPrivacyShowRing" type="checkbox" switch />
+          </label>
+          <label class="switch-row" for="sPrivacyHideWishlist">
+            <span><strong>Mantieni privata "Dove Andare"</strong><small>Nasconde le tue note e mete future quando il sito è in modalità pubblica</small></span>
+            <input id="sPrivacyHideWishlist" type="checkbox" switch />
+          </label>
+          <div class="field">
+            <label for="sPrivacyRadius">Raggio Privacy Zone: <strong id="sPrivacyRadiusVal">2.0 km</strong></label>
+            <div class="range-row">
+              <input id="sPrivacyRadius" type="range" min="0.5" max="10" step="0.5" value="2" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="sHomeLat">Latitudine casa</label>
+              <input id="sHomeLat" type="number" step="0.0001" min="-85" max="85" />
+            </div>
+            <div class="field">
+              <label for="sHomeLon">Longitudine casa</label>
+              <input id="sHomeLon" type="number" step="0.0001" min="-180" max="180" />
+            </div>
+          </div>
+          <div>
+            <button id="btnDetectHome" class="btn btn-sm" type="button">Rileva casa automaticamente dalle tracce</button>
+          </div>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--border); width:100%;" />
+
+        <div>
+          <h3 style="margin:0 0 8px; font-size:14px;">Backup e pubblicazione online</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="btnExportJson" class="btn btn-sm" type="button">Esporta Backup Completo (.json)</button>
+            <button id="btnExportPublicJson" class="btn btn-sm btn-primary" type="button">Esporta Pacchetto Pubblico (Privacy OK)</button>
+            <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
+            <button id="btnImportJson" class="btn btn-sm" type="button">Importa Backup (.json)</button>
+            <button id="btnReloadGarmin" class="btn btn-sm" type="button">Ripristina storico Garmin (2.364)</button>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" data-close-dialog="settingsDialog">Chiudi</button>
+        <button type="submit" class="btn btn-primary">Salva impostazioni</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./world-data.js"></script>
+  <script src="./garmin-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# macOS
+.DS_Store
+
+# Dati personali e chiavi (non committare mai per sbaglio)
+.env
+*.key
+api-key
+location-history.json
+Timeline.json
+orizzonti-backup*.json
+export_*.zip
+*.fit
+*.fit.gz
+*.gpx.gz
+*.tcx.gz
+orizzonti-export/
