@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const s = localStorage.getItem('dv_roadbook_scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>Roadbook Studio — Diario Viandante</title>
+  <meta name="description" content="Crea, modifica, esporta in GPX e stampa in PDF i tuoi Roadbook 4x4 e spedizioni overland — con piano completo Italia → Norvegia per Dacia Duster 4x4." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4b3a'/%3E%3Cpath d='M7 24 L13 9 L19 19 L25 8' fill='none' stroke='%23f8f6f0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='8' r='2.5' fill='%23c45b28'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./roadbook.css" />
+</head>
+<body>
+  <header class="rb-header">
+    <div class="rb-header-inner">
+      <div class="rb-brand">
+        <div class="rb-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19 9 6l5 9 3-5 3 9"></path>
+            <circle cx="19" cy="5" r="2"></circle>
+          </svg>
+        </div>
+        <div>
+          <p class="rb-brand-title">Roadbook Studio</p>
+          <p class="rb-brand-sub">Diario Viandante · Pianificatore tappe 4x4, GPX &amp; PDF</p>
+        </div>
+      </div>
+
+      <div class="rb-header-center">
+        <label for="rbSelector" class="visually-hidden">Scegli roadbook</label>
+        <select id="rbSelector" class="rb-select" aria-label="Scegli roadbook"></select>
+        <button id="btnNewRoadbook" class="btn btn-sm" type="button">+ Nuovo Roadbook</button>
+      </div>
+
+      <div class="rb-header-actions">
+        <a class="btn btn-sm" href="./index.html">← Diario Viandante</a>
+        <button id="btnExportGpx" class="btn btn-sm" type="button" title="Scarica rotta e waypoint numerati per OsmAnd / Gaia / Garmin">Esporta GPX</button>
+        <button id="btnPrintPdf" class="btn btn-sm btn-primary" type="button" title="Stampa o salva il Roadbook in PDF">Stampa / PDF</button>
+        <button id="btnBackupMenu" class="btn btn-sm" type="button">Backup</button>
+        <button id="btnThemeToggle" class="btn btn-icon" type="button" title="Cambia tema chiaro/scuro">
+          <span class="theme-icon-light" aria-hidden="true">🌙</span>
+          <span class="theme-icon-dark" aria-hidden="true">☀️</span>
+          <span class="visually-hidden">Cambia tema chiaro o scuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="rb-main">
+    <!-- Hero Summary -->
+    <section class="rb-hero" aria-label="Riepilogo spedizione">
+      <div>
+        <p id="rbKicker" class="rb-hero-kicker">ROADBOOK SPEDIZIONE · DACIA DUSTER 4X4</p>
+        <h1 id="rbTitle">Norvegia 4x4 — Fiordi, Preikestolen &amp; Strada Atlantica</h1>
+        <p id="rbSubtitle" class="rb-hero-desc"></p>
+        <div class="rb-hero-actions">
+          <button id="btnAddStage" class="btn btn-primary" type="button">+ Aggiungi tappa</button>
+          <button id="btnPickStageOnMap" class="btn btn-warm" type="button">+ Tappa cliccando sulla mappa</button>
+          <button id="btnEditTrip" class="btn" type="button">Modifica spedizione &amp; mezzo</button>
+          <button id="btnOpenFullGmaps" class="btn" type="button">Apri tappe su Google Maps</button>
+        </div>
+      </div>
+
+      <div id="rbKpiGrid" class="rb-kpi-grid" aria-label="Metriche spedizione"></div>
+    </section>
+
+    <!-- View Tabs -->
+    <div class="rb-tabs">
+      <div class="rb-tablist" role="tablist" aria-label="Sezioni del Roadbook">
+        <button id="tabStages" class="rb-tab" role="tab" aria-selected="true" aria-controls="panelStages" data-tab="stages" type="button">Tappe &amp; Mappa</button>
+        <button id="tabBudget" class="rb-tab" role="tab" aria-selected="false" aria-controls="panelBudget" data-tab="budget" type="button">Carburante &amp; Budget</button>
+        <button id="tabChecklist" class="rb-tab" role="tab" aria-selected="false" aria-controls="panelChecklist" data-tab="checklist" type="button">Checklist 4x4 (<span id="chkCountBadge">0/0</span>)</button>
+      </div>
+      <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button id="btnFilterAll" class="btn btn-sm" type="button" aria-pressed="true">Tutte</button>
+        <button id="btnFilterOffroad" class="btn btn-sm" type="button" aria-pressed="false">Solo sterrati / 4x4</button>
+        <button id="btnFilterFerry" class="btn btn-sm" type="button" aria-pressed="false">Solo traghetti</button>
+      </div>
+    </div>
+
+    <!-- Panel 1: Stages + Interactive Map -->
+    <section id="panelStages" role="tabpanel" aria-labelledby="tabStages">
+      <div class="rb-workspace">
+        <div id="stageList" class="rb-stage-list"></div>
+
+        <aside class="rb-map-panel" aria-label="Mappa interattiva del Roadbook">
+          <div class="rb-map-bar">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btnMapFit" class="btn btn-sm" type="button">Adatta rotta</button>
+              <button id="btnMapNord" class="btn btn-sm" type="button">Scandinavia</button>
+              <button id="btnMapAlps" class="btn btn-sm" type="button">Alpi &amp; Italia</button>
+            </div>
+            <label for="rbMapLayer" class="visually-hidden">Stile mappa</label>
+            <select id="rbMapLayer" class="btn btn-sm" aria-label="Stile mappa">
+              <option value="vector">Vettoriale (Offline)</option>
+              <option value="topo">OpenTopoMap (Live)</option>
+              <option value="osm">OpenStreetMap (Live)</option>
+            </select>
+          </div>
+          <div id="rbMapStage" class="rb-map-stage">
+            <canvas id="rbCanvas" aria-label="Mappa della rotta e delle tappe numerate"></canvas>
+            <div id="rbPickBanner" class="rb-map-pick-banner" hidden>
+              <span>Clicca sulla mappa per scegliere la destinazione della nuova tappa</span>
+              <button id="btnCancelPick" class="btn btn-sm" type="button">Annulla</button>
+            </div>
+            <div id="rbMapTooltip" class="rb-map-tooltip" hidden></div>
+            <div class="rb-map-zoom">
+              <button id="btnZoomIn" class="btn btn-icon" type="button" aria-label="Zoom +">+</button>
+              <button id="btnZoomOut" class="btn btn-icon" type="button" aria-label="Zoom −">−</button>
+            </div>
+          </div>
+          <div class="rb-map-foot">
+            <span id="rbCoordsReadout">Trascina · Rotella per zoom · Clicca una tappa per centrarla</span>
+            <span id="rbTileCredit">Cartografia vettoriale offline</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Panel 2: Fuel & Budget Calculator -->
+    <section id="panelBudget" role="tabpanel" aria-labelledby="tabBudget" hidden>
+      <div class="rb-grid-2">
+        <div class="panel-card">
+          <h2>Riepilogo Costi Stimati</h2>
+          <p class="panel-sub">Calcolato automaticamente dai km reali delle tappe, consumo del tuo mezzo, traghetti, pedaggi e pernotti.</p>
+          <div id="budgetBar" class="budget-bar" aria-hidden="true"></div>
+          <div id="budgetRows" class="budget-rows"></div>
+          <div class="budget-total">
+            <div>
+              <div style="font-size:12px; color:var(--muted);">Totale stimato spedizione</div>
+              <div id="budgetPerDay" style="font-size:12px; color:var(--muted);"></div>
+            </div>
+            <strong id="budgetTotalVal">0 €</strong>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Parametri Mezzo &amp; Cambusa</h2>
+          <p class="panel-sub">Modifica consumo, prezzo gasolio o budget giornaliero cibo: tutto si aggiorna in tempo reale.</p>
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="calcVehicle">Mezzo</label>
+              <input id="calcVehicle" type="text" />
+            </div>
+            <div class="field">
+              <label for="calcL100">Consumo medio (L / 100 km)</label>
+              <input id="calcL100" type="number" step="0.1" min="1" max="30" />
+            </div>
+            <div class="field">
+              <label for="calcFuelPrice">Prezzo medio carburante (€ / L)</label>
+              <input id="calcFuelPrice" type="number" step="0.02" min="0.5" max="4" />
+            </div>
+            <div class="field">
+              <label for="calcFoodDay">Cibo &amp; cambusa (€ / giorno)</label>
+              <input id="calcFoodDay" type="number" step="5" min="0" max="500" />
+            </div>
+            <div class="field">
+              <label for="calcCrew">Persone a bordo</label>
+              <input id="calcCrew" type="number" step="1" min="1" max="8" />
+            </div>
+          </div>
+          <p style="margin:14px 0 0; font-size:12px; color:var(--muted); line-height:1.55;">
+            <strong>Consiglio Norvegia:</strong> registra la targa su <strong>Epass24</strong> (o <strong>AutoPASS + FerryPay</strong>) prima di partire per pedaggi automatici e sconti sui traghetti interni; grazie all'<strong>Allemannsretten</strong> puoi campeggiare gratis a oltre 150 m dalle case abbattendo i costi di pernotto.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Overland Checklist -->
+    <section id="panelChecklist" role="tabpanel" aria-labelledby="tabChecklist" hidden>
+      <div class="panel-card" style="margin-bottom:14px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;">
+          <div>
+            <h2>Checklist Spedizione &amp; Preparazione Duster 4x4</h2>
+            <p class="panel-sub" style="margin-bottom:0;">Spunta ciò che hai già pronto e aggiungi le tue voci personalizzate per ogni reparto.</p>
+          </div>
+          <span id="chkProgressLabel" style="font-family:var(--font-mono); font-size:13px; font-weight:700;">0%</span>
+        </div>
+        <div class="chk-progress-wrap" style="margin-bottom:0;">
+          <progress id="chkProgressBar" max="100" value="0"></progress>
+        </div>
+      </div>
+      <div id="checklistGrid" class="chk-grid"></div>
+    </section>
+  </main>
+
+  <!-- Dialog: Add / Edit Stage -->
+  <dialog id="stageDialog" class="rb-dialog" closedby="any" aria-labelledby="stageDlgTitle">
+    <form id="stageForm" novalidate>
+      <div class="dlg-head">
+        <h2 id="stageDlgTitle">Nuova tappa</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog="stageDialog" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="dlg-body">
+        <input type="hidden" id="sfId" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="sfDay">Giorno *</label>
+            <input id="sfDay" type="number" min="1" max="365" required data-error="errSfDay" />
+            <div id="errSfDay" class="error-msg">Inserisci un numero di giorno valido (es. 1).</div>
+          </div>
+          <div class="field">
+            <label for="sfDate">Data prevista (opzionale)</label>
+            <input id="sfDate" type="date" />
+          </div>
+
+          <div class="field field-full">
+            <label for="sfTitle">Titolo tappa *</label>
+            <input id="sfTitle" type="text" required minlength="2" placeholder="Es. Odda → Bergen via Hardangerfjord" data-error="errSfTitle" />
+            <div id="errSfTitle" class="error-msg">Inserisci un titolo di almeno 2 caratteri.</div>
+          </div>
+
+          <div class="field">
+            <label for="sfFrom">Partenza</label>
+            <input id="sfFrom" type="text" placeholder="Es. Kristiansand" />
+          </div>
+          <div class="field">
+            <label for="sfTo">Arrivo / Meta</label>
+            <input id="sfTo" type="text" placeholder="Es. Preikestolen Basecamp" />
+          </div>
+
+          <div class="field">
+            <label for="sfLat">Latitudine arrivo *</label>
+            <input id="sfLat" type="number" step="0.0001" min="-85" max="85" required data-error="errSfLat" />
+            <div id="errSfLat" class="error-msg">Latitudine valida tra -85 e 85.</div>
+          </div>
+          <div class="field">
+            <label for="sfLon">Longitudine arrivo *</label>
+            <input id="sfLon" type="number" step="0.0001" min="-180" max="180" required data-error="errSfLon" />
+            <div id="errSfLon" class="error-msg">Longitudine valida tra -180 e 180.</div>
+          </div>
+
+          <div class="field">
+            <label for="sfKm">Distanza stimata (km)</label>
+            <input id="sfKm" type="number" min="0" step="1" placeholder="220" />
+          </div>
+          <div class="field">
+            <label for="sfHours">Ore di guida / tappa</label>
+            <input id="sfHours" type="text" placeholder="Es. 4h 20m" />
+          </div>
+
+          <div class="field">
+            <label for="sfSurface">Tipo fondo / tappa</label>
+            <select id="sfSurface">
+              <option value="road">Asfalto / Panoramica</option>
+              <option value="offroad">Sterrato / Pista 4x4</option>
+              <option value="ferry">Traghetto + Strada</option>
+              <option value="trek">Trekking / Sosta</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sfStatus">Stato</label>
+            <select id="sfStatus">
+              <option value="planned">Da pianificare</option>
+              <option value="booked">Prenotato / Confermato</option>
+              <option value="done">Completata</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sfToll">Traghetti &amp; Pedaggi (€)</label>
+            <input id="sfToll" type="number" min="0" step="1" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="sfStayCost">Costo pernotto (€)</label>
+            <input id="sfStayCost" type="number" min="0" step="1" placeholder="0" />
+          </div>
+
+          <div class="field field-full">
+            <label for="sfSleep">Dove dormire (Bivacco Allemannsretten, Campeggio, Area sosta)</label>
+            <input id="sfSleep" type="text" placeholder="Es. Bivacco libero Allemannsretten o Preikestolen Camping" />
+          </div>
+
+          <div class="field field-full">
+            <label for="sfNotes">Note Roadbook (strade panoramiche, sterrati, rifornimenti gasolio, avvisi)</label>
+            <textarea id="sfNotes" rows="4" placeholder="Es. Pieno prima del passo, attenzione pendenze 12%, traghetto ogni 30 min..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn" data-close-dialog="stageDialog">Annulla</button>
+        <button type="submit" class="btn btn-primary">Salva tappa</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Trip Settings / New Roadbook -->
+  <dialog id="tripDialog" class="rb-dialog" closedby="any" aria-labelledby="tripDlgTitle">
+    <form id="tripForm" novalidate>
+      <div class="dlg-head">
+        <h2 id="tripDlgTitle">Dettagli spedizione</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog="tripDialog" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="dlg-body">
+        <input type="hidden" id="tfMode" value="edit" />
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="tfName">Nome del Roadbook *</label>
+            <input id="tfName" type="text" required minlength="2" placeholder="Es. Islanda F-Roads 4x4" data-error="errTfName" />
+            <div id="errTfName" class="error-msg">Inserisci un nome per il roadbook.</div>
+          </div>
+          <div class="field field-full">
+            <label for="tfSubtitle">Descrizione &amp; obiettivo</label>
+            <textarea id="tfSubtitle" rows="2" placeholder="Es. Spedizione estiva in Duster 4x4 tra fiordi e piste sterrate"></textarea>
+          </div>
+          <div class="field">
+            <label for="tfStartDate">Data partenza (opzionale)</label>
+            <input id="tfStartDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="tfSeason">Periodo migliore</label>
+            <input id="tfSeason" type="text" placeholder="Luglio – Agosto" />
+          </div>
+          <div class="field field-full">
+            <label for="tfVehicle">Mezzo</label>
+            <input id="tfVehicle" type="text" placeholder="Dacia Duster 4x4 1.5 dCi" />
+          </div>
+        </div>
+      </div>
+      <div class="dlg-foot" style="justify-content:space-between;">
+        <button id="btnDeleteRoadbook" type="button" class="btn btn-danger btn-sm">Elimina roadbook</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" data-close-dialog="tripDialog">Annulla</button>
+          <button type="submit" class="btn btn-primary">Salva</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Backup / Import / Export -->
+  <dialog id="backupDialog" class="rb-dialog" closedby="any" aria-labelledby="backupDlgTitle">
+    <div class="dlg-head">
+      <h2 id="backupDlgTitle">Backup &amp; Ripristino Roadbook</h2>
+      <button type="button" class="btn btn-icon" data-close-dialog="backupDialog" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="dlg-body">
+      <p style="margin:0; font-size:13px; color:var(--muted);">
+        Tutti i tuoi roadbook si salvano automaticamente in locale sul browser. Da qui puoi esportare un file <code>.json</code> di sicurezza, importare un roadbook su un altro dispositivo o ripristinare i piani precaricati (Norvegia 4x4 + Alpi Occidentali 4x4).
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button id="btnExportJson" class="btn btn-primary" type="button">Esporta tutti i Roadbook (.json)</button>
+        <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
+        <button id="btnImportJson" class="btn" type="button">Importa Roadbook (.json)</button>
+        <button id="btnResetTemplates" class="btn" type="button">Ripristina template Norvegia &amp; Alpi</button>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close-dialog="backupDialog">Chiudi</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./world-data.js"></script>
+  <script src="./roadbook.js"></script>
+</body>
+</html>
