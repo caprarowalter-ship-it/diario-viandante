@@ -22,12 +22,13 @@
     return [
       {
         id: 'rb-scandinavia-inverno-30gg',
+        schemaRev: 2,
         name: 'Scandinavia Inverno Artico 30gg · Aurora & Ramponi (22 Feb → 23 Mar)',
-        subtitle: 'Spedizione invernale di 30 giorni (22 Febbraio → 23 Marzo, 2 stipendi del 21) da Cassino (03043) in Dacia Duster 4x4 1.5 dCi: solo strade e traghetti 100% APERTI IN INVERNO! Salita Svezia E4 → Kiruna & Abisko (15 notti sotto l’Ovale Aurorale!) → Lyngen Alps → Tromsø/Kvaløya → Senja via ponte Finnsnes → Vesterålen → Lofoten → Fv17 → Dovrefjell (Buoi Muschiati) → Lærdal Tunnel/Flåm → Bergen → Preikestolen con ramponi.',
+        subtitle: 'Spedizione invernale di 30 giorni (22 Feb → 23 Mar, 2 stipendi del 21) da Cassino (03043) in Duster 4x4 1.5 dCi (+5 cm · no FAP/EGR · tenda da tetto James Baroud Space + tendalino Falcon con pareti): strade e traghetti 100% APERTI IN INVERNO + tariffe nave altezza >2,10 m + 15 notti sotto l’Ovale Aurorale!',
         season: '22 Febbraio – 23 Marzo (Picco Aurora Artica)',
         startDate: '2027-02-22',
-        vehicle: 'Dacia Duster 4x4 1.5 dCi (280k km · 3PMSF invernali + Diesel Artico)',
-        consumptionL100: 7.8,
+        vehicle: 'Dacia Duster 4x4 1.5 dCi (+5 cm · no FAP/EGR · JB Space + Falcon)',
+        consumptionL100: 8.2,
         fuelPriceEur: 1.92,
         foodPerDayEur: 30,
         crew: 1,
@@ -35,42 +36,42 @@
           {
             id: 'win-01', day: 1, date: '2027-02-22', title: 'Cassino (03043) → Passo del Brennero → Rosenheim (DE)',
             from: 'Cassino (03043)', to: 'Rosenheim / Baviera sud (DE)',
-            lat: 47.8561, lon: 12.1289, km: 860, hours: '8h 45m',
+            lat: 47.8561, lon: 12.1289, km: 860, hours: '9h 00m',
             surface: 'road', status: 'planned', tollEur: 76, stayEur: 15,
-            sleep: 'Area sosta camper Rosenheim / Chiemsee (DE)',
-            notes: 'Partenza il giorno dopo lo stipendio del 21 febbraio! Tieni 110–115 km/h in autostrada. Obbligo gomme invernali 3PMSF in Austria/Germania. Vignetta Austria 10 gg (12 €) + Brennero (12 €) + A1/A22 (52 €). Fai gasolio invernale in Austria.',
+            sleep: 'Area sosta camper fuori centro Rosenheim / Chiemsee (DE — evita Umweltzone!)',
+            notes: 'Partenza il 22 Feb! Con +5 cm + James Baroud Space + Falcon tieni 105–110 km/h (~8,2 L/100km vs 10+ L/100km a 140 km/h: risparmi ~250 €!). Austria/Tirolo: mappa pulita senza fumo nero e ruote a filo parafango. Gasolio invernale in Austria. Evita sempre i centri città tedeschi (Umweltzone) e i parcheggi sotterranei (<2,15 m)!',
           },
           {
-            id: 'win-02', day: 2, date: '2027-02-23', title: 'Baviera → Amburgo → Puttgarden ⛴ Rødby → Ponte Øresund → Malmö',
+            id: 'win-02', day: 2, date: '2027-02-23', title: 'Baviera → Amburgo → Puttgarden ⛴ Rødby (>2m!) → Ponte Øresund → Malmö',
             from: 'Rosenheim (DE)', to: 'Malmö / Svezia sud (SE)',
-            lat: 55.6050, lon: 13.0038, km: 920, hours: '9h 30m (incl. nave 45m)',
-            surface: 'ferry', status: 'planned', tollEur: 130, stayEur: 0,
-            sleep: 'Area sosta tranquilla a nord di Malmö / Helsingborg (Park4Night)',
-            notes: 'Autobahn tedesca gratuita + traghetto Scandlines Puttgarden → Rødby (45 min, attivo H24) + Ponte Øresund. ARRIVA IN SVEZIA CON SERBATOIO QUASI VUOTO così dal pieno successivo metti solo Diesel Artico scandinavo (-32°C)!',
+            lat: 55.6050, lon: 13.0038, km: 920, hours: '9h 45m (incl. nave 45m)',
+            surface: 'ferry', status: 'planned', tollEur: 170, stayEur: 0,
+            sleep: 'Area sosta libera a nord di Malmö / Helsingborg (JB Space orientata col muso controvento!)',
+            notes: 'IMPORTANTE ALTEZZA: Duster +5 cm + JB Space chiusa = ~2,15 m! Prenota il traghetto Puttgarden–Rødby (e poi Kristiansand–Hirtshals) nella fascia altezza >2,00 m (+40 € a tratta). Arriva in Svezia quasi a riserva per mettere solo Diesel Artico (-32°C)!',
           },
           {
             id: 'win-03', day: 3, date: '2027-02-24', title: 'Malmö → Stoccolma bypass (E4) → Sundsvall (Golfo di Botnia)',
             from: 'Malmö (SE)', to: 'Sundsvall (SE)',
             lat: 62.3908, lon: 17.3069, km: 960, hours: '9h 45m',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 20,
-            sleep: 'Area camper con colonnina 220V a Sundsvall (o bivacco libero su E4)',
-            notes: 'E4 svedese sempre sgomberata dalla neve e gratuita. Fai qui il 1° pieno di Diesel Artico (-32°C) + la spesa grossa nei supermercati svedesi (ICA / Lidl, molto più economici della Norvegia!). Da Sundsvall in su si guida spesso su neve compatta bianca.',
+            sleep: 'Area camper con 220V a Sundsvall (ottima per prima prova riscaldatore 2kW + JB Space)',
+            notes: 'Evita il centro di Stoccolma (Miljözon) restando su E4 bypass gratuita! 1° pieno Diesel Artico (-32°C) + spesa grossa ICA/Lidl. Senza EGR il 1.5 dCi al freddo scalda più lento: monta metà copertura mascherina radiatore tenendo d’occhio la temperatura acqua!',
           },
           {
             id: 'win-04', day: 4, date: '2027-02-25', title: 'Sundsvall → Luleå → Circolo Polare Artico → Kiruna / Icehotel',
             from: 'Sundsvall (SE)', to: 'Kiruna / Jukkasjärvi (Lapponia SE)',
             lat: 67.8558, lon: 20.2253, km: 860, hours: '9h 15m',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 45,
-            sleep: 'Stuga / Campeggio con presa 220V (Ripan / Camp Alta Kiruna) — protegge batteria Duster a -20°C!',
-            notes: 'Superi il Circolo Polare Artico nel bianco assoluto! 1ª NOTTE SOTTO L’OVALE AURORALE (qui a fine febbraio fa -15°C/-25°C: senza preriscaldatore motore DEFA conviene una notte con 220V o parcheggio coperto). Visita serale all’Icehotel di Jukkasjärvi.',
+            sleep: 'Campeggio con 220V (Ripan / Camp Alta Kiruna) — ricarica batteria + salotto Falcon + 2kW!',
+            notes: 'Superi il Circolo Polare Artico! 1ª NOTTE SOTTO L’OVALE AURORALE (a -20°C zero problemi FAP/EGR sul tuo 1.5 dCi, ma con 220V tieni batteria calda e provi il tubo del riscaldatore 2kW dentro il Falcon con pareti e la JB Space). Visita Icehotel Jukkasjärvi.',
           },
           {
             id: 'win-05', day: 5, date: '2027-02-26', title: 'Kiruna → Abisko (Blue Hole) · Nuolja (1.164 m) con ciaspole & ramponi',
             from: 'Kiruna (SE)', to: 'Abisko National Park (Torneträsk)',
             lat: 68.3495, lon: 18.8312, km: 95, hours: '1h 15m + 5h montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
-            sleep: 'Sponde del Lago Torneträsk ghiacciato / Abisko (Spot #1 al mondo per Aurora!)',
-            notes: 'Fine della salita veloce! A fine febbraio hai già ~9h30 di luce e cieli secchi e limpidissimi: salita fast & light su Nuolja (o verso Aurora Sky Station) con ciaspole/ramponi. Notte di caccia all’Aurora sul lago ghiacciato.',
+            sleep: 'Sponde del Lago Torneträsk ghiacciato — guarda l’Aurora dalle finestre 360° della JB Space!',
+            notes: 'Fine della salita veloce! A fine febbraio hai ~9h30 di luce e cieli secchi: salita fast & light su Nuolja con ciaspole/ramponi. Con il riscaldatore 2kW nel tubo della JB Space + kit termico, guardi l’Aurora dal sacco a pelo al caldo con zero condensa!',
           },
           {
             id: 'win-06', day: 6, date: '2027-02-27', title: 'Abisko · Canyon Ghiacciato & Lapporten / Låkktatjåkka + 2ª Notte Aurora',
@@ -78,22 +79,22 @@
             lat: 68.4042, lon: 18.6850, km: 30, hours: '30m + 5h montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
             sleep: 'Björkliden / Lago Torneträsk (zero inquinamento luminoso)',
-            notes: 'Giornata piena nel cuore artico (o margine meteo per il sereno Aurora): escursione con ramponi nel canyon ghiacciato di Abisko e creste panoramiche verso Lapporten. Ultimo pieno Diesel Artico in Svezia prima del confine norvegese.',
+            notes: 'Escursione con ramponi nel canyon ghiacciato di Abisko e creste panoramiche verso Lapporten. Prima di chiudere la James Baroud Space al mattino spazzola sempre via neve/ghiaccio da guscio, guarnizioni e pistoni a gas! Ultimo pieno Diesel Artico in Svezia.',
           },
           {
             id: 'win-07', day: 7, date: '2027-02-28', title: 'Abisko → Confine Norvegia → Lyngen Alps (Lyngseidet)',
             from: 'Abisko (SE)', to: 'Lyngseidet / Lyngen Alps (NO)',
             lat: 69.5762, lon: 20.2189, km: 230, hours: '3h 30m',
             surface: 'ferry', status: 'planned', tollEur: 14, stayEur: 0,
-            sleep: 'Riva del Lyngenfjord (clima costiero molto più mite: -3°C / -8°C grazie alla Corrente del Golfo!)',
-            notes: 'Ingresso in Norvegia su E10/E6 sempre aperta e spazzata. Traghetto invernale Svensby–Breivikeidet operativo tutto l’anno (o giro via Nordkjosbotn senza nave). Targa registrata su Epass24 / FerryPay.',
+            sleep: 'Riva del Lyngenfjord (clima costiero mite: -3°C / -8°C grazie alla Corrente del Golfo!)',
+            notes: 'Ingresso in Norvegia su E10/E6 sempre spazzata. Sui traghetti interni norvegesi si paga solo la LUNGHEZZA (<6 m: la Duster è 4,31 m), quindi nessun sovrapprezzo per la tenda da tetto! Targa su Epass24 / FerryPay.',
           },
           {
             id: 'win-08', day: 8, date: '2027-03-01', title: 'Lyngen Alps · Blåvatnet ghiacciato & Rørnestinden / Kvalvikfjellet',
             from: 'Lyngseidet', to: 'Lyngen Alps / Koppangen (NO)',
             lat: 69.6805, lon: 20.1740, km: 35, hours: '40m + 5h montagna',
-            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 45,
-            sleep: 'Hytte calda / Campeggio sul Lyngenfjord (asciuga scarponi, doccia calda e ricarica)',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Bivacco gratuito sul Lyngenfjord (con JB Space + Falcon annex + riscaldatore 2kW sei autonomo!)',
             notes: 'ALPINISMO INVERNALE FAST & LIGHT: controllo obbligatorio bollettino valanghe Varsom.no prima di salire! Se pericolo >= 3 resta su dorsali sicure <30° (Blåvatnet / Rørnestinden spalla); con manto assestato, ciaspole + ramponi + 1 piccozza + ARTVA/pala/sonda.',
           },
           {
@@ -129,19 +130,19 @@
             notes: 'Salita invernale con ramponi e piccozza su Hesten per la vista da cartolina sulla parete ghiacciata di Segla (verifica sempre cornici di neve in cresta e Varsom.no prima di salire sul filo di Segla!).',
           },
           {
-            id: 'win-13', day: 13, date: '2027-03-06', title: 'Isola di Senja · Husfjellet (632 m) Fast & Light + Notte Calda in Hytte',
+            id: 'win-13', day: 13, date: '2027-03-06', title: 'Isola di Senja · Husfjellet (632 m) Fast & Light + Doccia & Bucato',
             from: 'Mefjordvær', to: 'Skaland / Senja sud (NO)',
             lat: 69.4425, lon: 17.2950, km: 40, hours: '45m + 4h montagna',
-            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 55,
-            sleep: 'Hytte calda su Senja (doccia bollente, asciugatura scarponi/sacco a pelo e bucato)',
-            notes: 'Husfjellet (632 m) da Skaland è la gita invernale più sicura e scenografica di Senja (vista sui Denti del Diavolo dall’alto!). Sera di recupero totale al caldo prima di scendere alle Vesterålen/Lofoten.',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 45,
+            sleep: 'Campeggio / Hytte su Senja (doccia calda, lavatrice e ricarica completa)',
+            notes: 'Husfjellet (632 m) da Skaland è la gita invernale più sicura e scenografica di Senja (vista sui Denti del Diavolo dall’alto!). Attenzione al vento costiero sul tendalino Falcon: chiudilo sempre prima di dormire se previste raffiche >30 km/h!',
           },
           {
             id: 'win-14', day: 14, date: '2027-03-07', title: 'Senja → Finnsnes → Bjerkvik → Vesterålen / Andenes (Strada Artica Fv82)',
             from: 'Senja', to: 'Andenes / Bleik, Vesterålen (NO)',
             lat: 69.3143, lon: 16.1194, km: 265, hours: '4h 15m',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
-            sleep: 'Spiaggia artica di Bleik / faro di Andenes (orizzonte nord aperto sull’oceano!)',
+            sleep: 'Spiaggia artica di Bleik / faro di Andenes (parcheggia JB Space col muso al vento!)',
             notes: 'Discesa verso l’arcipelago selvaggio delle Vesterålen: zero turismo di massa, strada panoramica Fv82 sull’oceano (aperta tutto l’anno) e tramonti rosa polari.',
           },
           {
@@ -150,14 +151,14 @@
             lat: 68.2342, lon: 14.5683, km: 205, hours: '3h 30m (incl. nave 25m)',
             surface: 'ferry', status: 'planned', tollEur: 16, stayEur: 0,
             sleep: 'Spiazzo vista fiordo vicino Svolvær / Kabelvåg (Lofoten)',
-            notes: 'Traghetto Melbu–Fiskebøl (attivo tutto l’anno, 25 min, pagato con FerryPay) e ingresso spettacolare alle Lofoten innevate! Marzo è il mese della pesca allo Skrei: rastrelliere piene di stoccafisso e atmosfera unica.',
+            notes: 'Traghetto Melbu–Fiskebøl (attivo tutto l’anno, 25 min, tariffa a lunghezza <6 m su FerryPay) e ingresso spettacolare alle Lofoten innevate! Marzo è il mese della pesca allo Skrei.',
           },
           {
             id: 'win-16', day: 16, date: '2027-03-09', title: 'Lofoten Nord · Henningsvær → Himmeltindan (931 m) / Mannen → Uttakleiv',
             from: 'Svolvær', to: 'Uttakleiv / Haukland Beach (Lofoten)',
             lat: 68.2108, lon: 13.5210, km: 90, hours: '1h 45m + 4h montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
-            sleep: 'Uttakleiv Beach / Haukland Beach (spot Aurora #1 delle Lofoten!)',
+            sleep: 'Uttakleiv Beach / Haukland Beach (spot Aurora #1 delle Lofoten — vista 360° dalla JB Space!)',
             notes: 'Sosta nel villaggio su scogli di Henningsvær, poi salita fast & light con ramponi su Mannen (400 m) o Himmeltindan (931 m se manto sicuro). Notte in riva all’oceano ad Uttakleiv.',
           },
           {
@@ -172,8 +173,8 @@
             id: 'win-18', day: 18, date: '2027-03-11', title: 'Lofoten Sud · Reinebringen (448 m) con ramponi → Reine & Å',
             from: 'Ramberg', to: 'Reine / Moskenes (Lofoten)',
             lat: 67.9325, lon: 13.0886, km: 45, hours: '1h 00m + 3h ramponi',
-            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 55,
-            sleep: 'Rorbu / Hytte calda a Moskenes (asciuga attrezzatura prima del traghetto!)',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 45,
+            sleep: 'Campeggio / Area 220V Moskenes (doccia calda e asciugatura prima del traghetto!)',
             notes: 'Gradinata innevata di Reinebringen con ramponi obbligatori e piccozza (attenzione al ghiaccio vivo sugli scalini in pietra e al vento in cresta!). Pomeriggio tra i rorbuer rossi di Reine e il villaggio di Å.',
           },
           {
@@ -182,7 +183,7 @@
             lat: 67.2804, lon: 14.4049, km: 20, hours: '30m + 3h 30m nave',
             surface: 'ferry', status: 'planned', tollEur: 95, stayEur: 0,
             sleep: 'Area sosta tranquilla appena a sud di Bodø verso Saltstraumen',
-            notes: 'Mezza giornata di margine alle Lofoten per eventuale finestra meteo/Aurora, poi imbarco sul traghetto Torghatten Nord Moskenes → Bodø (attivo tutto l’anno, prenota prima; controlla vento sul Vestfjorden!).',
+            notes: 'Mezza giornata di margine alle Lofoten per eventuale finestra meteo/Aurora, poi imbarco sul traghetto Torghatten Nord Moskenes → Bodø (attivo tutto l’anno, tariffa <6 m, prenota prima!).',
           },
           {
             id: 'win-20', day: 20, date: '2027-03-13', title: 'Bodø → Saltstraumen → Kystriksveien (Fv17) → Svartisen → Kilboghamn',
@@ -205,8 +206,8 @@
             from: 'Brønnøysund', to: 'Trondheim (NO)',
             lat: 63.4305, lon: 10.3951, km: 355, hours: '5h 40m (incl. 2 traghetti)',
             surface: 'ferry', status: 'planned', tollEur: 34, stayEur: 45,
-            sleep: 'Campeggio / Hytte Trondheim (doccia calda, lavatrice, spesa e controllo livelli Duster)',
-            notes: 'Ultimi due traghetti della Fv17 e arrivo a Trondheim (quartiere storico Bakklandet e Cattedrale di Nidaros). Tappa tecnica perfetta per ricaricare viveri e controllare gomme/olio.',
+            sleep: 'Campeggio Trondheim fuori centro (parcheggio aperto >2,15 m · doccia, lavatrice e check semiassi/olio)',
+            notes: 'Ultimi due traghetti della Fv17 e arrivo a Trondheim (parcheggia sempre all’aperto: i garage sotterranei sono max 2,00–2,10 m!). Tappa tecnica per bucato, viveri e controllo cuffie semiassi/olio.',
           },
           {
             id: 'win-23', day: 23, date: '2027-03-16', title: 'Trondheim → Dovrefjell (Kongsvoll) · Safari invernale ai Buoi Muschiati!',
@@ -228,9 +229,9 @@
             id: 'win-25', day: 25, date: '2027-03-18', title: 'Flåm → Voss → Bergen (Bryggen) → Hardangerfjord → Odda',
             from: 'Flåm', to: 'Odda (Hardangerfjord)',
             lat: 60.0691, lon: 6.5456, km: 295, hours: '5h 00m',
-            surface: 'road', status: 'planned', tollEur: 18, stayEur: 45,
-            sleep: 'Hytte / Campeggio Odda (ultima notte calda in Norvegia)',
-            notes: 'Mattina sul molo storico Bryggen a Bergen, poi percorso panoramico (E16 + Fv7 + ponte Hardangerbrua, tutto aperto tutto l’anno) lungo il fiordo di Hardanger fino a Odda.',
+            surface: 'road', status: 'planned', tollEur: 18, stayEur: 0,
+            sleep: 'Bivacco libero panoramico sull’Hardangerfjord / Odda (con JB Space + Falcon annex!)',
+            notes: 'A Bergen parcheggia all’aperto (evita garage bassi e ZTL centrale), visita Bryggen a piedi, poi E16 + Fv7 + ponte Hardangerbrua lungo il fiordo fino a Odda.',
           },
           {
             id: 'win-26', day: 26, date: '2027-03-19', title: 'Odda → Låtefossen → Ryfylke (Rv13) ⛴ → Preikestolen (604 m) con ramponi!',
@@ -241,20 +242,20 @@
             notes: 'Cascata Låtefossen ghiacciata, Rv13 Ryfylke + traghetto Nesvik–Hjelmeland (16 €). Salita invernale sul pulpito di Preikestolen (parcheggio 25 €) con ramponi ai piedi: a marzo è innevato e quasi deserto, uno spettacolo unico!',
           },
           {
-            id: 'win-27', day: 27, date: '2027-03-20', title: 'Equinozio! Preikestolen → Kristiansand ⛴ Hirtshals → Flensburg (DE)',
+            id: 'win-27', day: 27, date: '2027-03-20', title: 'Equinozio! Preikestolen → Kristiansand ⛴ Hirtshals (>2m!) → Flensburg',
             from: 'Preikestolen (NO)', to: 'Flensburg (DE)',
             lat: 54.7937, lon: 9.4469, km: 495, hours: '5h 30m + 2h 15m nave',
-            surface: 'ferry', status: 'planned', tollEur: 135, stayEur: 0,
+            surface: 'ferry', status: 'planned', tollEur: 175, stayEur: 0,
             sleep: 'Area sosta confine Danimarca–Germania (Flensburg)',
-            notes: 'Rientro mattutino verso Kristiansand, traghetto Fjord Line / Color Line verso Hirtshals (2h15, attivo tutto l’anno) e discesa rilassata nello Jutland fino al confine tedesco.',
+            notes: 'IMPORTANTE ALTEZZA: prenota il traghetto Kristiansand → Hirtshals (Fjord Line / Color Line, 2h15) nella fascia >2,00 m di altezza (Duster +5 cm + JB Space = ~2,15 m, +40 € rispetto auto bassa) per imbarcare sul ponte alto senza problemi!',
           },
           {
             id: 'win-28', day: 28, date: '2027-03-21', title: 'Flensburg → Amburgo → Norimberga → Monaco (DE) · Entra il 2° Stipendio!',
             from: 'Flensburg (DE)', to: 'Monaco di Baviera (DE)',
-            lat: 48.1351, lon: 11.5820, km: 780, hours: '8h 00m',
+            lat: 48.1351, lon: 11.5820, km: 780, hours: '8h 15m',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 20,
-            sleep: 'Area camper Baviera / sud di Monaco (DE)',
-            notes: '21 Marzo: entra il 2° stipendio! Rientro suddiviso in 3 tappe comode (che ti fanno anche da margine jolly di +1 giorno se hai avuto una tormenta al nord). Tieni 110–115 km/h costanti.',
+            sleep: 'Area camper fuori centro Baviera / sud di Monaco (fuori Umweltzone)',
+            notes: '21 Marzo: entra il 2° stipendio! Rientro in 3 tappe comode a 105–110 km/h (risparmio gasolio + margine di 1 giorno se hai avuto una tormenta al nord).',
           },
           {
             id: 'win-29', day: 29, date: '2027-03-22', title: 'Monaco → Passo del Brennero → Bologna / Firenze',
@@ -270,28 +271,28 @@
             lat: 41.4900, lon: 13.8300, km: 410, hours: '4h 15m',
             surface: 'road', status: 'planned', tollEur: 30, stayEur: 0,
             sleep: 'Casa — Cassino 03043! (9.225 km artici completati)',
-            notes: 'Arrivo rilassato a Cassino (03043)! 30 giorni, 15 notti sotto l’Ovale Aurorale, 11 vette/escursioni invernali, 9.225 km in Duster 4x4: scarica subito le tracce Garmin e le foto dell’Aurora in Diario Viandante!',
+            notes: 'Arrivo rilassato a Cassino (03043)! 30 giorni, 15 notti sotto l’Ovale Aurorale nella James Baroud Space, 11 vette invernali, 9.225 km in Duster 4x4: scarica subito tracce Garmin e foto dell’Aurora in Diario Viandante!',
           },
         ],
         checklist: [
-          { id: 'wc-01', cat: 'Dacia Duster 4x4 & Meccanica Artica (-25°C)', text: '4 gomme INVERNALI vere 3PMSF (ideale mescola nordica Nokian/Continental; NO 4 stagioni/A/T sul ghiaccio vivo!) + catene da neve rapide', done: false },
-          { id: 'wc-02', cat: 'Dacia Duster 4x4 & Meccanica Artica (-25°C)', text: 'Test batteria (min. 720A CCA / AGM) + controllo 4 candelette preriscaldo 1.5 dCi prima di partire!', done: false },
-          { id: 'wc-03', cat: 'Dacia Duster 4x4 & Meccanica Artica (-25°C)', text: 'Arrivare in Svezia con serbatoio quasi vuoto e rifornire SOLO Diesel Artico (-32°C / -40°C) + flacone additivo antigelo scorta', done: false },
-          { id: 'wc-04', cat: 'Dacia Duster 4x4 & Meccanica Artica (-25°C)', text: 'Antigelo radiatore a -35°C, lavavetri -30°C, grasso siliconico su guarnizioni portiere, pala da neve pieghevole + strops/grilli', done: false },
-          { id: 'wc-05', cat: 'Dacia Duster 4x4 & Meccanica Artica (-25°C)', text: 'Tagliando completo pre-9.200 km (olio 5W-30 sintetico per avviamenti a freddo, filtro gasolio NUOVO, pastiglie freno)', done: false },
-          { id: 'wc-06', cat: 'Alpinismo Invernale Fast & Light', text: 'Ramponi 12 punte + ramponcini trail ghiaccio + 1 piccozza leggera (Petzl Ride/Gully)', done: false },
-          { id: 'wc-07', cat: 'Alpinismo Invernale Fast & Light', text: 'Ciaspole leggere da alpinismo (fondamentali su 1m di neve a Lyngen, Abisko, Senja e Dovrefjell!)', done: false },
-          { id: 'wc-08', cat: 'Alpinismo Invernale Fast & Light', text: 'ARTVA + Pala + Sonda (obbligatori se esci su pendii >30° a Lyngen/Senja/Lofoten) + controllo quotidiano Varsom.no', done: false },
-          { id: 'wc-09', cat: 'Alpinismo Invernale Fast & Light', text: 'Scarponi invernali caldi ramponabili, guscio Gore-Tex, piumino expedition, moffole calde, maschera sci antivento + frontale', done: false },
-          { id: 'wc-10', cat: 'Bivacco Artico & Riscaldamento', text: 'Riscaldatore gasolio portatile/fisso 2kW (Planar/Cinebasto) OPPURE alternare notti in Duster a hytter calde ogni 3-4 giorni', done: false },
-          { id: 'wc-11', cat: 'Bivacco Artico & Riscaldamento', text: 'Sacco a pelo comfort -15°C / -20°C + materassino R-value >= 5.5 + oscuranti termici finestrini Duster', done: false },
-          { id: 'wc-12', cat: 'Bivacco Artico & Riscaldamento', text: 'Fornello benzina/multifuel o gas invernale propano-isobutano (il butano normale NON accende sotto 0°C!) + thermos 1L', done: false },
-          { id: 'wc-13', cat: 'Bivacco Artico & Riscaldamento', text: 'Scorta cambusa IT/Svezia + tanica acqua tenuta dentro l’abitacolo per non farla congelare', done: false },
-          { id: 'wc-14', cat: 'Documenti, Traghetti & App Invernali', text: 'Registrazione targa Epass24 / AutoPASS + FerryPay (pedaggi e traghetti invernali Fv17 + Melbu–Fiskebøl)', done: false },
-          { id: 'wc-15', cat: 'Documenti, Traghetti & App Invernali', text: 'Prenotazione traghetti: Puttgarden–Rødby, Moskenes–Bodø (Lofoten) e Kristiansand–Hirtshals', done: false },
-          { id: 'wc-16', cat: 'Documenti, Traghetti & App Invernali', text: 'App essenziali: Vegvesen Trafikk (stato strade/kolonnekjøring), Varsom (valanghe), Yr.no, My Aurora Forecast, Park4Night', done: false },
-          { id: 'wc-17', cat: 'Foto Aurora & Sicurezza', text: 'Treppiede stabile + grandangolo luminoso (f/1.8–2.8) + 2 batterie extra tenute in tasca al caldo (a -15°C si scaricano in 20 min!)', done: false },
-          { id: 'wc-18', cat: 'Foto Aurora & Sicurezza', text: 'Orologio Garmin + GPX esportato da Roadbook Studio su OsmAnd offline + powerbank 20.000 mAh + coperta termica', done: false },
+          { id: 'wc-01', cat: 'Duster +5cm & Meccanica Artica (No FAP/EGR)', text: '4 gomme INVERNALI vere 3PMSF (ideale mescola nordica; NO A/T o 4 stagioni sul ghiaccio!) + catene rapide + convergenza fresca', done: false },
+          { id: 'wc-02', cat: 'Duster +5cm & Meccanica Artica (No FAP/EGR)', text: 'Controllo cuffie semiassi (con +5 cm a -20°C la gomma vecchia si crepa!), batteria >=720A CCA/AGM e tutte e 4 le candelette', done: false },
+          { id: 'wc-03', cat: 'Duster +5cm & Meccanica Artica (No FAP/EGR)', text: 'Copertura metà mascherina radiatore (senza EGR il 1.5 dCi scalda lento a -20°C!) + controllo termostato + antigelo -35°C', done: false },
+          { id: 'wc-04', cat: 'Duster +5cm & Meccanica Artica (No FAP/EGR)', text: 'Arrivare in Svezia quasi a riserva e rifornire SOLO Diesel Artico (-32°C/-40°C) + flacone additivo antigelo scorta', done: false },
+          { id: 'wc-05', cat: 'Duster +5cm & Meccanica Artica (No FAP/EGR)', text: 'Tagliando pre-9.200 km (olio 5W-30 sintetico, filtro gasolio NUOVO, pastiglie) + verifica scarico senza fumo nero (controlli Austria)', done: false },
+          { id: 'wc-06', cat: 'James Baroud Space + Tendalino Falcon', text: 'Kit isolante termico interno James Baroud Space + sottomaterasso anticondensa 3D mesh (+6/+8°C e zero ghiaccio interno!)', done: false },
+          { id: 'wc-07', cat: 'James Baroud Space + Tendalino Falcon', text: 'Riscaldatore gasolio portatile 2kW in valigetta (Diesel Artico) + tubo prolunga per scaldare annex Falcon la sera e JB Space la notte!', done: false },
+          { id: 'wc-08', cat: 'James Baroud Space + Tendalino Falcon', text: 'Rilevatore Monossido di Carbonio (CO) a batteria appeso dentro la JB Space (obbligatorio con riscaldatore!) + scarico sottovento', done: false },
+          { id: 'wc-09', cat: 'James Baroud Space + Tendalino Falcon', text: 'Viti da ghiaccio / picchetti avvitabili + avvitatore 18V per pareti Falcon (i picchetti normali non entrano nel suolo gelato!) + spazzola neve pistoni Space', done: false },
+          { id: 'wc-10', cat: 'Alpinismo Invernale Fast & Light', text: 'Ramponi 12 punte + ramponcini trail ghiaccio + 1 piccozza leggera (Petzl Ride/Gully)', done: false },
+          { id: 'wc-11', cat: 'Alpinismo Invernale Fast & Light', text: 'Ciaspole leggere da alpinismo (fondamentali su 1m di neve a Lyngen, Abisko, Senja e Dovrefjell!)', done: false },
+          { id: 'wc-12', cat: 'Alpinismo Invernale Fast & Light', text: 'ARTVA + Pala + Sonda (obbligatori se esci su pendii >30° a Lyngen/Senja/Lofoten) + controllo quotidiano Varsom.no', done: false },
+          { id: 'wc-13', cat: 'Alpinismo Invernale Fast & Light', text: 'Scarponi invernali caldi ramponabili, guscio Gore-Tex, piumino expedition, moffole, maschera sci antivento + sacco a pelo -15°C', done: false },
+          { id: 'wc-14', cat: 'Documenti, Altezza >2,15m & Traghetti', text: 'Prenota Puttgarden–Rødby e Kristiansand–Hirtshals nella fascia ALTEZZA >2,00 m (Duster +5 cm + JB Space = ~2,15 m!)', done: false },
+          { id: 'wc-15', cat: 'Documenti, Altezza >2,15m & Traghetti', text: 'Registrazione targa Epass24 / AutoPASS + FerryPay (i traghetti interni norvegesi contano solo lunghezza <6 m: zero extra!)', done: false },
+          { id: 'wc-16', cat: 'Documenti, Altezza >2,15m & Traghetti', text: 'App essenziali: Vegvesen Trafikk, Varsom (valanghe), Yr.no, My Aurora Forecast, Park4Night · Evita sempre Umweltzone DE e garage <2,15 m!', done: false },
+          { id: 'wc-17', cat: 'Cambusa, Foto Aurora & Sicurezza', text: 'Fornello benzina/gas invernale propano-isobutano + tanica acqua in abitacolo + cambusa IT/Svezia', done: false },
+          { id: 'wc-18', cat: 'Cambusa, Foto Aurora & Sicurezza', text: 'Treppiede + grandangolo luminoso + batterie extra tenute al caldo + Garmin + GPX OsmAnd offline', done: false },
         ],
       },
       {
@@ -794,11 +795,17 @@
         if (parsed && Array.isArray(parsed.roadbooks) && parsed.roadbooks.length) {
           let changed = false;
           for (const id of ['rb-scandinavia-30gg', 'rb-scandinavia-inverno-30gg']) {
-            if (!parsed.roadbooks.some((r) => r.id === id)) {
-              const tmpl = defaults.find((d) => d.id === id);
-              if (tmpl) {
-                parsed.roadbooks.unshift(tmpl);
-                if (id === 'rb-scandinavia-inverno-30gg') parsed.activeId = id;
+            const tmpl = defaults.find((d) => d.id === id);
+            if (!tmpl) continue;
+            const existingIdx = parsed.roadbooks.findIndex((r) => r.id === id);
+            if (existingIdx === -1) {
+              parsed.roadbooks.unshift(tmpl);
+              if (id === 'rb-scandinavia-inverno-30gg') parsed.activeId = id;
+              changed = true;
+            } else if (id === 'rb-scandinavia-inverno-30gg' && (parsed.roadbooks[existingIdx].schemaRev || 0) < (tmpl.schemaRev || 0)) {
+              const hasProgress = parsed.roadbooks[existingIdx].stages?.some((s) => s.status === 'done');
+              if (!hasProgress) {
+                parsed.roadbooks[existingIdx] = tmpl;
                 changed = true;
               }
             }
