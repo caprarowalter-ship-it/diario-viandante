@@ -22,11 +22,11 @@
     return [
       {
         id: 'rb-scandinavia-inverno-30gg',
-        schemaRev: 2,
-        name: 'Scandinavia Inverno Artico 30gg · Aurora & Ramponi (22 Feb → 23 Mar)',
-        subtitle: 'Spedizione invernale di 30 giorni (22 Feb → 23 Mar, 2 stipendi del 21) da Cassino (03043) in Duster 4x4 1.5 dCi (+5 cm · no FAP/EGR · tenda da tetto James Baroud Space + tendalino Falcon con pareti): strade e traghetti 100% APERTI IN INVERNO + tariffe nave altezza >2,10 m + 15 notti sotto l’Ovale Aurorale!',
-        season: '22 Febbraio – 23 Marzo (Picco Aurora Artica)',
-        startDate: '2027-02-22',
+        schemaRev: 3,
+        name: 'Scandinavia Inverno Artico 30gg · Aurora & Ramponi (20 Feb → 21 Mar)',
+        subtitle: 'Spedizione invernale di 30 giorni (20 Feb → 21 Mar, 2 stipendi del 21) da Cassino (03043) in Duster 4x4 1.5 dCi (+5 cm · no FAP/EGR · tenda da tetto James Baroud Space + tendalino Falcon con pareti): strade e traghetti 100% APERTI IN INVERNO + tariffe nave altezza >2,10 m + 15 notti sotto l’Ovale Aurorale!',
+        season: '20 Febbraio – 21 Marzo (Picco Aurora Artica)',
+        startDate: '2027-02-20',
         vehicle: 'Dacia Duster 4x4 1.5 dCi (+5 cm · no FAP/EGR · JB Space + Falcon)',
         consumptionL100: 8.2,
         fuelPriceEur: 1.92,
@@ -34,15 +34,15 @@
         crew: 1,
         stages: [
           {
-            id: 'win-01', day: 1, date: '2027-02-22', title: 'Cassino (03043) → Passo del Brennero → Rosenheim (DE)',
+            id: 'win-01', day: 1, date: '2027-02-20', title: 'Cassino (03043) → Passo del Brennero → Rosenheim (DE)',
             from: 'Cassino (03043)', to: 'Rosenheim / Baviera sud (DE)',
             lat: 47.8561, lon: 12.1289, km: 860, hours: '9h 00m',
             surface: 'road', status: 'planned', tollEur: 76, stayEur: 15,
             sleep: 'Area sosta camper fuori centro Rosenheim / Chiemsee (DE — evita Umweltzone!)',
-            notes: 'Partenza il 22 Feb! Con +5 cm + James Baroud Space + Falcon tieni 105–110 km/h (~8,2 L/100km vs 10+ L/100km a 140 km/h: risparmi ~250 €!). Austria/Tirolo: mappa pulita senza fumo nero e ruote a filo parafango. Gasolio invernale in Austria. Evita sempre i centri città tedeschi (Umweltzone) e i parcheggi sotterranei (<2,15 m)!',
+            notes: 'Partenza sabato 20 Feb (zero traffico tir su A1/Brennero; domani entra lo stipendio del 21)! Con +5 cm + James Baroud Space + Falcon tieni 105–110 km/h (~8,2 L/100km vs 10+ L/100km a 140 km/h: risparmi ~250 €!). Austria/Tirolo: mappa pulita senza fumo nero e ruote a filo parafango. Gasolio invernale in Austria. Evita sempre i centri città tedeschi (Umweltzone) e i parcheggi sotterranei (<2,15 m)!',
           },
           {
-            id: 'win-02', day: 2, date: '2027-02-23', title: 'Baviera → Amburgo → Puttgarden ⛴ Rødby (>2m!) → Ponte Øresund → Malmö',
+            id: 'win-02', day: 2, date: '2027-02-21', title: 'Baviera → Amburgo → Puttgarden ⛴ Rødby (>2m!) → Ponte Øresund → Malmö',
             from: 'Rosenheim (DE)', to: 'Malmö / Svezia sud (SE)',
             lat: 55.6050, lon: 13.0038, km: 920, hours: '9h 45m (incl. nave 45m)',
             surface: 'ferry', status: 'planned', tollEur: 170, stayEur: 0,
@@ -50,7 +50,7 @@
             notes: 'IMPORTANTE ALTEZZA: Duster +5 cm + JB Space chiusa = ~2,15 m! Prenota il traghetto Puttgarden–Rødby (e poi Kristiansand–Hirtshals) nella fascia altezza >2,00 m (+40 € a tratta). Arriva in Svezia quasi a riserva per mettere solo Diesel Artico (-32°C)!',
           },
           {
-            id: 'win-03', day: 3, date: '2027-02-24', title: 'Malmö → Stoccolma bypass (E4) → Sundsvall (Golfo di Botnia)',
+            id: 'win-03', day: 3, date: '2027-02-22', title: 'Malmö → Stoccolma bypass (E4) → Sundsvall (Golfo di Botnia)',
             from: 'Malmö (SE)', to: 'Sundsvall (SE)',
             lat: 62.3908, lon: 17.3069, km: 960, hours: '9h 45m',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 20,
@@ -58,7 +58,7 @@
             notes: 'Evita il centro di Stoccolma (Miljözon) restando su E4 bypass gratuita! 1° pieno Diesel Artico (-32°C) + spesa grossa ICA/Lidl. Senza EGR il 1.5 dCi al freddo scalda più lento: monta metà copertura mascherina radiatore tenendo d’occhio la temperatura acqua!',
           },
           {
-            id: 'win-04', day: 4, date: '2027-02-25', title: 'Sundsvall → Luleå → Circolo Polare Artico → Kiruna / Icehotel',
+            id: 'win-04', day: 4, date: '2027-02-23', title: 'Sundsvall → Luleå → Circolo Polare Artico → Kiruna / Icehotel',
             from: 'Sundsvall (SE)', to: 'Kiruna / Jukkasjärvi (Lapponia SE)',
             lat: 67.8558, lon: 20.2253, km: 860, hours: '9h 15m',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 45,
@@ -66,7 +66,7 @@
             notes: 'Superi il Circolo Polare Artico! 1ª NOTTE SOTTO L’OVALE AURORALE (a -20°C zero problemi FAP/EGR sul tuo 1.5 dCi, ma con 220V tieni batteria calda e provi il tubo del riscaldatore 2kW dentro il Falcon con pareti e la JB Space). Visita Icehotel Jukkasjärvi.',
           },
           {
-            id: 'win-05', day: 5, date: '2027-02-26', title: 'Kiruna → Abisko (Blue Hole) · Nuolja (1.164 m) con ciaspole & ramponi',
+            id: 'win-05', day: 5, date: '2027-02-24', title: 'Kiruna → Abisko (Blue Hole) · Nuolja (1.164 m) con ciaspole & ramponi',
             from: 'Kiruna (SE)', to: 'Abisko National Park (Torneträsk)',
             lat: 68.3495, lon: 18.8312, km: 95, hours: '1h 15m + 5h montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
@@ -74,7 +74,7 @@
             notes: 'Fine della salita veloce! A fine febbraio hai ~9h30 di luce e cieli secchi: salita fast & light su Nuolja con ciaspole/ramponi. Con il riscaldatore 2kW nel tubo della JB Space + kit termico, guardi l’Aurora dal sacco a pelo al caldo con zero condensa!',
           },
           {
-            id: 'win-06', day: 6, date: '2027-02-27', title: 'Abisko · Canyon Ghiacciato & Lapporten / Låkktatjåkka + 2ª Notte Aurora',
+            id: 'win-06', day: 6, date: '2027-02-25', title: 'Abisko · Canyon Ghiacciato & Lapporten / Låkktatjåkka + 2ª Notte Aurora',
             from: 'Abisko', to: 'Abisko / Björkliden (SE)',
             lat: 68.4042, lon: 18.6850, km: 30, hours: '30m + 5h montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
@@ -82,7 +82,7 @@
             notes: 'Escursione con ramponi nel canyon ghiacciato di Abisko e creste panoramiche verso Lapporten. Prima di chiudere la James Baroud Space al mattino spazzola sempre via neve/ghiaccio da guscio, guarnizioni e pistoni a gas! Ultimo pieno Diesel Artico in Svezia.',
           },
           {
-            id: 'win-07', day: 7, date: '2027-02-28', title: 'Abisko → Confine Norvegia → Lyngen Alps (Lyngseidet)',
+            id: 'win-07', day: 7, date: '2027-02-26', title: 'Abisko → Confine Norvegia → Lyngen Alps (Lyngseidet)',
             from: 'Abisko (SE)', to: 'Lyngseidet / Lyngen Alps (NO)',
             lat: 69.5762, lon: 20.2189, km: 230, hours: '3h 30m',
             surface: 'ferry', status: 'planned', tollEur: 14, stayEur: 0,
@@ -90,7 +90,7 @@
             notes: 'Ingresso in Norvegia su E10/E6 sempre spazzata. Sui traghetti interni norvegesi si paga solo la LUNGHEZZA (<6 m: la Duster è 4,31 m), quindi nessun sovrapprezzo per la tenda da tetto! Targa su Epass24 / FerryPay.',
           },
           {
-            id: 'win-08', day: 8, date: '2027-03-01', title: 'Lyngen Alps · Blåvatnet ghiacciato & Rørnestinden / Kvalvikfjellet',
+            id: 'win-08', day: 8, date: '2027-02-27', title: 'Lyngen Alps · Blåvatnet ghiacciato & Rørnestinden / Kvalvikfjellet',
             from: 'Lyngseidet', to: 'Lyngen Alps / Koppangen (NO)',
             lat: 69.6805, lon: 20.1740, km: 35, hours: '40m + 5h montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
@@ -98,7 +98,7 @@
             notes: 'ALPINISMO INVERNALE FAST & LIGHT: controllo obbligatorio bollettino valanghe Varsom.no prima di salire! Se pericolo >= 3 resta su dorsali sicure <30° (Blåvatnet / Rørnestinden spalla); con manto assestato, ciaspole + ramponi + 1 piccozza + ARTVA/pala/sonda.',
           },
           {
-            id: 'win-09', day: 9, date: '2027-03-02', title: 'Lyngen → Tromsø (spesa) · Fløya / Sherpatrappa (671 m) → Kvaløya',
+            id: 'win-09', day: 9, date: '2027-02-28', title: 'Lyngen → Tromsø (spesa) · Fløya / Sherpatrappa (671 m) → Kvaløya',
             from: 'Lyngen Alps', to: 'Ersfjordbotn, Isola di Kvaløya (NO)',
             lat: 69.6944, lon: 18.6177, km: 115, hours: '2h 15m + 3h ramponi',
             surface: 'trek', status: 'planned', tollEur: 14, stayEur: 0,
@@ -106,7 +106,7 @@
             notes: 'Salita fast & light con ramponi su Fløya (671 m) sopra Tromsø al tramonto artico, poi 25 min fino al fiordo incassato di Ersfjordbotn sull’isola di Kvaløya per la notte sotto l’Aurora.',
           },
           {
-            id: 'win-10', day: 10, date: '2027-03-03', title: 'Isola di Kvaløya · Brosmetinden (525 m) & Sommarøy Artica',
+            id: 'win-10', day: 10, date: '2027-03-01', title: 'Isola di Kvaløya · Brosmetinden (525 m) & Sommarøy Artica',
             from: 'Ersfjordbotn', to: 'Sommarøy, Kvaløya (NO)',
             lat: 69.6345, lon: 18.0085, km: 55, hours: '1h 10m + 4h montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
@@ -114,7 +114,7 @@
             notes: 'Salita veloce e super panoramica su Brosmetinden (525 m, cresta sicura anche con neve, vista sui fiordi di Kvaløya) con ciaspole/ramponi. Pomeriggio tra i ponti e le baie turchesi innevate di Sommarøy.',
           },
           {
-            id: 'win-11', day: 11, date: '2027-03-04', title: 'Kvaløya → Finnsnes (Ponte Gisundbrua) → Isola di Senja (Ersfjordstranda)',
+            id: 'win-11', day: 11, date: '2027-03-02', title: 'Kvaløya → Finnsnes (Ponte Gisundbrua) → Isola di Senja (Ersfjordstranda)',
             from: 'Sommarøy / Tromsø', to: 'Ersfjordstranda, Senja (NO)',
             lat: 69.4865, lon: 17.3924, km: 210, hours: '3h 30m',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
@@ -122,7 +122,7 @@
             notes: 'IMPORTANTE INVERNO: il traghetto estivo Brensholmen–Botnhamn è chiuso! Si entra comodamente a Senja dal ponte di Finnsnes (strada 86 + 862 aperta tutto l’anno). Notte Aurora iconica ad Ersfjordstranda.',
           },
           {
-            id: 'win-12', day: 12, date: '2027-03-05', title: 'Isola di Senja · Hesten (556 m) & Segla (639 m) all’alba con ramponi',
+            id: 'win-12', day: 12, date: '2027-03-03', title: 'Isola di Senja · Hesten (556 m) & Segla (639 m) all’alba con ramponi',
             from: 'Ersfjordstranda', to: 'Fjordgård / Segla (Senja)',
             lat: 69.5072, lon: 17.5844, km: 30, hours: '35m + 4h montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
@@ -130,7 +130,7 @@
             notes: 'Salita invernale con ramponi e piccozza su Hesten per la vista da cartolina sulla parete ghiacciata di Segla (verifica sempre cornici di neve in cresta e Varsom.no prima di salire sul filo di Segla!).',
           },
           {
-            id: 'win-13', day: 13, date: '2027-03-06', title: 'Isola di Senja · Husfjellet (632 m) Fast & Light + Doccia & Bucato',
+            id: 'win-13', day: 13, date: '2027-03-04', title: 'Isola di Senja · Husfjellet (632 m) Fast & Light + Doccia & Bucato',
             from: 'Mefjordvær', to: 'Skaland / Senja sud (NO)',
             lat: 69.4425, lon: 17.2950, km: 40, hours: '45m + 4h montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 45,
@@ -138,7 +138,7 @@
             notes: 'Husfjellet (632 m) da Skaland è la gita invernale più sicura e scenografica di Senja (vista sui Denti del Diavolo dall’alto!). Attenzione al vento costiero sul tendalino Falcon: chiudilo sempre prima di dormire se previste raffiche >30 km/h!',
           },
           {
-            id: 'win-14', day: 14, date: '2027-03-07', title: 'Senja → Finnsnes → Bjerkvik → Vesterålen / Andenes (Strada Artica Fv82)',
+            id: 'win-14', day: 14, date: '2027-03-05', title: 'Senja → Finnsnes → Bjerkvik → Vesterålen / Andenes (Strada Artica Fv82)',
             from: 'Senja', to: 'Andenes / Bleik, Vesterålen (NO)',
             lat: 69.3143, lon: 16.1194, km: 265, hours: '4h 15m',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
@@ -146,7 +146,7 @@
             notes: 'Discesa verso l’arcipelago selvaggio delle Vesterålen: zero turismo di massa, strada panoramica Fv82 sull’oceano (aperta tutto l’anno) e tramonti rosa polari.',
           },
           {
-            id: 'win-15', day: 15, date: '2027-03-08', title: 'Andenes → Traghetto invernale Melbu–Fiskebøl → Svolvær (Lofoten)',
+            id: 'win-15', day: 15, date: '2027-03-06', title: 'Andenes → Traghetto invernale Melbu–Fiskebøl → Svolvær (Lofoten)',
             from: 'Andenes (Vesterålen)', to: 'Svolvær, Isole Lofoten (NO)',
             lat: 68.2342, lon: 14.5683, km: 205, hours: '3h 30m (incl. nave 25m)',
             surface: 'ferry', status: 'planned', tollEur: 16, stayEur: 0,
@@ -154,7 +154,7 @@
             notes: 'Traghetto Melbu–Fiskebøl (attivo tutto l’anno, 25 min, tariffa a lunghezza <6 m su FerryPay) e ingresso spettacolare alle Lofoten innevate! Marzo è il mese della pesca allo Skrei.',
           },
           {
-            id: 'win-16', day: 16, date: '2027-03-09', title: 'Lofoten Nord · Henningsvær → Himmeltindan (931 m) / Mannen → Uttakleiv',
+            id: 'win-16', day: 16, date: '2027-03-07', title: 'Lofoten Nord · Henningsvær → Himmeltindan (931 m) / Mannen → Uttakleiv',
             from: 'Svolvær', to: 'Uttakleiv / Haukland Beach (Lofoten)',
             lat: 68.2108, lon: 13.5210, km: 90, hours: '1h 45m + 4h montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
@@ -162,7 +162,7 @@
             notes: 'Sosta nel villaggio su scogli di Henningsvær, poi salita fast & light con ramponi su Mannen (400 m) o Himmeltindan (931 m se manto sicuro). Notte in riva all’oceano ad Uttakleiv.',
           },
           {
-            id: 'win-17', day: 17, date: '2027-03-10', title: 'Lofoten Centro · Fredvang → Ryten (543 m) & Kvalvika Beach innevata',
+            id: 'win-17', day: 17, date: '2027-03-08', title: 'Lofoten Centro · Fredvang → Ryten (543 m) & Kvalvika Beach innevata',
             from: 'Uttakleiv', to: 'Fredvang / Ramberg (Lofoten)',
             lat: 68.0846, lon: 13.1066, km: 50, hours: '1h 05m + 4h montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
@@ -170,7 +170,7 @@
             notes: 'Ponti di Fredvang e salita invernale con ciaspole/ramponi su Ryten (543 m) a picco sulla baia bianca di Kvalvika. A inizio marzo hai già oltre 11 ore di luce!',
           },
           {
-            id: 'win-18', day: 18, date: '2027-03-11', title: 'Lofoten Sud · Reinebringen (448 m) con ramponi → Reine & Å',
+            id: 'win-18', day: 18, date: '2027-03-09', title: 'Lofoten Sud · Reinebringen (448 m) con ramponi → Reine & Å',
             from: 'Ramberg', to: 'Reine / Moskenes (Lofoten)',
             lat: 67.9325, lon: 13.0886, km: 45, hours: '1h 00m + 3h ramponi',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 45,
@@ -178,7 +178,7 @@
             notes: 'Gradinata innevata di Reinebringen con ramponi obbligatori e piccozza (attenzione al ghiaccio vivo sugli scalini in pietra e al vento in cresta!). Pomeriggio tra i rorbuer rossi di Reine e il villaggio di Å.',
           },
           {
-            id: 'win-19', day: 19, date: '2027-03-12', title: 'Lofoten Jolly Meteo + Traghetto invernale Moskenes → Bodø (3h 30m)',
+            id: 'win-19', day: 19, date: '2027-03-10', title: 'Lofoten Jolly Meteo + Traghetto invernale Moskenes → Bodø (3h 30m)',
             from: 'Moskenes (Lofoten)', to: 'Bodø (NO)',
             lat: 67.2804, lon: 14.4049, km: 20, hours: '30m + 3h 30m nave',
             surface: 'ferry', status: 'planned', tollEur: 95, stayEur: 0,
@@ -186,7 +186,7 @@
             notes: 'Mezza giornata di margine alle Lofoten per eventuale finestra meteo/Aurora, poi imbarco sul traghetto Torghatten Nord Moskenes → Bodø (attivo tutto l’anno, tariffa <6 m, prenota prima!).',
           },
           {
-            id: 'win-20', day: 20, date: '2027-03-13', title: 'Bodø → Saltstraumen → Kystriksveien (Fv17) → Svartisen → Kilboghamn',
+            id: 'win-20', day: 20, date: '2027-03-11', title: 'Bodø → Saltstraumen → Kystriksveien (Fv17) → Svartisen → Kilboghamn',
             from: 'Bodø', to: 'Kilboghamn (Fv17 · Circolo Polare)',
             lat: 66.4892, lon: 13.2269, km: 215, hours: '4h 30m (incl. 2 traghetti)',
             surface: 'ferry', status: 'planned', tollEur: 36, stayEur: 0,
@@ -194,7 +194,7 @@
             notes: 'La Fv17 Kystriksveien è APERTA TUTTO L’ANNO! Vortici di marea di Saltstraumen, ghiacciaio Svartisen immerso nella neve e attraversamento del Circolo Polare sul traghetto Jektvik–Kilboghamn. (Piano B in caso di tormenta: E6 interna via Mo i Rana.)',
           },
           {
-            id: 'win-21', day: 21, date: '2027-03-14', title: 'Fv17 · Kilboghamn → Sandnessjøen (Sette Sorelle) → Brønnøysund',
+            id: 'win-21', day: 21, date: '2027-03-12', title: 'Fv17 · Kilboghamn → Sandnessjøen (Sette Sorelle) → Brønnøysund',
             from: 'Kilboghamn', to: 'Brønnøysund / Torghatten (Fv17)',
             lat: 65.3987, lon: 12.0894, km: 235, hours: '4h 50m (incl. 2 traghetti)',
             surface: 'ferry', status: 'planned', tollEur: 38, stayEur: 0,
@@ -202,7 +202,7 @@
             notes: 'Seconda tappa spettacolare tra le isole della Fv17 con la catena delle Sette Sorelle completamente innevata sul mare. Breve salita con ramponcini dentro il grande arco naturale di Torghatten.',
           },
           {
-            id: 'win-22', day: 22, date: '2027-03-15', title: 'Fv17 · Brønnøysund → Steinkjer → Trondheim',
+            id: 'win-22', day: 22, date: '2027-03-13', title: 'Fv17 · Brønnøysund → Steinkjer → Trondheim',
             from: 'Brønnøysund', to: 'Trondheim (NO)',
             lat: 63.4305, lon: 10.3951, km: 355, hours: '5h 40m (incl. 2 traghetti)',
             surface: 'ferry', status: 'planned', tollEur: 34, stayEur: 45,
@@ -210,7 +210,7 @@
             notes: 'Ultimi due traghetti della Fv17 e arrivo a Trondheim (parcheggia sempre all’aperto: i garage sotterranei sono max 2,00–2,10 m!). Tappa tecnica per bucato, viveri e controllo cuffie semiassi/olio.',
           },
           {
-            id: 'win-23', day: 23, date: '2027-03-16', title: 'Trondheim → Dovrefjell (Kongsvoll) · Safari invernale ai Buoi Muschiati!',
+            id: 'win-23', day: 23, date: '2027-03-14', title: 'Trondheim → Dovrefjell (Kongsvoll) · Safari invernale ai Buoi Muschiati!',
             from: 'Trondheim', to: 'Dovrefjell / Hjerkinn (NO)',
             lat: 62.2230, lon: 9.5665, km: 165, hours: '2h 15m + 4h ciaspole/ramponi',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
@@ -218,7 +218,7 @@
             notes: 'PERLA INVERNALE: l’altopiano del Dovrefjell (su E6 sempre aperta!) è l’unico posto in Norvegia dove avvistare i Buoi Muschiati selvatici nella neve con ciaspole e ramponi! Mantieni sempre almeno 200 m di distanza dagli animali.',
           },
           {
-            id: 'win-24', day: 24, date: '2027-03-17', title: 'Dovrefjell → Otta → Fagernes → Lærdal Tunnel (24,5 km) → Flåm',
+            id: 'win-24', day: 24, date: '2027-03-15', title: 'Dovrefjell → Otta → Fagernes → Lærdal Tunnel (24,5 km) → Flåm',
             from: 'Dovrefjell (E6)', to: 'Flåm / Aurlandsfjord (NO)',
             lat: 60.8638, lon: 7.1140, km: 295, hours: '4h 45m',
             surface: 'road', status: 'planned', tollEur: 12, stayEur: 0,
@@ -226,7 +226,7 @@
             notes: 'ROTTA 100% APERTA IN INVERNO: evita i passi chiusi (Trollstigen, Sognefjellet, Aurlandsfjellet) passando da E6 → Rv51/E16 → chiesa vichinga di Borgund → tunnel di Lærdal (24,5 km illuminati). Salita al belvedere Stegastein se la stradina è aperta!',
           },
           {
-            id: 'win-25', day: 25, date: '2027-03-18', title: 'Flåm → Voss → Bergen (Bryggen) → Hardangerfjord → Odda',
+            id: 'win-25', day: 25, date: '2027-03-16', title: 'Flåm → Voss → Bergen (Bryggen) → Hardangerfjord → Odda',
             from: 'Flåm', to: 'Odda (Hardangerfjord)',
             lat: 60.0691, lon: 6.5456, km: 295, hours: '5h 00m',
             surface: 'road', status: 'planned', tollEur: 18, stayEur: 0,
@@ -234,7 +234,7 @@
             notes: 'A Bergen parcheggia all’aperto (evita garage bassi e ZTL centrale), visita Bryggen a piedi, poi E16 + Fv7 + ponte Hardangerbrua lungo il fiordo fino a Odda.',
           },
           {
-            id: 'win-26', day: 26, date: '2027-03-19', title: 'Odda → Låtefossen → Ryfylke (Rv13) ⛴ → Preikestolen (604 m) con ramponi!',
+            id: 'win-26', day: 26, date: '2027-03-17', title: 'Odda → Låtefossen → Ryfylke (Rv13) ⛴ → Preikestolen (604 m) con ramponi!',
             from: 'Odda', to: 'Preikestolen Basecamp (NO)',
             lat: 58.9864, lon: 6.1904, km: 225, hours: '4h 30m + 3h ramponi',
             surface: 'ferry', status: 'planned', tollEur: 41, stayEur: 0,
@@ -242,7 +242,7 @@
             notes: 'Cascata Låtefossen ghiacciata, Rv13 Ryfylke + traghetto Nesvik–Hjelmeland (16 €). Salita invernale sul pulpito di Preikestolen (parcheggio 25 €) con ramponi ai piedi: a marzo è innevato e quasi deserto, uno spettacolo unico!',
           },
           {
-            id: 'win-27', day: 27, date: '2027-03-20', title: 'Equinozio! Preikestolen → Kristiansand ⛴ Hirtshals (>2m!) → Flensburg',
+            id: 'win-27', day: 27, date: '2027-03-18', title: 'Preikestolen → Kristiansand ⛴ Hirtshals (>2m!) → Flensburg (DE)',
             from: 'Preikestolen (NO)', to: 'Flensburg (DE)',
             lat: 54.7937, lon: 9.4469, km: 495, hours: '5h 30m + 2h 15m nave',
             surface: 'ferry', status: 'planned', tollEur: 175, stayEur: 0,
@@ -250,15 +250,15 @@
             notes: 'IMPORTANTE ALTEZZA: prenota il traghetto Kristiansand → Hirtshals (Fjord Line / Color Line, 2h15) nella fascia >2,00 m di altezza (Duster +5 cm + JB Space = ~2,15 m, +40 € rispetto auto bassa) per imbarcare sul ponte alto senza problemi!',
           },
           {
-            id: 'win-28', day: 28, date: '2027-03-21', title: 'Flensburg → Amburgo → Norimberga → Monaco (DE) · Entra il 2° Stipendio!',
+            id: 'win-28', day: 28, date: '2027-03-19', title: 'Flensburg → Amburgo → Norimberga → Monaco (DE)',
             from: 'Flensburg (DE)', to: 'Monaco di Baviera (DE)',
             lat: 48.1351, lon: 11.5820, km: 780, hours: '8h 15m',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 20,
             sleep: 'Area camper fuori centro Baviera / sud di Monaco (fuori Umweltzone)',
-            notes: '21 Marzo: entra il 2° stipendio! Rientro in 3 tappe comode a 105–110 km/h (risparmio gasolio + margine di 1 giorno se hai avuto una tormenta al nord).',
+            notes: 'Rientro in 3 tappe comode a 105–110 km/h (risparmio gasolio + margine di 1 giorno se hai avuto una tormenta al nord).',
           },
           {
-            id: 'win-29', day: 29, date: '2027-03-22', title: 'Monaco → Passo del Brennero → Bologna / Firenze',
+            id: 'win-29', day: 29, date: '2027-03-20', title: 'Monaco → Passo del Brennero → Bologna / Firenze',
             from: 'Monaco (DE)', to: 'Firenze / Appennino (IT)',
             lat: 43.7696, lon: 11.2558, km: 640, hours: '6h 45m',
             surface: 'road', status: 'planned', tollEur: 54, stayEur: 15,
@@ -266,11 +266,11 @@
             notes: 'Pieno gasolio in Austria prima del Brennero (vignetta 12 € + Brennero 12 € + A22/A1 30 €). Tappa morbida con ritorno al clima primaverile italiano.',
           },
           {
-            id: 'win-30', day: 30, date: '2027-03-23', title: 'Firenze → Rientro a Cassino (03043)!',
+            id: 'win-30', day: 30, date: '2027-03-21', title: 'Firenze → Rientro a Cassino (03043) · 2° Stipendio!',
             from: 'Firenze (IT)', to: 'Cassino (03043)',
             lat: 41.4900, lon: 13.8300, km: 410, hours: '4h 15m',
             surface: 'road', status: 'planned', tollEur: 30, stayEur: 0,
-            sleep: 'Casa — Cassino 03043! (9.225 km artici completati)',
+            sleep: 'Casa — Cassino 03043! (Domenica 21 Mar · entra il 2° stipendio!)',
             notes: 'Arrivo rilassato a Cassino (03043)! 30 giorni, 15 notti sotto l’Ovale Aurorale nella James Baroud Space, 11 vette invernali, 9.225 km in Duster 4x4: scarica subito tracce Garmin e foto dell’Aurora in Diario Viandante!',
           },
         ],
