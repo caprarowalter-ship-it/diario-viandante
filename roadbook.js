@@ -22,16 +22,24 @@
     return [
       {
         id: 'rb-scandinavia-inverno-30gg',
-        schemaRev: 5,
-        name: 'Scandinavia & Polonia 30gg Low-Cost · Aurora, Auschwitz & Tatra (20 Feb → 21 Mar)',
-        subtitle: 'Anello orario 8 Paesi ZERO STRADA RIPETUTA (9.115 km · ~2.380 € totali!) in Duster +5 cm · no FAP/EGR · JB Space + Falcon + 2kW a 95–100 km/h: salita Germania/Danimarca → Norvegia (Preikestolen, Flåm, Dovrefjell, E6 veloce → Lofoten, Vesterålen, Senja, Kvaløya, Lyngen) → Abisko & Svezia (Ice Road Luleå, High Coast, Stoccolma) → ⛴ Nave Notturna Polonia → Danzica → Auschwitz-Birkenau → Monti Tatra → Tarvisio → Cassino!',
-        season: '20 Febbraio – 21 Marzo (Orario Low-Cost · 8 Paesi)',
+        schemaRev: 6,
+        coverImg: './img/rb-hero-aurora.jpg',
+        name: 'Norvegia Artica 30gg · Aurora, Ramponi & Fiordi (20 Feb → 21 Mar)',
+        subtitle: 'Spedizione di 30 giorni da Cassino (03043) in Duster +5 cm · no FAP/EGR · JB Space + Falcon + 2kW a 95–100 km/h: focus puro su Norvegia Artica & Aurora (Preikestolen, Flåm, Dovrefjell, Lofoten, Vesterålen, Senja, Kvaløya, Lyngen Alps + Abisko Blue Hole) — niente Finlandia e rientro flessibile (veloce via Svezia/Danimarca oppure variante opzionale Polonia/Auschwitz).',
+        season: '20 Febbraio – 21 Marzo (Picco Aurora Artica)',
         startDate: '2027-02-20',
         vehicle: 'Dacia Duster 4x4 1.5 dCi (+5 cm · 95–100 km/h · JB Space + Falcon)',
         consumptionL100: 7.3,
-        fuelPriceEur: 1.74,
+        fuelPriceEur: 1.76,
         foodPerDayEur: 16,
         crew: 1,
+        chapters: [
+          { title: 'Alpi & Fiordi del Sud', range: [1, 6], img: './img/rb-fjords-preikestolen.jpg', desc: 'Uscita diretta dall’Italia, Lago Eibsee, traghetto Hirtshals→Kristiansand, Preikestolen con ramponi e Flåm.' },
+          { title: 'Dovrefjell & Circolo Polare', range: [7, 10], img: './img/rb-camp-bivouac.jpg', desc: 'Buoi Muschiati nella tundra di Snøhetta, salita rapida E6 (-110 €) fino a Bodø e traversata Lofoten.' },
+          { title: 'Isole Lofoten & Vesterålen', range: [11, 15], img: './img/rb-lofoten-peaks.jpg', desc: 'Reinebringen, Ryten & Kvalvika, Uttakleiv Beach, cresta sull’oceano Måtinden e prime 5 notti di Aurora.' },
+          { title: 'Senja, Kvaløya & Lyngen Alps', range: [16, 22], img: './img/rb-lyngen-glacier.jpg', desc: 'Alba su Hesten & Segla, Husfjellet, Sommarøy, Ersfjordbotn e alpinismo fast & light sui ghiacciai di Lyngen.' },
+          { title: 'Abisko Blue Hole & Rientro', range: [23, 30], img: './img/rb-hero-aurora.jpg', desc: 'Cieli limpidi di Abisko/Nuolja, pista sul Baltico ghiacciato a Luleå, High Coast e rientro a Cassino.' },
+        ],
         stages: [
           {
             id: 'win-01', day: 1, date: '2027-02-20', title: 'Cassino (03043) → Innsbruck (PIENO AUSTRIA!) → Alpi Bavaresi (Eibsee)',
@@ -39,7 +47,7 @@
             lat: 47.4566, lon: 10.9734, km: 860, hours: '9h 15m',
             surface: 'road', status: 'planned', tollEur: 76, stayEur: 10,
             sleep: 'Area sosta alpina fuori centro Garmisch / Eibsee (evita Umweltzone!)',
-            notes: 'PARTENZA CON SOLO 22–25 KG DI CAMBUSA SECCA + 5 L ACQUA (niente casse d’acqua pesanti!). Sabato zero TIR! Mantieni 95–100 km/h (~7,3 L/100km). Se non arrivi a Innsbruck col pieno di Cassino, metti solo 15 L a Bolzano e fai PIENO A RASO in Austria fuori autostrada (~1,55 €/L)!',
+            notes: 'PARTENZA CON SOLO 22–25 KG DI CAMBUSA SECCA + 5 L ACQUA. Sabato zero TIR! Mantieni 95–100 km/h (~7,3 L/100km). Se non arrivi a Innsbruck col pieno, metti solo 15 L a Bolzano e fai PIENO A RASO in Austria fuori autostrada (~1,55 €/L)!',
           },
           {
             id: 'win-02', day: 2, date: '2027-02-21', title: 'Corsa Eibsee (7 km) → Spesa Aldi/Lidl DE → Flensburg (SOLO 25 L!)',
@@ -47,23 +55,24 @@
             lat: 54.7937, lon: 9.4469, km: 840, hours: '45m corsa + 8h 45m guida',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 10,
             sleep: 'Area sosta confine Danimarca–Germania · Entra il 1° Stipendio del 21 Feb!',
-            notes: 'CORSA 1 (7 km): alba sul lago ghiacciato Eibsee! SPESA FRESCA #1 (45 €, ~8 kg) da Aldi/Lidl in Germania fuori autostrada (pane nero, uova, formaggi, mele, carote, latte UHT). CARBURANTE: pieno economico fuori Autobahn a metà Germania, poi a Flensburg metti SOLO 20–25 L per arrivare in Norvegia quasi vuoto!',
+            notes: 'CORSA 1 (7 km): alba sul lago ghiacciato Eibsee! SPESA FRESCA #1 (45 €, ~8 kg) da Aldi/Lidl in Germania fuori autostrada. CARBURANTE: a Flensburg metti SOLO 20–25 L per arrivare in Norvegia quasi a riserva!',
           },
           {
-            id: 'win-03', day: 3, date: '2027-02-22', title: 'Flensburg → Hirtshals ⛴ Kristiansand (>2m!) · 1° PIENO DIESEL ARTICO!',
+            id: 'win-03', day: 3, date: '2027-02-22', title: 'Flensburg → Rubjerg Knude → Hirtshals ⛴ Kristiansand (>2m!) · 1° Diesel Artico',
             from: 'Flensburg (DE)', to: 'Lindesnes / Costa sud Norvegia (NO)',
             lat: 58.0550, lon: 7.0480, km: 495, hours: '5h 15m + nave 2h 15m + 1h corsa',
             surface: 'ferry', status: 'planned', tollEur: 175, stayEur: 0,
             sleep: 'Bivacco gratuito vista oceano tra Lindesnes e Jørpeland (JB Space + 2kW)',
-            notes: 'Prenota Hirtshals→Kristiansand nella fascia ALTEZZA >2,00 m (~2,15 m!). Appena sbarcato a Kristiansand (serbatoio quasi a riserva) fai il 1° PIENO DI DIESEL ARTICO (-32°C) presso Uno-X / Circle K (usa app DrivstoffAppen: lun mattina costa meno!). CORSA 2 (8 km): scogliere Lindesnes / Lista.',
+            notes: 'Mini-sosta opzionale (20 min da Hirtshals) alle dune e faro di Rubjerg Knude! Prenota Hirtshals→Kristiansand fascia ALTEZZA >2,00 m (~2,15 m!). Appena sbarcato: 1° PIENO DI DIESEL ARTICO (-32°C) con DrivstoffAppen! CORSA 2 (8 km): scogliere Lindesnes.',
           },
           {
             id: 'win-04', day: 4, date: '2027-02-23', title: 'Preikestolen ramponi (8 km) → Ryfylke Rv13 ⛴ (-50% AutoPASS) → Odda',
             from: 'Jørpeland / Preikestolen', to: 'Odda, Hardangerfjord (NO)',
             lat: 60.0691, lon: 6.5456, km: 225, hours: '2h 30m ramponi + 4h guida',
             surface: 'ferry', status: 'planned', tollEur: 33, stayEur: 0,
+            photo: './img/rb-fjords-preikestolen.jpg',
             sleep: 'Bivacco gratuito sull’Hardangerfjord vicino Odda (acqua potabile gratis ai distributori!)',
-            notes: 'CORSA 3 CON RAMPONCINI (8 km, D+ 500 m): alba sul pulpito innevato e deserto di Preikestolen (parcheggio 25 €)! Con contratto prepagato AutoPASS for ferje paghi il traghetto Nesvik–Hjelmeland 8 € invece di 16 € (-50%!).',
+            notes: 'CORSA 3 CON RAMPONCINI (8 km, D+ 500 m): alba sul pulpito innevato e deserto di Preikestolen (parcheggio 25 €)! Con AutoPASS for ferje il traghetto Nesvik–Hjelmeland costa 8 € invece di 16 €.',
           },
           {
             id: 'win-05', day: 5, date: '2027-02-24', title: 'Cascate Husedalen (10 km) → Bergen (Bryggen) → Flåm (Aurlandsfjord)',
@@ -71,7 +80,7 @@
             lat: 60.8638, lon: 7.1140, km: 295, hours: '4h 45m guida + 1h 30m corsa',
             surface: 'road', status: 'planned', tollEur: 18, stayEur: 0,
             sleep: 'Valle di Flåm / riva Aurlandsfjord (bivacco libero mite vicino a 0°C)',
-            notes: 'CORSA 4 (10 km): mattina nella valle delle 4 cascate ghiacciate di Husedalen (Kinsarvik)! SPESA FRESCA #2 (35 €) al Kiwi / Rema 1000 prima di Bergen (solo fresco: uova, pane, salmone, mele). Sosta a piedi a Bryggen (parcheggio all’aperto >2,15 m!) e arrivo a Flåm.',
+            notes: 'CORSA 4 (10 km): mattina nella valle delle 4 cascate ghiacciate di Husedalen! SPESA FRESCA #2 (35 €) al Kiwi / Rema 1000 prima di Bergen. Sosta a piedi a Bryggen (parcheggio aperto >2,15 m!).',
           },
           {
             id: 'win-06', day: 6, date: '2027-02-25', title: 'Corsa Flåmsdalen (10 km) → Lærdal Tunnel (24,5 km) → Dovrefjell (Hjerkinn)',
@@ -82,36 +91,38 @@
             notes: 'CORSA 5 (10 km): trail mattutino nella valle di Flåmsdalen tra cascate ghiacciate! Poi tunnel di Lærdal (24,5 km, zero passi chiusi!), chiesa vichinga di Borgund e salita su E6 fino al Dovrefjell.',
           },
           {
-            id: 'win-07', day: 7, date: '2027-02-26', title: 'Dovrefjell Buoi Muschiati (12 km) → Trondheim (Kiwi + Piscina calda 7 €!)',
+            id: 'win-07', day: 7, date: '2027-02-26', title: 'Dovrefjell Buoi Muschiati (12 km) → Trondheim (Kiwi + Piscina/Sauna 7 €)',
             from: 'Dovrefjell / Hjerkinn', to: 'Trondheim periferia (NO)',
             lat: 63.4305, lon: 10.3951, km: 165, hours: '3h 30m neve + 2h 15m guida',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 10,
-            sleep: 'Bivacco gratuito fuori centro Trondheim (doccia + sauna in piscina comunale 7 €!)',
-            notes: 'CORSA / CIASPOLE 6 (12 km): safari invernale sull’altopiano di Snøhetta tra i Buoi Muschiati selvatici (distanza min. 200 m!). A Trondheim: SPESA FRESCA #3 al Kiwi/Rema 1000 (40 €), doccia calda + sauna in piscina pubblica (Pirbadet/Husebybadet ~7 €) invece del campeggio da 45 €!',
+            photo: './img/rb-camp-bivouac.jpg',
+            sleep: 'Bivacco gratuito fuori centro Trondheim (doccia calda + sauna in piscina comunale 7 €!)',
+            notes: 'CORSA / CIASPOLE 6 (12 km): safari invernale sull’altopiano di Snøhetta tra i Buoi Muschiati selvatici (distanza min. 200 m!). A Trondheim: SPESA FRESCA #3 al Kiwi/Rema 1000 (40 €) + doccia e sauna in piscina pubblica.',
           },
           {
-            id: 'win-08', day: 8, date: '2027-02-27', title: 'Trondheim Corsa Ladestien (10 km) → E6 veloce (salta 6 ⛴ Fv17!) → Mo i Rana',
+            id: 'win-08', day: 8, date: '2027-02-27', title: 'Trondheim Corsa Ladestien (10 km) → E6 veloce (-110 €!) → Mo i Rana',
             from: 'Trondheim', to: 'Mo i Rana (E6 · NO)',
             lat: 66.3128, lon: 14.1428, km: 480, hours: '1h 15m corsa + 6h guida',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
             sleep: 'Bivacco gratuito a nord di Mo i Rana verso il Circolo Polare (JB Space + 2kW)',
-            notes: 'CORSA 7 (10 km): sentiero costiero innevato di Ladestien a Trondheim. MOSSA LOW-COST & TEMPO: salire sulla E6 interna invece dei 6 traghetti della Fv17 ti fa risparmiare ~110 € e +2 giorni pieni (che usi per Auschwitz e Monti Tatra!). Controlla DrivstoffAppen domenica sera per il pieno economico!',
+            notes: 'CORSA 7 (10 km): sentiero costiero innevato di Ladestien. Salire sulla E6 interna invece dei 6 traghetti Fv17 fa risparmiare ~110 € e ti regala +2 giorni pieni nell’Artico!',
           },
           {
             id: 'win-09', day: 9, date: '2027-02-28', title: 'Mo i Rana → Circolo Polare E6 → Saltstraumen → Bodø (Keiservarden 9 km)',
             from: 'Mo i Rana', to: 'Bodø / Saltstraumen (NO)',
             lat: 67.2804, lon: 14.4049, km: 230, hours: '3h 15m guida + 1h 30m corsa',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
-            sleep: 'Area gratuita vicino Bodø / Saltstraumen (dom sera: fai PIENO ECONOMICO a Bodø!)',
-            notes: 'Superi il Circolo Polare Artico sull’altopiano di Saltfjellet (E6 spazzata H24!). Sosta ai vortici di Saltstraumen. CORSA 8 (9 km): tramonto su Keiservarden guardando le Lofoten oltre il mare. Pieno gasolio domenica sera da Uno-X Bodø (minimo settimanale!).',
+            sleep: 'Area gratuita vicino Bodø / Saltstraumen (dom sera: fai PIENO ECONOMICO Uno-X!)',
+            notes: 'Superi il Circolo Polare Artico sull’altopiano di Saltfjellet! Sosta ai vortici di Saltstraumen. CORSA 8 (9 km): tramonto su Keiservarden guardando le Lofoten. Pieno domenica sera da Uno-X Bodø (minimo settimanale!).',
           },
           {
             id: 'win-10', day: 10, date: '2027-03-01', title: '⛴ Bodø → Moskenes (AutoPASS -50%!) · Reinebringen ramponi (6 km)',
             from: 'Bodø (NO)', to: 'Reine / Å, Isole Lofoten (NO)',
             lat: 67.9325, lon: 13.0886, km: 30, hours: '3h 30m nave + 2h ramponi',
             surface: 'ferry', status: 'planned', tollEur: 48, stayEur: 0,
-            sleep: 'Area gratuita Reine / Å — 1ª NOTTE DI 12 CONSECUTIVE SOTTO L’OVALE AURORALE!',
-            notes: 'Traghetto Torghatten Nord Bodø→Moskenes (<6 m): con AutoPASS for ferje paghi ~48 € invece di 95 €! CORSA 9 CON RAMPONI (6 km vertical): Reinebringen (448 m, ramponi + piccozza su gradini ghiacciati!) sopra i rorbuer rossi di Reine!',
+            photo: './img/rb-lofoten-peaks.jpg',
+            sleep: 'Area gratuita Reine / Å — 1ª NOTTE DI 14 CONSECUTIVE SOTTO L’OVALE AURORALE!',
+            notes: 'Traghetto Torghatten Nord Bodø→Moskenes (<6 m): con AutoPASS for ferje ~48 € invece di 95 €! CORSA 9 CON RAMPONI (6 km vertical): Reinebringen (448 m, ramponi + piccozza!) sopra i rorbuer rossi di Reine!',
           },
           {
             id: 'win-11', day: 11, date: '2027-03-02', title: 'Lofoten Centro · Fredvang → Corsa ramponi Ryten (543 m) & Kvalvika (10 km)',
@@ -130,169 +141,170 @@
             notes: 'CORSA 11 CON RAMPONI (12 km): anello costiero Uttakleiv–Haukland + salita fast & light su Mannen (400 m) o Himmeltindan (931 m se Varsom.no sicuro). Passaggio a Henningsvær.',
           },
           {
-            id: 'win-13', day: 13, date: '2027-03-04', title: 'Svolvær (Spesa Rema 1000) → ⛴ Melbu (-50%) → Vesterålen · Måtinden (10 km)',
-            from: 'Uttakleiv / Svolvær', to: 'Bleik / Andenes, Vesterålen (NO)',
-            lat: 69.3143, lon: 16.1194, km: 205, hours: '3h 30m (incl. nave) + 2h corsa',
-            surface: 'ferry', status: 'planned', tollEur: 8, stayEur: 10,
-            sleep: 'Spiaggia di Bleik / Andenes (doccia calda + lavatrice a gettoni ~10 €)',
-            notes: 'SPESA FRESCA #4 (40 €) al Rema 1000 di Svolvær prima del traghetto Fiskebøl–Melbu (8 € con AutoPASS -50%!). CORSA 12 (10 km): la cresta sull’oceano di Måtinden (408 m) sopra Bleik.',
+            id: 'win-13', day: 13, date: '2027-03-04', title: 'Lofoten Jolly Esplorazione · Festvågtind (541 m) o Sauna galleggiante Svolvær',
+            from: 'Uttakleiv', to: 'Svolvær / Henningsvær (Lofoten)',
+            lat: 68.2342, lon: 14.5683, km: 65, hours: '1h guida + 3h montagna',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 18,
+            sleep: 'Fiordo vicino Svolvær (Sauna artica galleggiante + tuffo nel mare + spesa Rema 1000!)',
+            notes: 'GIORNO JOLLY ESPLORATIVO alle Lofoten! Salita fast & light su Festvågtind sopra Henningsvær oppure recupero meteo/Aurora. Pomeriggio: spesa fresca Rema 1000 (40 €) + sauna sul fiordo (18 €).',
           },
           {
-            id: 'win-14', day: 14, date: '2027-03-05', title: 'Vesterålen → Ponte Finnsnes → Isola di Senja · Corsa Tungeneset (8 km)',
+            id: 'win-14', day: 14, date: '2027-03-05', title: 'Svolvær → ⛴ Fiskebøl–Melbu (-50%) → Vesterålen · Cresta Måtinden (10 km)',
+            from: 'Svolvær (Lofoten)', to: 'Bleik / Andenes, Vesterålen (NO)',
+            lat: 69.3143, lon: 16.1194, km: 205, hours: '3h 30m (incl. nave) + 2h corsa',
+            surface: 'ferry', status: 'planned', tollEur: 8, stayEur: 10,
+            sleep: 'Spiaggia bianca di Bleik / Andenes (doccia calda + lavatrice a gettoni ~10 €)',
+            notes: 'Traghetto invernale Fiskebøl–Melbu (8 € con AutoPASS -50%!) e strada costiera Fv82. CORSA 13 (10 km): la cresta sull’oceano di Måtinden (408 m) sopra Bleik.',
+          },
+          {
+            id: 'win-15', day: 15, date: '2027-03-06', title: 'Vesterålen → Ponte Finnsnes → Isola di Senja · Tungeneset & Ersfjordstranda',
             from: 'Andenes (Vesterålen)', to: 'Ersfjordstranda, Senja (NO)',
             lat: 69.4865, lon: 17.3924, km: 265, hours: '4h 15m guida + 1h corsa',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
+            photo: './img/rb-hero-aurora.jpg',
             sleep: 'Spiaggia bianca di Ersfjordstranda sotto i Denti del Diavolo (Okshornan + Aurora!)',
-            notes: 'Ingresso invernale a Senja dal ponte di Finnsnes (strada 86+862 aperta H24). CORSA 13 (8 km): lungomare artico e promontorio di Tungeneset al tramonto rosa, poi notte Aurora sotto i Denti del Diavolo!',
+            notes: 'Ingresso invernale a Senja dal ponte di Finnsnes (strada 86+862 aperta H24). CORSA 14 (8 km): lungomare artico e promontorio di Tungeneset al tramonto rosa, poi notte Aurora sotto i Denti del Diavolo!',
           },
           {
-            id: 'win-15', day: 15, date: '2027-03-06', title: 'Isola di Senja · Hesten (556 m) & Segla (639 m) alba ramponi + piccozza (9 km)',
+            id: 'win-16', day: 16, date: '2027-03-07', title: 'Isola di Senja · Hesten (556 m) & Segla (639 m) alba ramponi + piccozza (9 km)',
             from: 'Ersfjordstranda', to: 'Fjordgård / Mefjordvær (Senja)',
             lat: 69.5072, lon: 17.5844, km: 30, hours: '35m guida + 3h 30m montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
             sleep: 'Mefjordvær / Ersfjordstranda (JB Space muso al vento; chiudi Falcon se raffiche >30 km/h!)',
-            notes: 'CORSA 14 FAST & LIGHT (9 km, ramponi + 1 piccozza): alba su Hesten davanti alla lama ghiacciata di Segla (verifica cornici e Varsom.no prima del filo di Segla!).',
+            notes: 'CORSA 15 FAST & LIGHT (9 km, ramponi + 1 piccozza): alba su Hesten davanti alla lama ghiacciata di Segla (verifica cornici e Varsom.no prima del filo di Segla!).',
           },
           {
-            id: 'win-16', day: 16, date: '2027-03-07', title: 'Isola di Senja · Husfjellet (632 m) ramponi (10 km) + Piscina / Bucato',
+            id: 'win-17', day: 17, date: '2027-03-08', title: 'Isola di Senja · Husfjellet (632 m) ramponi (10 km) + Piscina / Bucato',
             from: 'Mefjordvær', to: 'Skaland / Finnsnes (Senja)',
             lat: 69.4425, lon: 17.2950, km: 40, hours: '45m guida + 3h 30m montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 12,
             sleep: 'Bivacco panoramico Senja / Finnsnes (doccia calda + lavatrice ~12 € · dom sera pieno!)',
-            notes: 'CORSA 15 CON RAMPONI / CIASPOLE (10 km): dorsale panoramica di Husfjellet (632 m) sopra Skaland! Domenica sera: rabbocco gasolio economico (solo quanto serve fino a Kiruna in Svezia, dove costa 0,35 €/L meno!).',
+            notes: 'CORSA 16 CON RAMPONI / CIASPOLE (10 km): dorsale panoramica di Husfjellet (632 m) sopra Skaland! Domenica sera: rabbocco gasolio economico (solo quanto serve fino a Kiruna!).',
           },
           {
-            id: 'win-17', day: 17, date: '2027-03-08', title: 'Senja → Ponte Finnsnes → Kvaløya · Corsa Sommarøy (9 km) → Ersfjordbotn',
+            id: 'win-18', day: 18, date: '2027-03-09', title: 'Senja → Ponte Finnsnes → Kvaløya · Corsa Sommarøy (9 km) → Ersfjordbotn',
             from: 'Senja / Finnsnes', to: 'Ersfjordbotn, Kvaløya (NO)',
             lat: 69.6944, lon: 18.6177, km: 210, hours: '3h 30m guida + 1h 30m corsa',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
             sleep: 'Fiordo incassato di Ersfjordbotn (spot Aurora top a 25 min da Tromsø!)',
-            notes: 'CORSA 16 (9 km): tra i ponti, le spiagge innevate di Sommarøy e la cima panoramica di Hillesøytoppen. Sera nel fiordo di Ersfjordbotn a caccia di Aurora!',
+            notes: 'CORSA 17 (9 km): tra i ponti, le spiagge innevate di Sommarøy e la cima panoramica di Hillesøytoppen. Sera nel fiordo di Ersfjordbotn a caccia di Aurora!',
           },
           {
-            id: 'win-18', day: 18, date: '2027-03-09', title: 'Kvaløya · Brosmetinden / Tromsø Fløya (10 km) → ⛴ Lyngen Alps (-50%)',
+            id: 'win-19', day: 19, date: '2027-03-10', title: 'Kvaløya · Brosmetinden / Tromsø Fløya (10 km) → ⛴ Lyngen Alps (-50%)',
             from: 'Ersfjordbotn', to: 'Lyngseidet, Lyngen Alps (NO)',
             lat: 69.5762, lon: 20.2189, km: 135, hours: '2h 30m guida/nave + 2h 30m corsa',
             surface: 'ferry', status: 'planned', tollEur: 7, stayEur: 0,
             sleep: 'Riva del Lyngenfjord davanti ai ghiacciai artici (JB Space + riscaldatore 2kW)',
-            notes: 'CORSA 17 CON RAMPONI (10 km): Brosmetinden (525 m) o Sherpatrappa / Fløya (671 m) sopra Tromsø! SPESA FRESCA #5 (35 €) al Rema 1000 fuori centro Tromsø, poi traghetto Breivikeidet–Svensby (7 € con AutoPASS -50%).',
+            notes: 'CORSA 18 CON RAMPONI (10 km): Brosmetinden (525 m) o Sherpatrappa / Fløya (671 m) sopra Tromsø! SPESA FRESCA #5 (35 €) al Rema 1000 fuori centro Tromsø + traghetto Breivikeidet–Svensby (7 € con AutoPASS -50%).',
           },
           {
-            id: 'win-19', day: 19, date: '2027-03-10', title: 'Lyngen Alps · Blåvatnet ghiacciato & Rørnestinden Fast & Light (12 km)',
+            id: 'win-20', day: 20, date: '2027-03-11', title: 'Lyngen Alps · Blåvatnet ghiacciato & Rørnestinden Fast & Light (12 km)',
             from: 'Lyngseidet', to: 'Lyngen Alps / Koppangen (NO)',
             lat: 69.6805, lon: 20.1740, km: 35, hours: '40m guida + 4h 30m montagna',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
-            sleep: 'Bivacco gratuito sul Lyngenfjord (10 giorni all’Equinozio: picco assoluto Aurora!)',
-            notes: 'CORSA / ALPINISMO 18 (12 km, ciaspole + ramponi + 1 piccozza + ARTVA/Varsom.no): lago glaciale ghiacciato Blåvatnet e spalla di Rørnestinden tra pareti di ghiaccio sul mare!',
+            photo: './img/rb-lyngen-glacier.jpg',
+            sleep: 'Bivacco gratuito sul Lyngenfjord (picco assoluto Aurora pre-Equinozio!)',
+            notes: 'CORSA / ALPINISMO 19 (12 km, ciaspole + ramponi + 1 piccozza + ARTVA/Varsom.no): lago glaciale ghiacciato Blåvatnet e spalla di Rørnestinden tra pareti di ghiaccio sul mare!',
           },
           {
-            id: 'win-20', day: 20, date: '2027-03-11', title: 'Lyngen Alps → Confine Svezia → Abisko (Blue Hole!) · Corsa Canyon (10 km)',
-            from: 'Lyngen Alps (NO)', to: 'Abisko National Park, Torneträsk (SE)',
-            lat: 68.3495, lon: 18.8312, km: 230, hours: '3h 30m guida + 1h 30m corsa',
-            surface: 'ferry', status: 'planned', tollEur: 7, stayEur: 0,
-            sleep: 'Lago Torneträsk ghiacciato ad Abisko (microclima più limpido d’Europa per l’Aurora!)',
-            notes: 'Entri in Svezia a metà Marzo (temperature -8°C/-14°C e 11h30 di luce!). CORSA 19 CON RAMPONI (10 km): Canyon ghiacciato di Abisko e rive del lago Torneträsk. ARRIVA A RISERVA PER FARE IL PIENO ECONOMICO IN SVEZIA DOMANI!',
+            id: 'win-21', day: 21, date: '2027-03-12', title: 'Lyngen Alps Jolly · Kvalvikfjellet o Stortinden + 2ª Notte Ghiacciai',
+            from: 'Koppangen', to: 'Lyngen Sud / Skibotn (NO)',
+            lat: 69.3910, lon: 20.2680, km: 55, hours: '1h guida + 4h montagna',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Fiordo secco di Skibotn (microclima limpidissimo stile Abisko per l’Aurora!)',
+            notes: '2° GIORNO JOLLY ARTICO! Puoi salire una seconda vetta sulle Alpi di Lyngen oppure spostarti a Skibotn (uno dei cieli più sereni della Norvegia del Nord) per una notte di Aurora indimenticabile.',
           },
           {
-            id: 'win-21', day: 21, date: '2027-03-12', title: 'Abisko · Nuolja (1.164 m, 12 km) → Kiruna (PIENO SVEZIA + Lidl/ICA!)',
+            id: 'win-22', day: 22, date: '2027-03-13', title: 'Skibotn → Abisko (Blue Hole!) · Corsa Canyon Ghiacciato (10 km)',
+            from: 'Skibotn / Lyngen (NO)', to: 'Abisko National Park, Torneträsk (SE)',
+            lat: 68.3495, lon: 18.8312, km: 215, hours: '3h 15m guida + 1h 30m corsa',
+            surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Lago Torneträsk ghiacciato ad Abisko (cielo più limpido d’Europa per l’Aurora!)',
+            notes: 'Entri ad Abisko a metà Marzo (-8°C/-14°C e 11h30 di luce!). CORSA 21 CON RAMPONI (10 km): Canyon ghiacciato di Abisko e rive del lago Torneträsk. ARRIVA A RISERVA PER FARE IL PIENO ECONOMICO IN SVEZIA DOMANI!',
+          },
+          {
+            id: 'win-23', day: 23, date: '2027-03-14', title: 'Abisko · Nuolja (1.164 m, 12 km) → Kiruna (PIENO SVEZIA + Lidl/ICA!)',
             from: 'Abisko', to: 'Kiruna / Jukkasjärvi (SE)',
             lat: 67.8558, lon: 20.2253, km: 115, hours: '4h montagna + 1h 30m guida',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 10,
-            sleep: 'Area gratuita / piscina comunale Kiruna (doccia calda ~10 €) · Ultima notte piena Aurora!',
-            notes: 'CORSA 20 FAST & LIGHT (12 km, D+ 800 m): Nuolja vista Lapporten! A Kiruna: PIENO A RASO DIESEL ARTICO SVEDESE (~1,65 €/L, 0,35 €/L meno della Norvegia!) + SPESA #6 da Lidl/ICA (55 €, prezzi -35% rispetto alla Norvegia!). Visita serale Icehotel.',
+            sleep: 'Area gratuita / piscina comunale Kiruna (doccia + sauna ~10 €) · Ultima notte Aurora!',
+            notes: 'CORSA 22 FAST & LIGHT (12 km, D+ 800 m): Nuolja vista Lapporten! A Kiruna: PIENO A RASO DIESEL ARTICO SVEDESE (~1,65 €/L, -0,35 €/L rispetto alla Norvegia!) + SPESA #6 da Lidl/ICA (50 €). Visita Icehotel.',
           },
           {
-            id: 'win-22', day: 22, date: '2027-03-13', title: 'Kiruna → Luleå (Corsa 8 km sul Mar Baltico ghiacciato!) → Umeå',
+            id: 'win-24', day: 24, date: '2027-03-15', title: 'Kiruna → Luleå (Corsa 8 km sul Mar Baltico ghiacciato!) → Umeå',
             from: 'Kiruna (SE)', to: 'Umeå / Golfo di Botnia (SE)',
             lat: 63.8258, lon: 20.2630, km: 610, hours: '1h corsa + 6h 45m guida',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
             sleep: 'Bivacco gratuito nei boschi costieri a sud di Umeå (Allemansrätten)',
-            notes: 'CORSA 21 UNICA AL MONDO (8 km): fermata a Luleå per correre sulla pista battuta/Ice Road direttamente sul MAR BALTICO GHIACCIATO tra le isole! Poi E4 gratuita e scorrevole a 95–100 km/h fino a Umeå.',
+            notes: 'CORSA 23 UNICA AL MONDO (8 km): fermata a Luleå per correre sulla pista battuta/Ice Road direttamente sul MAR BALTICO GHIACCIATO tra le isole! Poi E4 gratuita a 95–100 km/h fino a Umeå.',
           },
           {
-            id: 'win-23', day: 23, date: '2027-03-14', title: 'Umeå → Skuleskogen (Corsa 10 km High Coast!) → Stoccolma nord',
+            id: 'win-25', day: 25, date: '2027-03-16', title: 'Umeå → Skuleskogen (Corsa 10 km High Coast!) → Stoccolma nord',
             from: 'Umeå (SE)', to: 'Area nord Stoccolma (SE)',
             lat: 59.4500, lon: 18.0686, km: 540, hours: '2h corsa + 5h 45m guida',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 12,
             sleep: 'Area sosta fuori ZTL Stoccolma nord (doccia calda / lavatrice ~12 €)',
-            notes: 'CORSA 22 CON RAMPONCINI (10 km): Parco Nazionale Skuleskogen (Höga Kusten UNESCO) fino alla gola spaccata di Slåttdalsskrevan a picco sul mare! Pieno gasolio economico in Svezia (~1,65 €/L) prima di Stoccolma.',
+            notes: 'CORSA 24 CON RAMPONCINI (10 km): Parco Nazionale Skuleskogen (Höga Kusten UNESCO) fino alla gola spaccata di Slåttdalsskrevan! Pieno gasolio economico in Svezia (~1,65 €/L).',
           },
           {
-            id: 'win-24', day: 24, date: '2027-03-15', title: 'Stoccolma alba (Corsa 10 km isole) → Karlskrona ⛴ Nave Notturna Gdynia (>2m!)',
-            from: 'Stoccolma (SE)', to: 'Karlskrona → Imbarco Polonia (SE/PL)',
-            lat: 56.1612, lon: 15.5869, km: 490, hours: '1h 15m corsa + 5h 30m guida + nave notte',
-            surface: 'ferry', status: 'planned', tollEur: 145, stayEur: 0,
-            sleep: 'A bordo del traghetto notturno Stena Line Karlskrona → Gdynia (10h 30m · risparmi 1 notte + 400 km!)',
-            notes: 'CORSA 23 (10 km): alba tra le isole di Stoccolma (Gamla Stan & Djurgården, parcheggio esterno fuori Miljözon!). Poi discesa fino al porto di Karlskrona e imbarco Stena Line per Gdynia/Danzica (prenota con anticipo fascia >2,00 m: ~145 €)!',
+            id: 'win-26', day: 26, date: '2027-03-17', title: 'Stoccolma alba (Corsa 10 km isole) → Laghi Svezia sud / Jönköping',
+            from: 'Stoccolma (SE)', to: 'Lago Vättern / Jönköping (SE)',
+            lat: 57.7826, lon: 14.1618, km: 325, hours: '1h 15m corsa + 3h 45m guida',
+            surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Bivacco tranquillo sulle rive del grande Lago Vättern (JB Space + 2kW)',
+            notes: 'CORSA 25 (10 km): alba tra le isole di Stoccolma (Gamla Stan & Djurgården, parcheggio esterno fuori Miljözon!). [VARIANTE OPZIONALE: da qui se decidi per Auschwitz/Polonia scendi a Karlskrona per la nave notturna verso Danzica!]',
           },
           {
-            id: 'win-25', day: 25, date: '2027-03-16', title: 'Sbarco Gdynia/Danzica (PIENO POLONIA + Biedronka!) → Corsa 8 km → Częstochowa',
-            from: 'Gdynia / Danzica (PL)', to: 'Area Łódź / Częstochowa (PL)',
-            lat: 50.8118, lon: 19.1203, km: 440, hours: '1h corsa + 4h 30m guida',
-            surface: 'road', status: 'planned', tollEur: 12, stayEur: 0,
-            sleep: 'Area tranquilla verso sud Polonia / Oświęcim (JB Space + 2kW)',
-            notes: 'Sbarco al mattino in POLONIA! PIENO A RASO gasolio più economico del giro (~1,52–1,58 €/L da Orlen/Auchan!) + SPESA #7 da Biedronka/Lidl (prezzi dimezzati + cene calde Pierogi/Żurek a 7 €!). CORSA 24 (8 km): lungomare di Sopot/Danzica prima di scendere verso sud sulla superstrada A1.',
+            id: 'win-27', day: 27, date: '2027-03-18', title: 'Lago Vättern → Malmö → Ponte Øresund → ⛴ Rødby–Puttgarden (>2m!) → Lubecca',
+            from: 'Jönköping (SE)', to: 'Lubecca / Nord Germania (DE)',
+            lat: 53.8655, lon: 10.6866, km: 515, hours: '5h 30m + nave 45m + 45m corsa',
+            surface: 'ferry', status: 'planned', tollEur: 170, stayEur: 10,
+            sleep: 'Area sosta tranquilla fuori Lubecca / Amburgo sud',
+            notes: 'Pieno a raso in Svezia prima di Malmö! Ponte Øresund + traghetto Rødby–Puttgarden (fascia ALTEZZA >2,00 m!). CORSA 26 (7 km): sgranchimento serale lungo i canali di Lubecca o prima di Malmö.',
           },
           {
-            id: 'win-26', day: 26, date: '2027-03-17', title: 'AUSCHWITZ-BIRKENAU (Oświęcim · visita 4h) → Cracovia',
-            from: 'Częstochowa (PL)', to: 'Oświęcim (Auschwitz) → Cracovia (PL)',
-            lat: 50.0262, lon: 19.2035, km: 185, hours: '2h 30m guida + 4h visita guidata',
-            surface: 'road', status: 'planned', tollEur: 0, stayEur: 15,
-            sleep: 'Area camper sicura fuori centro Cracovia (~15 €, doccia calda)',
-            notes: 'TAPPA MEMORIA: visita guidata ufficiale Auschwitz I + Auschwitz II–Birkenau (PRENOTA SETTIMANE PRIMA su visit.auschwitz.org — parcheggio esterno all’aperto senza limiti d’altezza per i 2,15 m della Duster!). Pomeriggio breve (65 km) fino a Cracovia.',
-          },
-          {
-            id: 'win-27', day: 27, date: '2027-03-18', title: 'Cracovia (Corsa alba 8 km Vistola & Wawel) → Zakopane / Monti Tatra',
-            from: 'Cracovia (PL)', to: 'Zakopane, Monti Tatra (PL)',
-            lat: 49.2992, lon: 19.9496, km: 115, hours: '1h corsa + 2h guida',
+            id: 'win-28', day: 28, date: '2027-03-19', title: 'Nord Germania → Foreste dell’Harz / Baviera nord (Corsa 8 km) → Norimberga',
+            from: 'Lubecca (DE)', to: 'Area Norimberga / Baviera (DE)',
+            lat: 49.4521, lon: 11.0767, km: 585, hours: '6h 15m guida + 1h corsa',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 10,
-            sleep: 'Parcheggio tranquillo / area camper ai piedi dei Monti Tatra (Zakopane ~10 €)',
-            notes: 'CORSA 25 (8 km): alba lungo il fiume Vistola, Castello del Wawel e centro storico di Cracovia! Poi sole 2 ore fino ai Monti Tatra (le "Alpi polacche" sopra i 2.400 m) per l’ultima grande giornata con ramponi.',
+            sleep: 'Area camper fuori Umweltzone Baviera (10 €)',
+            notes: 'Discesa morbida a 95–100 km/h (evita centri città Umweltzone e rifornisci sempre 2 km fuori Autobahn!). CORSA 27 (8 km): sentieri nei boschi dell’Harz o sui laghi della Franconia.',
           },
           {
-            id: 'win-28', day: 28, date: '2027-03-19', title: 'MONTI TATRA (Zakopane) · Corsa ramponi Morskie Oko / Kasprowy (14 km!)',
-            from: 'Zakopane (PL)', to: 'Parco Nazionale dei Tatra (PL)',
-            lat: 49.2014, lon: 20.0710, km: 20, hours: '30m guida + 4h montagna',
-            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 10,
-            sleep: 'Area Zakopane (cena calda tipica polacca da 10 € + doccia!)',
-            notes: 'CORSA 26 GRAN FINALE RAMPONI (14 km): salita al lago alpino ghiacciato Morskie Oko + circo glaciale Czarny Staw pod Rysami (o cresta di Kasprowy Wierch 1.987 m, controlla bollettino valanghe TOPR!).',
+            id: 'win-29', day: 29, date: '2027-03-20', title: 'Equinozio! Norimberga → Alpi Bavaresi / Innsbruck (Corsa 8 km + PIENO AT!)',
+            from: 'Norimberga (DE)', to: 'Innsbruck / Brennero (AT)',
+            lat: 47.2692, lon: 11.4041, km: 325, hours: '3h 30m guida + 1h corsa',
+            surface: 'road', status: 'planned', tollEur: 12, stayEur: 10,
+            sleep: 'Area camper Tirolo / Brennero (10 € · ultimo pieno economico Austria!)',
+            notes: 'Giornata morbida di cuscinetto (se hai avuto bufere al Nord la assorbi qui!). CORSA 28 (8 km): ultima corsa alpina sul Chiemsee o nei boschi di Innsbruck. PIENO A RASO IN AUSTRIA (~1,55 €/L) prima del Brennero!',
           },
           {
-            id: 'win-29', day: 29, date: '2027-03-20', title: 'Equinozio! Zakopane (PIENO POLONIA!) → Slovacchia → Austria (Graz / Villach)',
-            from: 'Zakopane (PL)', to: 'Villach / Carinzia (AT)',
-            lat: 46.6111, lon: 13.8558, km: 660, hours: '7h 30m',
-            surface: 'road', status: 'planned', tollEur: 26, stayEur: 10,
-            sleep: 'Area sosta Carinzia / Villach vicino confine Tarvisio (~10 €)',
-            notes: 'PIENO A RASO IN POLONIA prima di entrare in Slovacchia (~1,55 €/L)! Vignetta digitale Slovacchia 10 gg (12 €) + vignetta Austria 10 gg (12 €). ZERO strada ripetuta rispetto all’andata!',
-          },
-          {
-            id: 'win-30', day: 30, date: '2027-03-21', title: 'Villach (PIENO AUSTRIA!) → Tarvisio → Rientro diretto Cassino (03043)!',
-            from: 'Villach (AT)', to: 'Cassino (03043)',
-            lat: 41.4900, lon: 13.8300, km: 740, hours: '7h 45m',
-            surface: 'road', status: 'planned', tollEur: 58, stayEur: 0,
-            sleep: 'Casa — Cassino 03043! (Domenica 21 Mar · 2° Stipendio · 9.115 km · ~2.380 €!)',
-            notes: 'Ultimo PIENO A RASO a Villach (~1,55 €/L) prima di Tarvisio: da lì arrivi dritto a Cassino (740 km, 0 € di gasolio italiano al rientro!) domenica senza TIR! 8 Paesi, 0 strada ripetuta, 26 corse, Aurora, Auschwitz & Monti Tatra!',
+            id: 'win-30', day: 30, date: '2027-03-21', title: 'Innsbruck → Passo del Brennero → Rientro diretto a Cassino (03043)!',
+            from: 'Innsbruck (AT)', to: 'Cassino (03043)',
+            lat: 41.4900, lon: 13.8300, km: 840, hours: '8h 45m',
+            surface: 'road', status: 'planned', tollEur: 66, stayEur: 0,
+            sleep: 'Casa — Cassino 03043! (Domenica 21 Mar · 2° Stipendio · 8.650 km artici!)',
+            notes: 'ZERO SOSTE IN ITALIA: Brennero (12 €) + A22/A1 (54 €) domenica senza TIR fino a Cassino 03043! 14 notti sotto l’Ovale Aurorale, 28 corse panoramiche e budget intorno a 2.350 €!',
           },
         ],
         checklist: [
-          { id: 'wc-01', cat: 'Duster +5cm & Meccanica Artica (No FAP/EGR)', text: '4 gomme INVERNALI vere 3PMSF + catene rapide + convergenza fresca + controllo 4 cuffie semiassi (+5 cm!)', done: false },
-          { id: 'wc-02', cat: 'Duster +5cm & Meccanica Artica (No FAP/EGR)', text: 'Test batteria (>=720A CCA / AGM) + controllo 4 candelette + tagliando 5W-30 sintetico & filtro gasolio NUOVO', done: false },
-          { id: 'wc-03', cat: 'Duster +5cm & Meccanica Artica (No FAP/EGR)', text: 'Copertura metà mascherina radiatore (senza EGR scalda lento!) + termostato + antigelo -35°C + additivo antigelo scorta', done: false },
-          { id: 'wc-04', cat: 'Carburante & Risparmio Strategico', text: 'App DrivstoffAppen (pieni in Norvegia SOLO dom sera / lun mattina da Uno-X!) + pieni a raso in Austria, Svezia e Polonia!', done: false },
-          { id: 'wc-05', cat: 'Carburante & Risparmio Strategico', text: 'Contratto prepagato AutoPASS for ferje (50% sconto Bodø–Moskenes e tutti i traghetti NO!) + targa su Epass24', done: false },
-          { id: 'wc-06', cat: 'Carburante & Risparmio Strategico', text: 'Velocità autostradale 95–100 km/h (scendi a ~7,3 L/100km risparmiando ~400 € rispetto ai 140 km/h!)', done: false },
-          { id: 'wc-07', cat: 'Cambusa & Peso (Solo 22–25 kg da Cassino!)', text: 'Parti da Cassino SOLO con 22–25 kg di secco (6 kg pasta/riso/avena, 7 kg tonno/legumi/ragù, 7 kg olio/parmigiano/caffè/frutta secca)', done: false },
-          { id: 'wc-08', cat: 'Cambusa & Peso (Solo 22–25 kg da Cassino!)', text: 'Solo 5 L di acqua alla partenza (riempi gratis la tanica da 10–15 L nei distributori nordici e tienila in abitacolo!)', done: false },
-          { id: 'wc-09', cat: 'Cambusa & Peso (Solo 22–25 kg da Cassino!)', text: 'Spese fresche solo nei discount: Aldi/Lidl (DE), Kiwi/Rema 1000 (NO), Lidl/ICA (SE), Biedronka (PL)', done: false },
-          { id: 'wc-10', cat: 'James Baroud Space + Tendalino Falcon + 2kW', text: 'Kit isolante termico JB Space + sottomaterasso 3D mesh + riscaldatore 2kW + power station LiFePO4 (mai batteria motore!)', done: false },
-          { id: 'wc-11', cat: 'James Baroud Space + Tendalino Falcon + 2kW', text: 'Rilevatore Monossido di Carbonio (CO) a batteria appeso in tenda + viti da ghiaccio/avvitatore 18V per pareti Falcon', done: false },
-          { id: 'wc-12', cat: 'James Baroud Space + Tendalino Falcon + 2kW', text: 'Docce & saune calde nelle piscine comunali (svømmehall, 5–8 €) invece di campeggi da 45 €!', done: false },
-          { id: 'wc-13', cat: 'Alpinismo Fast & Light & Corsa Quotidiana', text: 'Ramponi 12 punte + ramponcini trail ghiaccio + 1 piccozza leggera + scarpe trail GTX + ciaspole leggere', done: false },
-          { id: 'wc-14', cat: 'Alpinismo Fast & Light & Corsa Quotidiana', text: 'ARTVA + Pala + Sonda (pendii >30° Lyngen/Senja/Lofoten/Tatra) + app Varsom.no e TOPR (Tatra)', done: false },
-          { id: 'wc-15', cat: 'Alpinismo Fast & Light & Corsa Quotidiana', text: 'Scarponi ramponabili caldi, guscio Gore-Tex, piumino expedition, moffole, frontale + sacco a pelo -15°C', done: false },
-          { id: 'wc-16', cat: 'Prenotazioni Obbligatorie (>2,00 m & Auschwitz)', text: 'Traghetti fascia ALTEZZA >2,00 m: Hirtshals→Kristiansand (22 Feb) + Stena Line Karlskrona→Gdynia (15 Mar) + Bodø→Moskenes (1 Mar, <6 m)', done: false },
-          { id: 'wc-17', cat: 'Prenotazioni Obbligatorie (>2,00 m & Auschwitz)', text: 'Prenota visita guidata AUSCHWITZ-BIRKENAU (17 Mar) settimane prima su visit.auschwitz.org (parcheggio aperto >2,15 m!)', done: false },
-          { id: 'wc-18', cat: 'Prenotazioni Obbligatorie (>2,00 m & Auschwitz)', text: 'Vignette digitali: Austria (andata 20 Feb + ritorno 20 Mar) + Slovacchia (20 Mar) · App: OsmAnd GPX, Vegvesen, Yr.no, My Aurora', done: false },
+          { id: 'wc-01', cat: 'Duster +5cm & Meccanica Artica (No FAP/EGR)', text: '4 gomme INVERNALI vere 3PMSF + catene rapide + convergenza fresca + controllo 4 cuffie semiassi (+5 cm!)', kg: 9, done: false },
+          { id: 'wc-02', cat: 'Duster +5cm & Meccanica Artica (No FAP/EGR)', text: 'Test batteria (>=720A CCA / AGM) + controllo 4 candelette + tagliando 5W-30 sintetico & filtro gasolio NUOVO', kg: 0, done: false },
+          { id: 'wc-03', cat: 'Duster +5cm & Meccanica Artica (No FAP/EGR)', text: 'Copertura metà mascherina radiatore (senza EGR scalda lento!) + termostato + antigelo -35°C + additivo antigelo', kg: 3, done: false },
+          { id: 'wc-04', cat: 'James Baroud Space + Tendalino Falcon + 2kW', text: 'Tenda da tetto James Baroud Space + tendalino Falcon con pareti + kit isolante termico & rete 3D anticondensa', kg: 100, done: false },
+          { id: 'wc-05', cat: 'James Baroud Space + Tendalino Falcon + 2kW', text: 'Riscaldatore portatile gasolio 2kW + power station LiFePO4 500–1000Wh (mai batteria motore!) + tubo prolunga', kg: 18, done: false },
+          { id: 'wc-06', cat: 'James Baroud Space + Tendalino Falcon + 2kW', text: 'Rilevatore Monossido di Carbonio (CO) a batteria in tenda + viti da ghiaccio & avvitatore 18V per pareti Falcon', kg: 3.5, done: false },
+          { id: 'wc-07', cat: 'Cambusa & Peso (Solo 22–25 kg da Cassino!)', text: 'Carboidrati & proteine secche da casa: pasta, riso, avena (6 kg) + tonno, sgombro, legumi e sughi in busta (7 kg)', kg: 13, done: false },
+          { id: 'wc-08', cat: 'Cambusa & Peso (Solo 22–25 kg da Cassino!)', text: 'Energia & condimenti: 1L olio EVO, parmigiano sottovuoto, 1 kg caffè moka, 4 kg frutta secca/cioccolato/barrette', kg: 9, done: false },
+          { id: 'wc-09', cat: 'Cambusa & Peso (Solo 22–25 kg da Cassino!)', text: 'Solo 5 L acqua alla partenza (riempi gratis la tanica da 10–15 L nei distributori nordici e tienila in abitacolo!)', kg: 5, done: false },
+          { id: 'wc-10', cat: 'Cambusa & Peso (Solo 22–25 kg da Cassino!)', text: 'Fornello benzina/gas invernale propano-isobutano + moka + pentolino + thermos 1L (no vetro pesante!)', kg: 3.5, done: false },
+          { id: 'wc-11', cat: 'Alpinismo Fast & Light & Corsa Quotidiana', text: 'Ramponi 12 punte + ramponcini trail ghiaccio + 1 piccozza leggera (Petzl Ride/Gully) + ciaspole leggere', kg: 4.5, done: false },
+          { id: 'wc-12', cat: 'Alpinismo Fast & Light & Corsa Quotidiana', text: 'ARTVA + Pala + Sonda (pendii >30° Lyngen/Senja/Lofoten) + controllo quotidiano bollettino Varsom.no', kg: 1.5, done: false },
+          { id: 'wc-13', cat: 'Alpinismo Fast & Light & Corsa Quotidiana', text: 'Scarponi ramponabili + scarpe trail GTX + guscio Gore-Tex + piumino expedition + sacco a pelo -15°C', kg: 9, done: false },
+          { id: 'wc-14', cat: 'Traghetti (>2,00 m), AutoPASS & Risparmio', text: 'Prenota Hirtshals→Kristiansand (22 Feb) e Rødby→Puttgarden (18 Mar) fascia ALTEZZA >2,00 m + Bodø→Moskenes (1 Mar)', kg: 0, done: false },
+          { id: 'wc-15', cat: 'Traghetti (>2,00 m), AutoPASS & Risparmio', text: 'Registra targa su Epass24 + AutoPASS for ferje (-50% traghetti NO!) + app DrivstoffAppen (pieni dom sera/lun mattina)', kg: 0, done: false },
+          { id: 'wc-16', cat: 'Traghetti (>2,00 m), AutoPASS & Risparmio', text: 'Vignetta digitale Austria ASFINAG (20 Feb + 20 Mar) + docce/saune piscine comunali (svømmehall 5–8 €)', kg: 0, done: false },
+          { id: 'wc-17', cat: 'Foto Aurora, Navigazione & Sicurezza', text: 'Treppiede + grandangolo luminoso + batterie extra tenute al caldo + Garmin + GPX OsmAnd offline', kg: 3, done: false },
         ],
       },
       {
@@ -822,12 +834,27 @@
 
   let appState = loadState();
   const ui = {
-    tab: 'stages',
+    tab: 'overview',
     filter: 'all',
     selectedStageId: null,
     pickingMap: false,
     mapLayer: 'vector',
   };
+
+  function computeBearing(lat1, lon1, lat2, lon2) {
+    if (![lat1, lon1, lat2, lon2].every(Number.isFinite)) return null;
+    const toRad = (d) => (d * Math.PI) / 180;
+    const f1 = toRad(lat1), f2 = toRad(lat2), dl = toRad(lon2 - lon1);
+    const y = Math.sin(dl) * Math.cos(f2);
+    const x = Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl);
+    return Math.round(((Math.atan2(y, x) * 180) / Math.PI + 360) % 360);
+  }
+
+  function bearingToCompass(deg) {
+    if (!Number.isFinite(deg)) return '';
+    const dirs = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+    return dirs[Math.round(deg / 22.5) % 16];
+  }
 
   function persist() {
     try {
@@ -1326,6 +1353,12 @@
   function renderHero() {
     const rb = getActiveRb();
     const m = computeMetrics(rb);
+    const heroEl = document.getElementById('rbHero');
+    const cover = rb.coverImg || './img/rb-hero-aurora.jpg';
+    if (heroEl && cover) {
+      heroEl.classList.add('has-cover');
+      heroEl.style.setProperty('--hero-img', `url("${cover}")`);
+    }
     document.getElementById('rbKicker').textContent = `ROADBOOK · ${rb.vehicle || '4x4'} · ${rb.season || 'Tutto l’anno'}`;
     document.getElementById('rbTitle').textContent = rb.name;
     document.getElementById('rbSubtitle').textContent = rb.subtitle || 'Pianifica tappe, sterrati, bivacchi, traghetti, carburante e checklist — poi esporta in GPX o stampa in PDF.';
@@ -1351,10 +1384,216 @@
     }));
   }
 
+  function jumpToStage(stage) {
+    if (!stage) return;
+    ui.selectedStageId = stage.id;
+    ui.filter = 'all';
+    setFilter('all');
+    switchTab('stages');
+    if (Number.isFinite(stage.lat) && Number.isFinite(stage.lon)) {
+      view.lat = stage.lat;
+      view.lon = stage.lon;
+      view.zoom = Math.max(view.zoom, 5.8);
+    }
+    requestMapDraw();
+    setTimeout(() => {
+      document.querySelector(`[data-stage-id="${stage.id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
+  }
+
+  function renderOverview() {
+    const rb = getActiveRb();
+    const sorted = [...rb.stages].toSorted((a, b) => a.day - b.day);
+    const m = computeMetrics(rb);
+    const fallbackImgs = [
+      './img/rb-fjords-preikestolen.jpg',
+      './img/rb-camp-bivouac.jpg',
+      './img/rb-lofoten-peaks.jpg',
+      './img/rb-lyngen-glacier.jpg',
+      './img/rb-hero-aurora.jpg',
+    ];
+
+    // 1. Visual Chapters Grid
+    let chapters = Array.isArray(rb.chapters) && rb.chapters.length ? rb.chapters : null;
+    if (!chapters && sorted.length) {
+      const groups = Math.min(4, Math.max(1, Math.ceil(sorted.length / 4)));
+      const size = Math.ceil(sorted.length / groups);
+      chapters = [];
+      for (let g = 0; g < groups; g++) {
+        const slice = sorted.slice(g * size, (g + 1) * size);
+        if (!slice.length) continue;
+        chapters.push({
+          title: `Fase ${g + 1}: ${slice[0].from || slice[0].to} → ${slice[slice.length - 1].to || slice[slice.length - 1].title}`,
+          range: [slice[0].day, slice[slice.length - 1].day],
+          img: slice.find((s) => s.photo)?.photo || fallbackImgs[g % fallbackImgs.length],
+          desc: slice.map((s) => s.to || s.title).slice(0, 3).join(' · '),
+        });
+      }
+    }
+
+    const chGrid = document.getElementById('ovChaptersGrid');
+    if (chGrid) {
+      chGrid.replaceChildren(...(chapters || []).map((ch, i) => {
+        const [d1, d2] = ch.range;
+        const chStages = sorted.filter((s) => s.day >= d1 && s.day <= d2);
+        const chKm = chStages.reduce((a, x) => a + (Number(x.km) || 0), 0);
+        const chTrek = chStages.filter((x) => x.surface === 'trek').length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ov-chapter-card';
+        btn.addEventListener('click', () => jumpToStage(chStages[0] || sorted[0]));
+
+        const media = document.createElement('div');
+        media.className = 'ov-chapter-media';
+        const img = document.createElement('img');
+        img.src = ch.img || fallbackImgs[i % fallbackImgs.length];
+        img.alt = ch.title;
+        img.loading = 'lazy';
+        const tag = document.createElement('span');
+        tag.className = 'ov-chapter-tag';
+        tag.textContent = `G${d1}–G${d2}`;
+        media.append(img, tag);
+
+        const body = document.createElement('div');
+        body.className = 'ov-chapter-body';
+        const h3 = document.createElement('h3');
+        h3.className = 'ov-chapter-title';
+        h3.textContent = ch.title;
+        const meta = document.createElement('div');
+        meta.className = 'ov-chapter-meta';
+        meta.textContent = `${chKm.toLocaleString('it-IT', { useGrouping: 'always' })} km · ${chStages.length} gg${chTrek ? ` · ${chTrek} Fast & Light` : ''}`;
+        const p = document.createElement('p');
+        p.className = 'ov-chapter-desc';
+        p.textContent = ch.desc || '';
+        body.append(h3, meta, p);
+        btn.append(media, body);
+        return btn;
+      }));
+    }
+
+    // 2. Daily KM Profile Bar Chart
+    const kmChart = document.getElementById('ovKmChart');
+    const avgBadge = document.getElementById('ovAvgKmBadge');
+    const maxKm = Math.max(100, ...sorted.map((s) => Number(s.km) || 0));
+    const avgKm = sorted.length ? Math.round(m.totalKm / sorted.length) : 0;
+    if (avgBadge) avgBadge.textContent = `Media ${avgKm} km/giorno · Max ${maxKm} km`;
+    if (kmChart) {
+      kmChart.replaceChildren(...sorted.map((s) => {
+        const wrap = document.createElement('button');
+        wrap.type = 'button';
+        wrap.className = 'ov-km-bar-wrap';
+        wrap.title = `Giorno ${s.day} (${s.date || ''}): ${s.km || 0} km — ${s.title}`;
+        wrap.addEventListener('click', () => jumpToStage(s));
+
+        const bar = document.createElement('div');
+        const pct = Math.max(6, Math.round(((Number(s.km) || 0) / maxKm) * 100));
+        bar.className = `ov-km-bar is-${s.surface || 'road'}`;
+        bar.style.height = `${pct}%`;
+
+        const lbl = document.createElement('span');
+        lbl.className = 'ov-km-day';
+        lbl.textContent = String(s.day);
+        wrap.append(bar, lbl);
+        return wrap;
+      }));
+    }
+
+    // 3. Logistics & Readiness Snapshot
+    const logEl = document.getElementById('ovLogisticsList');
+    if (logEl) {
+      const list = rb.checklist || [];
+      const doneChk = list.filter((c) => c.done).length;
+      const pctChk = list.length ? Math.round((doneChk / list.length) * 100) : 0;
+      const totalKg = Math.round(list.reduce((a, c) => a + (Number(c.kg) || 0), 0) * 10) / 10;
+      const doneStages = sorted.filter((s) => s.status === 'done').length;
+      const rows = [
+        {
+          head: 'Mezzo & Carico Stimato',
+          val: totalKg ? `${totalKg} kg` : `${rb.consumptionL100} L/100km`,
+          sub: `${rb.vehicle || '4x4'} · ${totalKg ? 'Include tenda/tetto, cambusa e attrezzatura tracciati in Checklist.' : 'Aggiungi i pesi in kg nella Checklist per tenere sotto controllo il carico.'}`,
+          tab: 'checklist',
+        },
+        {
+          head: 'Budget & Carburante',
+          val: `${m.totalEur.toLocaleString('it-IT', { useGrouping: 'always' })} €`,
+          sub: `~${m.perDayEur} €/giorno · Gasolio ${m.fuelEur} € (~${m.liters} L) · Traghetti/Pedaggi ${m.tollEur} € · Cibo ${m.foodEur} €`,
+          tab: 'budget',
+        },
+        {
+          head: 'Avanzamento Preparazione',
+          val: `${pctChk}% · ${doneStages}/${sorted.length} tappe`,
+          sub: `${doneChk}/${list.length} voci checklist spuntate · Esporta il GPX o stampa in PDF prima della partenza.`,
+          tab: 'checklist',
+        },
+      ];
+      logEl.replaceChildren(...rows.map((r) => {
+        const box = document.createElement('div');
+        box.className = 'ov-log-row';
+        box.style.cursor = 'pointer';
+        box.addEventListener('click', () => switchTab(r.tab));
+        const hd = document.createElement('div');
+        hd.className = 'ov-log-head';
+        const sp1 = document.createElement('span'); sp1.textContent = r.head;
+        const sp2 = document.createElement('span'); sp2.className = 'ov-log-val'; sp2.textContent = r.val;
+        hd.append(sp1, sp2);
+        const sub = document.createElement('p');
+        sub.className = 'ov-log-sub';
+        sub.textContent = r.sub;
+        box.append(hd, sub);
+        return box;
+      }));
+    }
+
+    // 4. Photo Moodboard Strip
+    const strip = document.getElementById('ovPhotoStrip');
+    if (strip) {
+      const photoEntries = [];
+      sorted.forEach((s) => {
+        if (s.photo) photoEntries.push({ img: s.photo, cap: `G${s.day} · ${s.to || s.title}`, stage: s });
+      });
+      if (!photoEntries.length) {
+        fallbackImgs.forEach((img, i) => {
+          const st = sorted[Math.min(sorted.length - 1, Math.floor((i * sorted.length) / fallbackImgs.length))];
+          if (st) photoEntries.push({ img, cap: `G${st.day} · ${st.to || st.title}`, stage: st });
+        });
+      }
+      // Also include gear flatlay preview linking to checklist
+      photoEntries.push({ img: './img/rb-gear-flatlay.jpg', cap: 'Checklist & Kit Fast & Light (kg)', tab: 'checklist' });
+
+      strip.replaceChildren(...photoEntries.map((item) => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'ov-photo-tile';
+        tile.addEventListener('click', () => (item.tab ? switchTab(item.tab) : jumpToStage(item.stage)));
+        const img = document.createElement('img');
+        img.src = item.img;
+        img.alt = item.cap;
+        img.loading = 'lazy';
+        const cap = document.createElement('span');
+        cap.className = 'ov-photo-cap';
+        cap.textContent = item.cap;
+        tile.append(img, cap);
+        return tile;
+      }));
+    }
+  }
+
   function renderStages() {
     const rb = getActiveRb();
     const listEl = document.getElementById('stageList');
     const sorted = [...rb.stages].toSorted((a, b) => a.day - b.day);
+
+    // Precompute cumulative km (TOT) and spherical CAP bearing for every stage
+    const navMeta = new Map();
+    let cumKm = 0;
+    sorted.forEach((s, i) => {
+      cumKm += Number(s.km) || 0;
+      const prev = i > 0 ? sorted[i - 1] : null;
+      const cap = prev ? computeBearing(prev.lat, prev.lon, s.lat, s.lon) : null;
+      navMeta.set(s.id, { totKm: cumKm, cap });
+    });
+
     const filtered = sorted.filter((s) => {
       if (ui.filter === 'trek') return s.surface === 'trek';
       if (ui.filter === 'offroad') return s.surface === 'offroad';
@@ -1374,6 +1613,7 @@
       const prevStage = sorted[sorted.findIndex((x) => x.id === s.id) - 1];
       const surf = SURFACE_META[s.surface] || SURFACE_META.road;
       const stat = STATUS_META[s.status] || STATUS_META.planned;
+      const nav = navMeta.get(s.id) || { totKm: s.km || 0, cap: null };
 
       const art = document.createElement('article');
       art.className = `stage-card${s.id === ui.selectedStageId ? ' is-active' : ''}${s.status === 'done' ? ' is-done' : ''}`;
@@ -1389,6 +1629,17 @@
         renderStages();
         requestMapDraw();
       });
+
+      if (s.photo) {
+        const pWrap = document.createElement('div');
+        pWrap.className = 'stage-photo-wrap';
+        const img = document.createElement('img');
+        img.src = s.photo;
+        img.alt = s.title;
+        img.loading = 'lazy';
+        pWrap.appendChild(img);
+        art.appendChild(pWrap);
+      }
 
       const head = document.createElement('div');
       head.className = 'stage-head';
@@ -1416,6 +1667,23 @@
       }
       head.appendChild(dayRow);
 
+      // Rally/Overland Roadbook Strip (TOT km · PARZ km · CAP °)
+      const navStrip = document.createElement('div');
+      navStrip.className = 'stage-nav-strip';
+      const chips = [
+        `TOT ${nav.totKm.toLocaleString('it-IT', { useGrouping: 'always' })} km`,
+        `PARZ ${s.km || 0} km`,
+      ];
+      if (Number.isFinite(nav.cap)) {
+        chips.push(`CAP ${String(nav.cap).padStart(3, '0')}° ${bearingToCompass(nav.cap)}`);
+      }
+      chips.forEach((txt) => {
+        const ch = document.createElement('span');
+        ch.className = 'stage-nav-chip';
+        ch.textContent = txt;
+        navStrip.appendChild(ch);
+      });
+
       const h3 = document.createElement('h3');
       h3.className = 'stage-title';
       h3.textContent = s.title;
@@ -1429,19 +1697,18 @@
       const metrics = document.createElement('div');
       metrics.className = 'stage-metrics';
       const mParts = [
-        `${s.km || 0} km`,
         s.hours || '—',
         `Gasolio ~${fuelStageEur} € (${Math.round(fuelStageL)} L)`,
       ];
       if (s.tollEur) mParts.push(`Traghetto/Pedaggi ${s.tollEur} €`);
-      if (s.stayEur) mParts.push(`Pernotto ${s.stayEur} €`);
+      if (s.stayEur) mParts.push(`Pernotto/Servizi ${s.stayEur} €`);
       mParts.forEach((txt) => {
         const sp = document.createElement('span');
         sp.textContent = txt;
         metrics.appendChild(sp);
       });
 
-      art.append(head, h3, routeLine, metrics);
+      art.append(head, navStrip, h3, routeLine, metrics);
 
       if (s.sleep) {
         const sl = document.createElement('div');
@@ -1586,31 +1853,53 @@
     const list = rb.checklist || [];
     const doneCnt = list.filter((c) => c.done).length;
     const pct = list.length ? Math.round((doneCnt / list.length) * 100) : 0;
+    const totalKg = Math.round(list.reduce((a, c) => a + (Number(c.kg) || 0), 0) * 10) / 10;
+    const doneKg = Math.round(list.filter((c) => c.done).reduce((a, c) => a + (Number(c.kg) || 0), 0) * 10) / 10;
 
     document.getElementById('chkCountBadge').textContent = `${doneCnt}/${list.length}`;
     document.getElementById('chkProgressLabel').textContent = `${doneCnt}/${list.length} (${pct}%)`;
     document.getElementById('chkProgressBar').value = pct;
+    const weightEl = document.getElementById('chkWeightLabel');
+    if (weightEl) {
+      weightEl.textContent = totalKg > 0
+        ? (doneKg > 0 ? `${doneKg} / ${totalKg} kg pronti` : `${totalKg} kg stimati`)
+        : '0 kg stimati';
+    }
 
-    const cats = [
-      'Dacia Duster 4x4 & Meccanica',
-      'Campeggio & Bivacco (Allemannsretten)',
-      'Documenti, AutoPASS & Traghetti',
-      'Trekking, Foto & Sicurezza',
-    ];
+    // Derive categories from actual checklist items to avoid empty ghost cards
+    const cats = [];
     for (const item of list) {
-      if (item.cat && !cats.includes(item.cat)) cats.push(item.cat);
+      const c = item.cat || 'Generale';
+      if (!cats.includes(c)) cats.push(c);
+    }
+    if (!cats.length) {
+      cats.push(
+        'Dacia Duster 4x4 & Meccanica',
+        'Campeggio & Bivacco',
+        'Documenti & Traghetti',
+        'Trail, Alpinismo & Sicurezza'
+      );
     }
 
     const grid = document.getElementById('checklistGrid');
     grid.replaceChildren(...cats.map((cat) => {
       const box = document.createElement('div');
       box.className = 'chk-group';
+      const catItems = list.filter((x) => (x.cat || 'Generale') === cat);
+      const catDone = catItems.filter((x) => x.done).length;
+      const catKg = Math.round(catItems.reduce((a, x) => a + (Number(x.kg) || 0), 0) * 10) / 10;
+
+      const head = document.createElement('div');
+      head.className = 'chk-cat-head';
       const h3 = document.createElement('h3');
       h3.textContent = cat;
+      const catPill = document.createElement('span');
+      catPill.className = 'chk-kg-pill';
+      catPill.textContent = `${catDone}/${catItems.length}${catKg > 0 ? ` · ${catKg} kg` : ''}`;
+      head.append(h3, catPill);
 
       const ul = document.createElement('div');
       ul.className = 'chk-list';
-      const catItems = list.filter((x) => x.cat === cat);
 
       catItems.forEach((item) => {
         const row = document.createElement('div');
@@ -1623,10 +1912,23 @@
           item.done = cb.checked;
           persist();
           renderChecklist();
+          renderOverview();
         });
         const sp = document.createElement('span');
         sp.textContent = item.text;
         lbl.append(cb, sp);
+
+        const right = document.createElement('div');
+        right.style.display = 'flex';
+        right.style.alignItems = 'center';
+        right.style.gap = '6px';
+
+        if (Number(item.kg) > 0) {
+          const kgBadge = document.createElement('span');
+          kgBadge.className = 'chk-kg-pill';
+          kgBadge.textContent = `${item.kg} kg`;
+          right.appendChild(kgBadge);
+        }
 
         const del = document.createElement('button');
         del.type = 'button';
@@ -1638,9 +1940,11 @@
           rb.checklist = rb.checklist.filter((x) => x.id !== item.id);
           persist();
           renderChecklist();
+          renderOverview();
         });
+        right.appendChild(del);
 
-        row.append(lbl, del);
+        row.append(lbl, right);
         ul.appendChild(row);
       });
 
@@ -1650,6 +1954,13 @@
       inp.type = 'text';
       inp.placeholder = 'Aggiungi voce...';
       inp.setAttribute('aria-label', `Aggiungi voce a ${cat}`);
+      const kgInp = document.createElement('input');
+      kgInp.type = 'number';
+      kgInp.step = '0.5';
+      kgInp.min = '0';
+      kgInp.className = 'chk-add-kg';
+      kgInp.placeholder = 'kg';
+      kgInp.setAttribute('aria-label', `Peso in kg per voce in ${cat}`);
       const addBtn = document.createElement('button');
       addBtn.type = 'submit';
       addBtn.className = 'btn btn-sm';
@@ -1658,13 +1969,21 @@
         e.preventDefault();
         const txt = inp.value.trim();
         if (!txt) return;
-        rb.checklist.push({ id: `chk-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, cat, text: txt, done: false });
+        const kgVal = parseFloat(kgInp.value);
+        rb.checklist.push({
+          id: `chk-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+          cat,
+          text: txt,
+          kg: Number.isFinite(kgVal) && kgVal > 0 ? kgVal : 0,
+          done: false,
+        });
         persist();
         renderChecklist();
+        renderOverview();
       });
-      addRow.append(inp, addBtn);
+      addRow.append(inp, kgInp, addBtn);
 
-      box.append(h3, ul, addRow);
+      box.append(head, ul, addRow);
       return box;
     }));
   }
@@ -1672,10 +1991,11 @@
   function renderAll() {
     renderSelector();
     renderHero();
+    renderOverview();
     renderStages();
     renderBudget();
     renderChecklist();
-    requestMapDraw();
+    if (ui.tab === 'stages') requestMapDraw();
   }
 
   // ---------- Stage Dialog ----------
@@ -1698,9 +2018,37 @@
     document.getElementById('sfToll').value = stage?.tollEur ?? 0;
     document.getElementById('sfStayCost').value = stage?.stayEur ?? 0;
     document.getElementById('sfSleep').value = stage?.sleep || '';
+    const photoInp = document.getElementById('sfPhoto');
+    if (photoInp) photoInp.value = stage?.photo || '';
+    const photoFile = document.getElementById('sfPhotoFile');
+    if (photoFile) photoFile.value = '';
     document.getElementById('sfNotes').value = stage?.notes || '';
     document.getElementById('stageDialog').showModal();
   }
+
+  // Resize uploaded stage photo to compact JPEG Data URL for localStorage
+  document.getElementById('sfPhotoFile')?.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 840;
+        const scale = img.width > maxW ? (maxW / img.width) : 1;
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * scale));
+        c.height = Math.max(1, Math.round(img.height * scale));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        const dataUrl = c.toDataURL('image/jpeg', 0.78);
+        const photoInp = document.getElementById('sfPhoto');
+        if (photoInp) photoInp.value = dataUrl;
+        showToast('Foto tappa ottimizzata e pronta da salvare!');
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 
   document.getElementById('stageForm').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -1708,6 +2056,7 @@
     if (!form.checkValidity()) { form.querySelector(':invalid')?.focus(); return; }
     const rb = getActiveRb();
     const id = document.getElementById('sfId').value;
+    const photoVal = document.getElementById('sfPhoto')?.value.trim() || '';
     const entry = {
       id: id || `st-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
       day: Math.max(1, parseInt(document.getElementById('sfDay').value, 10) || (rb.stages.length + 1)),
@@ -1725,6 +2074,7 @@
       stayEur: parseFloat(document.getElementById('sfStayCost').value) || 0,
       sleep: document.getElementById('sfSleep').value.trim(),
       notes: document.getElementById('sfNotes').value.trim(),
+      ...(photoVal ? { photo: photoVal } : {}),
     };
     if (id) {
       const idx = rb.stages.findIndex((s) => s.id === id);
@@ -1773,18 +2123,19 @@
         crew: 1,
         stages: [],
         checklist: [
-          { id: `c-${Date.now()}-1`, cat: 'Dacia Duster 4x4 & Meccanica', text: 'Tagliando, gomme A/T, compressore 12V e strops', done: false },
-          { id: `c-${Date.now()}-2`, cat: 'Campeggio & Bivacco (Allemannsretten)', text: 'Tenda, sacco a pelo, fornello e acqua', done: false },
-          { id: `c-${Date.now()}-3`, cat: 'Documenti, AutoPASS & Traghetti', text: 'Documenti, mappe offline e traccia GPX', done: false },
-          { id: `c-${Date.now()}-4`, cat: 'Trekking, Foto & Sicurezza', text: 'Garmin, abbigliamento montagna e pronto soccorso', done: false },
+          { id: `c-${Date.now()}-1`, cat: 'Dacia Duster 4x4 & Meccanica', text: 'Tagliando, gomme A/T, compressore 12V e strops', kg: 10, done: false },
+          { id: `c-${Date.now()}-2`, cat: 'Campeggio & Bivacco', text: 'Tenda da tetto, sacco a pelo, fornello e acqua', kg: 105, done: false },
+          { id: `c-${Date.now()}-3`, cat: 'Documenti & Traghetti', text: 'Documenti, mappe offline e traccia GPX', kg: 0, done: false },
+          { id: `c-${Date.now()}-4`, cat: 'Trail, Alpinismo & Sicurezza', text: 'Garmin, abbigliamento montagna e pronto soccorso', kg: 12, done: false },
         ],
       };
       appState.roadbooks.unshift(newRb);
       appState.activeId = newRb.id;
       persist();
       document.getElementById('tripDialog').close();
+      stagesMapFitted = false;
       renderAll();
-      fitMapToRoute();
+      if (ui.tab === 'stages') { stagesMapFitted = true; fitMapToRoute(); }
       showToast(`Roadbook "${newRb.name}" creato!`);
     } else {
       const rb = getActiveRb();
@@ -1807,8 +2158,9 @@
     appState.activeId = appState.roadbooks[0].id;
     persist();
     document.getElementById('tripDialog').close();
+    stagesMapFitted = false;
     renderAll();
-    fitMapToRoute();
+    if (ui.tab === 'stages') { stagesMapFitted = true; fitMapToRoute(); }
     showToast('Roadbook eliminato.');
   });
 
@@ -1845,6 +2197,7 @@
       rb[key] = isFloat ? (parseFloat(e.target.value) || 0) : e.target.value;
       persist();
       renderHero();
+      renderOverview();
       renderBudget();
       renderStages();
     });
@@ -1856,18 +2209,32 @@
   bindCalc('calcCrew', 'crew', true);
 
   // ---------- Tabs & Filters ----------
+  let stagesMapFitted = false;
+
   function switchTab(tab) {
     ui.tab = tab;
     document.querySelectorAll('.rb-tab').forEach((t) => {
       t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
     });
+    const ovPanel = document.getElementById('panelOverview');
+    if (ovPanel) ovPanel.hidden = tab !== 'overview';
+    const filtersBar = document.getElementById('stageFiltersBar');
+    if (filtersBar) filtersBar.hidden = tab !== 'stages';
     document.getElementById('panelStages').hidden = tab !== 'stages';
     document.getElementById('panelBudget').hidden = tab !== 'budget';
     document.getElementById('panelChecklist').hidden = tab !== 'checklist';
-    if (tab === 'stages') requestMapDraw();
+    if (tab === 'stages') {
+      if (!stagesMapFitted) {
+        stagesMapFitted = true;
+        fitMapToRoute();
+      } else {
+        requestMapDraw();
+      }
+    }
   }
 
   document.querySelectorAll('.rb-tab').forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+  document.getElementById('btnGoToStages')?.addEventListener('click', () => switchTab('stages'));
 
   const setFilter = (val) => {
     ui.filter = val;
@@ -1887,8 +2254,9 @@
     appState.activeId = e.target.value;
     ui.selectedStageId = null;
     persist();
+    stagesMapFitted = false;
     renderAll();
-    fitMapToRoute();
+    if (ui.tab === 'stages') { stagesMapFitted = true; fitMapToRoute(); }
   });
 
   document.getElementById('btnNewRoadbook').addEventListener('click', () => openTripDialog('new'));
@@ -1950,8 +2318,9 @@
       appState = parsed;
       persist();
       document.getElementById('backupDialog').close();
+      stagesMapFitted = false;
       renderAll();
-      fitMapToRoute();
+      if (ui.tab === 'stages') { stagesMapFitted = true; fitMapToRoute(); }
       showToast(`Importati ${appState.roadbooks.length} roadbook!`);
     } catch (err) {
       showToast(err.message || 'Errore durante l’importazione');
@@ -1971,9 +2340,10 @@
     }
     persist();
     document.getElementById('backupDialog').close();
+    stagesMapFitted = false;
     renderAll();
-    fitMapToRoute();
-    showToast('Template Scandinavia 30gg, Norvegia 4x4 e Alpi Occidentali ripristinati!');
+    if (ui.tab === 'stages') { stagesMapFitted = true; fitMapToRoute(); }
+    showToast('Template Norvegia Artica 30gg, Norvegia 4x4 e Alpi Occidentali ripristinati!');
   });
 
   // Dialog close buttons + light-dismiss fallback
@@ -2022,12 +2392,14 @@
     document.addEventListener('invalid', (e) => { dirty.add(e.target); sync(e.target, false); }, true);
   })();
 
-  window.addEventListener('resize', requestMapDraw);
+  window.addEventListener('resize', () => {
+    if (ui.tab === 'stages') requestMapDraw();
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && ui.pickingMap) setPickingMode(false);
   });
 
   // Bootstrap
   renderAll();
-  fitMapToRoute();
+  switchTab('overview');
 })();

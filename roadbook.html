@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./roadbook.css" />
+  <link rel="stylesheet" href="./roadbook.css?v=20270220v2" />
 </head>
 <body>
   <header class="rb-header">
@@ -57,17 +57,17 @@
   </header>
 
   <main class="rb-main">
-    <!-- Hero Summary -->
-    <section class="rb-hero" aria-label="Riepilogo spedizione">
-      <div>
+    <!-- Hero Summary (with editorial cover photo) -->
+    <section id="rbHero" class="rb-hero" aria-label="Riepilogo spedizione">
+      <div class="rb-hero-content">
         <p id="rbKicker" class="rb-hero-kicker">ROADBOOK SPEDIZIONE · DACIA DUSTER 4X4</p>
-        <h1 id="rbTitle">Norvegia 4x4 — Fiordi, Preikestolen &amp; Strada Atlantica</h1>
+        <h1 id="rbTitle">Norvegia Artica 30gg · Aurora, Ramponi &amp; Fiordi</h1>
         <p id="rbSubtitle" class="rb-hero-desc"></p>
         <div class="rb-hero-actions">
           <button id="btnAddStage" class="btn btn-primary" type="button">+ Aggiungi tappa</button>
-          <button id="btnPickStageOnMap" class="btn btn-warm" type="button">+ Tappa cliccando sulla mappa</button>
-          <button id="btnEditTrip" class="btn" type="button">Modifica spedizione &amp; mezzo</button>
-          <button id="btnOpenFullGmaps" class="btn" type="button">Apri tappe su Google Maps</button>
+          <button id="btnPickStageOnMap" class="btn btn-warm" type="button">+ Tappa sulla mappa</button>
+          <button id="btnEditTrip" class="btn" type="button">Modifica spedizione</button>
+          <button id="btnOpenFullGmaps" class="btn" type="button">Google Maps</button>
         </div>
       </div>
 
@@ -77,11 +77,12 @@
     <!-- View Tabs -->
     <div class="rb-tabs">
       <div class="rb-tablist" role="tablist" aria-label="Sezioni del Roadbook">
-        <button id="tabStages" class="rb-tab" role="tab" aria-selected="true" aria-controls="panelStages" data-tab="stages" type="button">Tappe &amp; Mappa</button>
+        <button id="tabOverview" class="rb-tab" role="tab" aria-selected="true" aria-controls="panelOverview" data-tab="overview" type="button">Overview</button>
+        <button id="tabStages" class="rb-tab" role="tab" aria-selected="false" aria-controls="panelStages" data-tab="stages" type="button">Tappe &amp; Mappa</button>
         <button id="tabBudget" class="rb-tab" role="tab" aria-selected="false" aria-controls="panelBudget" data-tab="budget" type="button">Carburante &amp; Budget</button>
-        <button id="tabChecklist" class="rb-tab" role="tab" aria-selected="false" aria-controls="panelChecklist" data-tab="checklist" type="button">Checklist 4x4 (<span id="chkCountBadge">0/0</span>)</button>
+        <button id="tabChecklist" class="rb-tab" role="tab" aria-selected="false" aria-controls="panelChecklist" data-tab="checklist" type="button">Checklist &amp; Pesi (<span id="chkCountBadge">0/0</span>)</button>
       </div>
-      <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+      <div id="stageFiltersBar" class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;" hidden>
         <button id="btnFilterAll" class="btn btn-sm" type="button" aria-pressed="true">Tutte</button>
         <button id="btnFilterTrek" class="btn btn-sm" type="button" aria-pressed="false">Solo Fast &amp; Light</button>
         <button id="btnFilterOffroad" class="btn btn-sm" type="button" aria-pressed="false">Solo sterrati / 4x4</button>
@@ -89,8 +90,49 @@
       </div>
     </div>
 
+    <!-- Panel 0: Executive Expedition Overview -->
+    <section id="panelOverview" role="tabpanel" aria-labelledby="tabOverview">
+      <div class="ov-section-head">
+        <div>
+          <h2>Fasi della Spedizione a Colpo d'Occhio</h2>
+          <p class="panel-sub" style="margin-bottom:0;">Clicca su una fase per aprire subito le tappe e centrare la mappa interattiva.</p>
+        </div>
+        <button id="btnGoToStages" class="btn btn-sm btn-primary no-print" type="button">Apri tutte le tappe &amp; mappa →</button>
+      </div>
+      <div id="ovChaptersGrid" class="ov-chapters-grid"></div>
+
+      <div class="ov-grid-main">
+        <div class="panel-card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <div>
+              <h2>Profilo Km Giornalieri &amp; Ritmo</h2>
+              <p class="panel-sub" style="margin-bottom:0;">Clicca una barra per saltare direttamente a quel giorno. Arancione = Fast &amp; Light / Ramponi · Blu = Traghetto · Verde = Trasferimento.</p>
+            </div>
+            <span id="ovAvgKmBadge" class="badge"></span>
+          </div>
+          <div id="ovKmChart" class="ov-km-chart" aria-label="Grafico chilometri giornalieri"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Prontezza &amp; Logistica Rapida</h2>
+          <p class="panel-sub">Stato reale di preparazione, carico stimato e prenotazioni chiave.</p>
+          <div id="ovLogisticsList" class="ov-logistics-list"></div>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-top:16px;">
+        <div class="ov-section-head" style="margin-bottom:12px;">
+          <div>
+            <h2>Galleria Fotografica del Roadbook</h2>
+            <p class="panel-sub" style="margin-bottom:0;">Le immagini chiave del viaggio — puoi aggiungere le tue foto in qualsiasi tappa da «Modifica».</p>
+          </div>
+        </div>
+        <div id="ovPhotoStrip" class="ov-photo-strip"></div>
+      </div>
+    </section>
+
     <!-- Panel 1: Stages + Interactive Map -->
-    <section id="panelStages" role="tabpanel" aria-labelledby="tabStages">
+    <section id="panelStages" role="tabpanel" aria-labelledby="tabStages" hidden>
       <div class="rb-workspace">
         <div id="stageList" class="rb-stage-list"></div>
 
@@ -98,7 +140,7 @@
           <div class="rb-map-bar">
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="btnMapFit" class="btn btn-sm" type="button">Adatta rotta</button>
-              <button id="btnMapNord" class="btn btn-sm" type="button">Scandinavia</button>
+              <button id="btnMapNord" class="btn btn-sm" type="button">Nord Artico</button>
               <button id="btnMapAlps" class="btn btn-sm" type="button">Alpi &amp; Italia</button>
             </div>
             <label for="rbMapLayer" class="visually-hidden">Stile mappa</label>
@@ -163,7 +205,7 @@
             </div>
             <div class="field">
               <label for="calcFoodDay">Cibo &amp; cambusa (€ / giorno)</label>
-              <input id="calcFoodDay" type="number" step="5" min="0" max="500" />
+              <input id="calcFoodDay" type="number" step="2" min="0" max="500" />
             </div>
             <div class="field">
               <label for="calcCrew">Persone a bordo</label>
@@ -171,24 +213,30 @@
             </div>
           </div>
           <p style="margin:14px 0 0; font-size:12px; color:var(--muted); line-height:1.55;">
-            <strong>Consiglio Norvegia:</strong> registra la targa su <strong>Epass24</strong> (o <strong>AutoPASS + FerryPay</strong>) prima di partire per pedaggi automatici e sconti sui traghetti interni; grazie all'<strong>Allemannsretten</strong> puoi campeggiare gratis a oltre 150 m dalle case abbattendo i costi di pernotto.
+            <strong>Consiglio Norvegia:</strong> registra la targa su <strong>Epass24</strong> e valuta <strong>AutoPASS for ferje (-50% traghetti)</strong>; con <strong>cambusa secca da casa (22–25 kg)</strong> e <strong>bivacco libero</strong> abbatti i costi fino a ~80 €/giorno.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Panel 3: Overland Checklist -->
+    <!-- Panel 3: Overland Checklist & Weight Tracker -->
     <section id="panelChecklist" role="tabpanel" aria-labelledby="tabChecklist" hidden>
-      <div class="panel-card" style="margin-bottom:14px;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;">
-          <div>
-            <h2>Checklist Spedizione &amp; Preparazione Duster 4x4</h2>
-            <p class="panel-sub" style="margin-bottom:0;">Spunta ciò che hai già pronto e aggiungi le tue voci personalizzate per ogni reparto.</p>
+      <div class="chk-hero-card">
+        <img class="chk-hero-img" src="./img/rb-gear-flatlay.jpg" alt="Attrezzatura alpinismo fast &amp; light e spedizione invernale 4x4" loading="lazy" />
+        <div class="chk-hero-body">
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px;">
+            <div>
+              <h2>Checklist Spedizione, Mezzo &amp; Pesi (kg)</h2>
+              <p class="panel-sub" style="margin-bottom:0;">Spunta ciò che è pronto, controlla i chili caricati sulla Duster e aggiungi voci personalizzate con peso stimato.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <span id="chkWeightLabel" class="badge badge-offroad">0 kg caricati</span>
+              <span id="chkProgressLabel" style="font-family:var(--font-mono); font-size:13px; font-weight:700;">0%</span>
+            </div>
           </div>
-          <span id="chkProgressLabel" style="font-family:var(--font-mono); font-size:13px; font-weight:700;">0%</span>
-        </div>
-        <div class="chk-progress-wrap" style="margin-bottom:0;">
-          <progress id="chkProgressBar" max="100" value="0"></progress>
+          <div class="chk-progress-wrap" style="margin-bottom:0;">
+            <progress id="chkProgressBar" max="100" value="0"></progress>
+          </div>
         </div>
       </div>
       <div id="checklistGrid" class="chk-grid"></div>
@@ -283,6 +331,15 @@
           </div>
 
           <div class="field field-full">
+            <label for="sfPhoto">Foto tappa (opzionale: URL immagine o carica dal tuo dispositivo)</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input id="sfPhoto" type="text" placeholder="Es. ./img/rb-lofoten-peaks.jpg o https://..." style="flex:1; min-width:180px;" />
+              <label class="btn btn-sm" for="sfPhotoFile" style="cursor:pointer;">Carica foto</label>
+              <input id="sfPhotoFile" type="file" accept="image/*" hidden />
+            </div>
+          </div>
+
+          <div class="field field-full">
             <label for="sfNotes">Note Roadbook (strade panoramiche, sterrati, rifornimenti gasolio, avvisi)</label>
             <textarea id="sfNotes" rows="4" placeholder="Es. Pieno prima del passo, attenzione pendenze 12%, traghetto ogni 30 min..."></textarea>
           </div>
@@ -346,13 +403,13 @@
     </div>
     <div class="dlg-body">
       <p style="margin:0; font-size:13px; color:var(--muted);">
-        Tutti i tuoi roadbook si salvano automaticamente in locale sul browser. Da qui puoi esportare un file <code>.json</code> di sicurezza, importare un roadbook su un altro dispositivo o ripristinare i piani precaricati (Norvegia 4x4 + Alpi Occidentali 4x4).
+        Tutti i tuoi roadbook si salvano automaticamente in locale sul browser. Da qui puoi esportare un file <code>.json</code> di sicurezza, importare un roadbook su un altro dispositivo o ripristinare i piani precaricati.
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
         <button id="btnExportJson" class="btn btn-primary" type="button">Esporta tutti i Roadbook (.json)</button>
         <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
         <button id="btnImportJson" class="btn" type="button">Importa Roadbook (.json)</button>
-        <button id="btnResetTemplates" class="btn" type="button">Ripristina template Norvegia &amp; Alpi</button>
+        <button id="btnResetTemplates" class="btn" type="button">Ripristina template predefiniti</button>
       </div>
     </div>
     <div class="dlg-foot">
@@ -363,6 +420,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="./world-data.js"></script>
-  <script src="./roadbook.js?v=20270220r5"></script>
+  <script src="./roadbook.js?v=20270220v2"></script>
 </body>
 </html>

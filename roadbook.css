@@ -1089,3 +1089,410 @@ dialog.rb-dialog::backdrop {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- Roadbook Studio v2: Editorial Cover Hero, Overview, Photos & Weights ---------- */
+.rb-hero.has-cover {
+  position: relative;
+  overflow: hidden;
+  color: #f7f6f1;
+  background:
+    linear-gradient(105deg, rgba(13, 27, 22, 0.90) 0%, rgba(16, 35, 29, 0.72) 55%, rgba(13, 27, 22, 0.76) 100%),
+    var(--hero-img) center / cover no-repeat;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.rb-hero.has-cover .rb-hero-kicker {
+  color: #8be0bc;
+}
+
+.rb-hero.has-cover .rb-hero-desc {
+  color: rgba(244, 241, 234, 0.88);
+}
+
+.rb-hero.has-cover .btn:not(.btn-primary):not(.btn-warm) {
+  background: rgba(16, 26, 22, 0.56);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #f7f6f1;
+  backdrop-filter: blur(8px);
+}
+
+.rb-hero.has-cover .btn:not(.btn-primary):not(.btn-warm):hover {
+  background: rgba(16, 26, 22, 0.78);
+}
+
+.rb-hero.has-cover .rb-kpi {
+  background: rgba(15, 27, 23, 0.62);
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  color: #f7f6f1;
+}
+
+.rb-hero.has-cover .rb-kpi-lbl {
+  color: rgba(235, 241, 237, 0.78);
+}
+
+/* Overview Tab */
+.ov-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ov-section-head h2 {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.ov-chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ov-chapter-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ov-chapter-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.ov-chapter-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.ov-chapter-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms ease;
+}
+
+.ov-chapter-card:hover .ov-chapter-media img {
+  transform: scale(1.04);
+}
+
+.ov-chapter-tag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(15, 24, 20, 0.76);
+  color: #f7f6f1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.ov-chapter-body {
+  padding: 12px 13px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ov-chapter-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ov-chapter-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.ov-chapter-desc {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.ov-grid-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* Daily KM Bar Chart */
+.ov-km-chart {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(14px, 1fr);
+  align-items: end;
+  gap: 4px;
+  height: 185px;
+  padding: 14px 6px 6px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.ov-km-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ov-km-bar {
+  width: 100%;
+  min-height: 8px;
+  border-radius: 5px 5px 2px 2px;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.ov-km-bar-wrap:hover .ov-km-bar {
+  opacity: 0.85;
+  transform: scaleY(1.04);
+  transform-origin: bottom;
+}
+
+.ov-km-bar.is-road { background: var(--primary); }
+.ov-km-bar.is-trek { background: var(--warm); }
+.ov-km-bar.is-ferry { background: var(--info); }
+.ov-km-bar.is-offroad { background: #a85527; }
+
+.ov-km-day {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1;
+}
+
+/* Logistics Snapshot */
+.ov-logistics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ov-log-row {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.ov-log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.ov-log-val {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--primary);
+}
+
+.ov-log-sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Overview Photo Strip */
+.ov-photo-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 11px;
+}
+
+.ov-photo-tile {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ov-photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 260ms ease;
+}
+
+.ov-photo-tile:hover img {
+  transform: scale(1.05);
+}
+
+.ov-photo-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 20px 10px 8px;
+  background: linear-gradient(transparent, rgba(11, 20, 16, 0.86));
+  color: #f7f6f1;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Stage Card Photo & Rally CAP/TOT Strip */
+.stage-photo-wrap {
+  margin: -13px -14px 10px;
+  border-radius: 13px 13px 0 0;
+  overflow: hidden;
+  max-height: 185px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.stage-photo-wrap img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  display: block;
+}
+
+.stage-nav-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.stage-nav-chip {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--primary) 11%, var(--surface-2));
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* Checklist Visual Hero Banner + Weight */
+.chk-hero-card {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.chk-hero-img {
+  width: 100%;
+  height: 100%;
+  min-height: 130px;
+  max-height: 165px;
+  object-fit: cover;
+  display: block;
+}
+
+.chk-hero-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.chk-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.chk-cat-head h3 {
+  margin: 0 !important;
+}
+
+.chk-kg-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.chk-add-kg {
+  width: 72px !important;
+  flex: 0 0 72px !important;
+}
+
+@media (max-width: 960px) {
+  .ov-grid-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chk-hero-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chk-hero-img {
+    max-height: 170px;
+  }
+}
+
+@media print {
+  .rb-hero.has-cover {
+    background: #f8f8f5 !important;
+    color: #111111 !important;
+  }
+  .rb-hero.has-cover .rb-hero-kicker,
+  .rb-hero.has-cover .rb-hero-desc,
+  .rb-hero.has-cover .rb-kpi,
+  .rb-hero.has-cover .rb-kpi-lbl {
+    color: #111111 !important;
+    background: #ffffff !important;
+  }
+  #panelOverview {
+    display: block !important;
+  }
+}
