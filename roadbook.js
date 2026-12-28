@@ -364,10 +364,48 @@
     return { lat: clampLat(normYToLat(ny)), lon };
   }
 
-  function getCssToken(name, fallback) {
-    const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return val || fallback;
+  const MAP_PALETTE = {
+    light: {
+      ocean: '#d8e5e6',
+      land: '#eae3d3',
+      border: '#b8b19e',
+      grid: 'rgba(26, 36, 31, 0.07)',
+      label: 'rgba(26, 36, 31, 0.48)',
+      primary: '#1d4b3a',
+      warm: '#c45b28',
+      info: '#24648c',
+      success: '#216e45',
+    },
+    dark: {
+      ocean: '#122126',
+      land: '#1e2823',
+      border: '#364b42',
+      grid: 'rgba(238, 242, 238, 0.06)',
+      label: 'rgba(238, 242, 238, 0.45)',
+      primary: '#42a67f',
+      warm: '#e6824e',
+      info: '#5aa8d6',
+      success: '#4cc382',
+    },
+  };
+
+  const MAP_LABELS = [
+    ['NORVEGIA', 61.4, 9.2],
+    ['SVEZIA', 61.5, 15.2],
+    ['DANIMARCA', 56.1, 9.6],
+    ['GERMANIA', 51.1, 10.4],
+    ['AUSTRIA', 47.4, 13.3],
+    ['ALPI', 46.3, 8.6],
+    ['ITALIA', 42.9, 12.6],
+    ['FRANCIA', 46.6, 2.5],
+    ['ISLANDA', 65.0, -18.5],
+  ];
+
+  function getMapPalette() {
+    return MAP_PALETTE[getRenderedScheme() === 'dark' ? 'dark' : 'light'];
   }
+
+  sysDarkQuery.addEventListener?.('change', requestMapDraw);
 
   function drawLiveTiles(w, h) {
     if (ui.mapLayer === 'vector') return;
@@ -414,23 +452,18 @@
   }
 
   function drawMap() {
+    const w = mapStageEl.clientWidth;
+    const h = mapStageEl.clientHeight;
+    if (!w || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = mapStageEl.clientWidth || 560;
-    const h = mapStageEl.clientHeight || 520;
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const ocean = getCssToken('--map-ocean', '#d8e5e6');
-    const land = getCssToken('--map-land', '#eae3d3');
-    const borderCol = getCssToken('--map-border', '#b8b19e');
-    const gridCol = getCssToken('--map-grid', 'rgba(0,0,0,0.06)');
-    const primary = getCssToken('--primary', '#1d4b3a');
-    const warm = getCssToken('--warm', '#c45b28');
-    const info = getCssToken('--info', '#24648c');
-    const success = getCssToken('--success', '#216e45');
+    const pal = getMapPalette();
+    const { ocean, land, border: borderCol, grid: gridCol, label: labelCol, primary, warm, info, success } = pal;
 
     ctx.fillStyle = ocean;
     ctx.fillRect(0, 0, w, h);
@@ -467,6 +500,18 @@
         }
         ctx.fill();
         ctx.stroke();
+      }
+
+      // Subtle country labels
+      ctx.fillStyle = labelCol;
+      ctx.font = '600 10px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (const [txt, la, lo] of MAP_LABELS) {
+        const [sx, sy] = latLonToScreen(la, lo);
+        if (sx > 24 && sx < w - 24 && sy > 16 && sy < h - 16) {
+          ctx.fillText(txt, sx, sy);
+        }
       }
     } else {
       drawLiveTiles(w, h);
