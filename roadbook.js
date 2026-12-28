@@ -22,8 +22,8 @@
     return [
       {
         id: 'rb-scandinavia-inverno-30gg',
-        schemaRev: 6,
-        coverImg: './img/rb-hero-aurora.jpg',
+        schemaRev: 7,
+        coverImg: './img/rb-hero-aurora.jpg?v=3',
         name: 'Norvegia Artica 30gg · Aurora, Ramponi & Fiordi (20 Feb → 21 Mar)',
         subtitle: 'Spedizione di 30 giorni da Cassino (03043) in Duster +5 cm · no FAP/EGR · JB Space + Falcon + 2kW a 95–100 km/h: focus puro su Norvegia Artica & Aurora (Preikestolen, Flåm, Dovrefjell, Lofoten, Vesterålen, Senja, Kvaløya, Lyngen Alps + Abisko Blue Hole) — niente Finlandia e rientro flessibile (veloce via Svezia/Danimarca oppure variante opzionale Polonia/Auschwitz).',
         season: '20 Febbraio – 21 Marzo (Picco Aurora Artica)',
@@ -35,10 +35,10 @@
         crew: 1,
         chapters: [
           { title: 'Alpi & Fiordi del Sud', range: [1, 6], img: './img/rb-fjords-preikestolen.jpg', desc: 'Uscita diretta dall’Italia, Lago Eibsee, traghetto Hirtshals→Kristiansand, Preikestolen con ramponi e Flåm.' },
-          { title: 'Dovrefjell & Circolo Polare', range: [7, 10], img: './img/rb-camp-bivouac.jpg', desc: 'Buoi Muschiati nella tundra di Snøhetta, salita rapida E6 (-110 €) fino a Bodø e traversata Lofoten.' },
+          { title: 'Dovrefjell & Circolo Polare', range: [7, 10], img: './img/rb-camp-bivouac.jpg?v=3', desc: 'Buoi Muschiati nella tundra di Snøhetta, salita rapida E6 (-110 €) fino a Bodø e traversata Lofoten.' },
           { title: 'Isole Lofoten & Vesterålen', range: [11, 15], img: './img/rb-lofoten-peaks.jpg', desc: 'Reinebringen, Ryten & Kvalvika, Uttakleiv Beach, cresta sull’oceano Måtinden e prime 5 notti di Aurora.' },
           { title: 'Senja, Kvaløya & Lyngen Alps', range: [16, 22], img: './img/rb-lyngen-glacier.jpg', desc: 'Alba su Hesten & Segla, Husfjellet, Sommarøy, Ersfjordbotn e alpinismo fast & light sui ghiacciai di Lyngen.' },
-          { title: 'Abisko Blue Hole & Rientro', range: [23, 30], img: './img/rb-hero-aurora.jpg', desc: 'Cieli limpidi di Abisko/Nuolja, pista sul Baltico ghiacciato a Luleå, High Coast e rientro a Cassino.' },
+          { title: 'Abisko Blue Hole & Rientro', range: [23, 30], img: './img/rb-hero-aurora.jpg?v=3', desc: 'Cieli limpidi di Abisko/Nuolja, pista sul Baltico ghiacciato a Luleå, High Coast e rientro a Cassino.' },
         ],
         stages: [
           {
@@ -46,6 +46,7 @@
             from: 'Cassino (03043)', to: 'Garmisch / Lago Eibsee (DE)',
             lat: 47.4566, lon: 10.9734, km: 860, hours: '9h 15m',
             surface: 'road', status: 'planned', tollEur: 76, stayEur: 10,
+            photo: './img/duster-profile.jpg',
             sleep: 'Area sosta alpina fuori centro Garmisch / Eibsee (evita Umweltzone!)',
             notes: 'PARTENZA CON SOLO 22–25 KG DI CAMBUSA SECCA + 5 L ACQUA. Sabato zero TIR! Mantieni 95–100 km/h (~7,3 L/100km). Se non arrivi a Innsbruck col pieno, metti solo 15 L a Bolzano e fai PIENO A RASO in Austria fuori autostrada (~1,55 €/L)!',
           },
@@ -95,7 +96,7 @@
             from: 'Dovrefjell / Hjerkinn', to: 'Trondheim periferia (NO)',
             lat: 63.4305, lon: 10.3951, km: 165, hours: '3h 30m neve + 2h 15m guida',
             surface: 'trek', status: 'planned', tollEur: 0, stayEur: 10,
-            photo: './img/rb-camp-bivouac.jpg',
+            photo: './img/rb-camp-bivouac.jpg?v=3',
             sleep: 'Bivacco gratuito fuori centro Trondheim (doccia calda + sauna in piscina comunale 7 €!)',
             notes: 'CORSA / CIASPOLE 6 (12 km): safari invernale sull’altopiano di Snøhetta tra i Buoi Muschiati selvatici (distanza min. 200 m!). A Trondheim: SPESA FRESCA #3 al Kiwi/Rema 1000 (40 €) + doccia e sauna in piscina pubblica.',
           },
@@ -161,7 +162,7 @@
             from: 'Andenes (Vesterålen)', to: 'Ersfjordstranda, Senja (NO)',
             lat: 69.4865, lon: 17.3924, km: 265, hours: '4h 15m guida + 1h corsa',
             surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
-            photo: './img/rb-hero-aurora.jpg',
+            photo: './img/rb-hero-aurora.jpg?v=3',
             sleep: 'Spiaggia bianca di Ersfjordstranda sotto i Denti del Diavolo (Okshornan + Aurora!)',
             notes: 'Ingresso invernale a Senja dal ponte di Finnsnes (strada 86+862 aperta H24). CORSA 14 (8 km): lungomare artico e promontorio di Tungeneset al tramonto rosa, poi notte Aurora sotto i Denti del Diavolo!',
           },
@@ -1354,7 +1355,7 @@
     const rb = getActiveRb();
     const m = computeMetrics(rb);
     const heroEl = document.getElementById('rbHero');
-    const cover = rb.coverImg || './img/rb-hero-aurora.jpg';
+    const cover = rb.coverImg || './img/rb-hero-aurora.jpg?v=3';
     if (heroEl && cover) {
       heroEl.classList.add('has-cover');
       heroEl.style.setProperty('--hero-img', `url("${cover}")`);
@@ -1406,11 +1407,11 @@
     const sorted = [...rb.stages].toSorted((a, b) => a.day - b.day);
     const m = computeMetrics(rb);
     const fallbackImgs = [
-      './img/rb-fjords-preikestolen.jpg',
-      './img/rb-camp-bivouac.jpg',
+      './img/duster-profile.jpg',
+      './img/rb-camp-bivouac.jpg?v=3',
       './img/rb-lofoten-peaks.jpg',
       './img/rb-lyngen-glacier.jpg',
-      './img/rb-hero-aurora.jpg',
+      './img/rb-hero-aurora.jpg?v=3',
     ];
 
     // 1. Visual Chapters Grid
@@ -1545,21 +1546,28 @@
       }));
     }
 
-    // 4. Photo Moodboard Strip
+    // 4. Photo Moodboard Strip (always features real Duster photos + stage highlights)
     const strip = document.getElementById('ovPhotoStrip');
     if (strip) {
+      const seenImgs = new Set();
       const photoEntries = [];
+      const addTile = (entry) => {
+        if (seenImgs.has(entry.img)) return;
+        seenImgs.add(entry.img);
+        photoEntries.push(entry);
+      };
+      addTile({ img: './img/duster-profile.jpg', cap: 'La mia Duster 4x4 · +5 cm & JB Space', tab: 'budget' });
+      addTile({ img: './img/duster-camp-real.jpg', cap: 'Campo base reale · Falcon 270° + pareti', tab: 'checklist' });
       sorted.forEach((s) => {
-        if (s.photo) photoEntries.push({ img: s.photo, cap: `G${s.day} · ${s.to || s.title}`, stage: s });
+        if (s.photo) addTile({ img: s.photo, cap: `G${s.day} · ${s.to || s.title}`, stage: s });
       });
-      if (!photoEntries.length) {
+      if (photoEntries.length < 4) {
         fallbackImgs.forEach((img, i) => {
           const st = sorted[Math.min(sorted.length - 1, Math.floor((i * sorted.length) / fallbackImgs.length))];
-          if (st) photoEntries.push({ img, cap: `G${st.day} · ${st.to || st.title}`, stage: st });
+          if (st) addTile({ img, cap: `G${st.day} · ${st.to || st.title}`, stage: st });
         });
       }
-      // Also include gear flatlay preview linking to checklist
-      photoEntries.push({ img: './img/rb-gear-flatlay.jpg', cap: 'Checklist & Kit Fast & Light (kg)', tab: 'checklist' });
+      addTile({ img: './img/rb-gear-flatlay.jpg', cap: 'Checklist & Kit Fast & Light (kg)', tab: 'checklist' });
 
       strip.replaceChildren(...photoEntries.map((item) => {
         const tile = document.createElement('button');
