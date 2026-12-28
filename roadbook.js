@@ -6,10 +6,10 @@
   const WORLD = Array.isArray(window.WORLD_ATLAS_DATA) ? window.WORLD_ATLAS_DATA : [];
 
   const SURFACE_META = {
-    road: { label: 'Asfalto / Panoramica', cls: '', color: '#1d4b3a' },
+    road: { label: 'Asfalto / Trasferimento', cls: '', color: '#1d4b3a' },
     offroad: { label: 'Sterrato / 4x4', cls: 'badge-offroad', color: '#c45b28' },
     ferry: { label: 'Traghetto + Strada', cls: 'badge-ferry', color: '#24648c' },
-    trek: { label: 'Trekking / Sosta', cls: 'badge-trek', color: '#216e45' },
+    trek: { label: 'Fast & Light / Ramponi', cls: 'badge-trek', color: '#216e45' },
   };
 
   const STATUS_META = {
@@ -21,8 +21,282 @@
   function makeDefaultRoadbooks() {
     return [
       {
+        id: 'rb-scandinavia-30gg',
+        name: 'Gran Giro Scandinavia 30gg · Ramponi & Aurora (Cassino 03043)',
+        subtitle: 'Anello antiorario di 30 giorni (22 Settembre → 21 Ottobre, 2 stipendi il 21) con partenza e rientro a Cassino (03043) in Dacia Duster 4x4 1.5 dCi: salita veloce in Svezia → Abisko (Blue Hole Aurora) → Lyngen Alps → Senja → Stetind → Lofoten → Fv17 Kystriksveien → Strada Atlantica → Aursjøvegen 4x4 → Galdhøpiggen 2.469 m → Bergen → Preikestolen.',
+        season: '22 Settembre – 21 Ottobre (Equinozio Aurora)',
+        startDate: '2027-09-22',
+        vehicle: 'Dacia Duster 4x4 1.5 dCi (280k km · 115 km/h autostrada)',
+        consumptionL100: 7.5,
+        fuelPriceEur: 1.90,
+        foodPerDayEur: 30,
+        crew: 1,
+        stages: [
+          {
+            id: 'sc-01', day: 1, date: '2027-09-22', title: 'Cassino (03043) → Passo del Brennero → Rosenheim (DE)',
+            from: 'Cassino (03043)', to: 'Rosenheim / Baviera sud (DE)',
+            lat: 47.8561, lon: 12.1289, km: 860, hours: '8h 45m',
+            surface: 'road', status: 'planned', tollEur: 76, stayEur: 15,
+            sleep: 'Area sosta camper Rosenheim / Chiemsee (DE)',
+            notes: 'Partenza il giorno dopo lo stipendio del 21! Tieni 110–115 km/h in autostrada (~14 km/L invece di 10 km/L a 140 km/h). Vignetta Austria 10 gg (12 €) + Brennero (12 €) + A1/A22 (52 €). Fai pieno gasolio in Austria prima di entrare in Germania.',
+          },
+          {
+            id: 'sc-02', day: 2, date: '2027-09-23', title: 'Baviera → Amburgo → Puttgarden → Rødby → Ponte Øresund → Malmö',
+            from: 'Rosenheim (DE)', to: 'Malmö / Svezia sud (SE)',
+            lat: 55.6050, lon: 13.0038, km: 920, hours: '9h 30m (incl. nave 45m)',
+            surface: 'ferry', status: 'planned', tollEur: 130, stayEur: 0,
+            sleep: 'Area sosta libera a nord di Malmö / Helsingborg (Park4Night)',
+            notes: 'Autobahn tedesca gratuita. Traghetto Scandlines Puttgarden → Rødby (45 min) + Ponte Øresund fino a Malmö. Pieno gasolio in Germania prima dell’imbarco. Nota: in Svezia il diritto di campeggio libero (Allemansrätten) vale già da subito!',
+          },
+          {
+            id: 'sc-03', day: 3, date: '2027-09-24', title: 'Malmö → Stoccolma bypass (E4) → Sundsvall (Golfo di Botnia)',
+            from: 'Malmö (SE)', to: 'Sundsvall (SE)',
+            lat: 62.3908, lon: 17.3069, km: 960, hours: '9h 45m',
+            surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Bivacco libero su lago o costa del Golfo di Botnia (Allemansrätten)',
+            notes: 'Tappa di trasferimento pura su E4 scorrevole e gratuita (110 km/h costanti, consumi ottimi). Fai qui una bella spesa supermercato svedese (ICA / Lidl): costa quasi la metà rispetto alla Norvegia!',
+          },
+          {
+            id: 'sc-04', day: 4, date: '2027-09-25', title: 'Sundsvall → Luleå → Circolo Polare Artico → Kiruna',
+            from: 'Sundsvall (SE)', to: 'Kiruna (Lapponia svedese)',
+            lat: 67.8558, lon: 20.2253, km: 860, hours: '9h 15m',
+            surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Spiazzo tranquillo nei boschi a ovest di Kiruna verso Abisko',
+            notes: 'Superi il Circolo Polare Artico (66°33’N)! Attenzione alle renne libere sulla carreggiata E10. Prima vera notte dentro l’ovale aurorale: controlla l’app Aurora / Kp index prima di dormire!',
+          },
+          {
+            id: 'sc-05', day: 5, date: '2027-09-26', title: 'Kiruna → Abisko · Fast & Light su Nuolja (1.164 m) & Slåttatjåkka',
+            from: 'Kiruna (SE)', to: 'Abisko National Park (Torneträsk)',
+            lat: 68.3495, lon: 18.8312, km: 95, hours: '1h 15m + 5h montagna',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Sponde del Lago Torneträsk / Björkliden (pieno Blue Hole Aurora!)',
+            notes: 'Fine del trasferimento veloce! Salita fast & light (~12 km, D+ 850 m) su cresta artica con vista sul Lapporten. Abisko ha il microclima più limpido d’Europa: notte dedicata all’Aurora Boreale riflessa sul lago.',
+          },
+          {
+            id: 'sc-06', day: 6, date: '2027-09-27', title: 'Abisko / Riksgränsen · Låkktatjåkka (1.404 m) Fast & Light + Aurora',
+            from: 'Abisko', to: 'Björkliden / Riksgränsen (SE)',
+            lat: 68.4270, lon: 18.1260, km: 35, hours: '40m + 6h montagna',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Altopiano di Björkliden / confine norvegese (zero luci artificiali)',
+            notes: 'Giornata piena di montagna artica (o riserva meteo Aurora): salita veloce con ramponi e piccozza leggera verso il rifugio più alto di Svezia (Låkktatjåkka 1.228 m) e cresta sovrastante. Ultimo pieno gasolio in Svezia prima della Norvegia.',
+          },
+          {
+            id: 'sc-07', day: 7, date: '2027-09-28', title: 'Abisko → Confine Norvegia → Lyngen Alps (Svensby / Lyngseidet)',
+            from: 'Riksgränsen (SE)', to: 'Lyngen Alps (NO)',
+            lat: 69.5762, lon: 20.2189, km: 225, hours: '3h 15m',
+            surface: 'ferry', status: 'planned', tollEur: 14, stayEur: 0,
+            sleep: 'Riva del Lyngenfjord (Svensby / Koppangen) davanti ai ghiacciai',
+            notes: 'Ingresso in Norvegia con vista immediata sui fiordi artici! Targa già registrata su Epass24 / FerryPay. Breve traghetto Svensby–Breivikeidet (o giro via Nordkjosbotn senza traghetto).',
+          },
+          {
+            id: 'sc-08', day: 8, date: '2027-09-29', title: 'Lyngen Alps · Kavringtinden (1.289 m) o Rørnestinden (1.041 m) Fast & Light',
+            from: 'Lyngseidet', to: 'Lyngen Alps / Lago Blåvatnet',
+            lat: 69.6805, lon: 20.1740, km: 30, hours: '35m + 5–6h alpinismo',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Bivacco in tenda al lago glaciale Blåvatnet o riva fiordo',
+            notes: 'ALPINISMO ARTICO FAST & LIGHT (1 piccozza + ramponi): partenza quasi dal livello del mare, 1.000–1.280 m D+ tra neve dura e ghiacciai sospesi sull’oceano! Controlla bollettino Varsom.no se ha nevicato.',
+          },
+          {
+            id: 'sc-09', day: 9, date: '2027-09-30', title: 'Lyngen → Tromsø (spesa) → Traghetto → Isola di Senja (Ersfjordstranda)',
+            from: 'Lyngen Alps', to: 'Ersfjordstranda, Isola di Senja (NO)',
+            lat: 69.4865, lon: 17.3924, km: 175, hours: '3h 30m (incl. nave)',
+            surface: 'ferry', status: 'planned', tollEur: 22, stayEur: 0,
+            sleep: 'Spiaggia bianca di Ersfjordstranda sotto i Denti del Diavolo (Okshornan)',
+            notes: 'Passaggio a Tromsø per rifornimento cambusa/acqua. Traghetto Brensholmen → Botnhamn (verifica orari autunnali su tromskortet.no; se fermo, giro via Finnsnes +1h15). Tramonto e notte Aurora ad Ersfjordstranda!',
+          },
+          {
+            id: 'sc-10', day: 10, date: '2027-10-01', title: 'Isola di Senja · Segla (639 m) & Hesten all’alba con ramponi',
+            from: 'Ersfjordstranda', to: 'Fjordgård / Segla (Senja)',
+            lat: 69.5072, lon: 17.5844, km: 25, hours: '30m + 4h montagna',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Ersfjordstranda o belvedere Tungeneset / Mefjordvær',
+            notes: 'Corsa/salita fast & light all’alba su Hesten (per la vista iconica sulla lama di Segla) e cresta di Segla (639 m a picco sul mare) con ramponcini/ramponi se ghiacciata. Pomeriggio relax e seconda notte di caccia all’Aurora.',
+          },
+          {
+            id: 'sc-11', day: 11, date: '2027-10-02', title: 'Isola di Senja · Breitinden (1.001 m, tetto di Senja) o Jolly Meteo',
+            from: 'Mefjordvær', to: 'Breitinden / Senja sud',
+            lat: 69.3765, lon: 17.6140, km: 35, hours: '45m + 5h montagna',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 25,
+            sleep: 'Campeggio caldo su Senja (doccia calda, bucato e ricarica batterie)',
+            notes: 'La vetta più alta di Senja (cresta aerea stupenda con 1 piccozza leggera e ramponi) — oppure giornata jolly di riposo/meteo se hai aspettato il sereno. Doccia calda e check rapido livelli Duster.',
+          },
+          {
+            id: 'sc-12', day: 12, date: '2027-10-03', title: 'Senja → Finnsnes → Narvik → Tysfjord / Stetind (1.392 m)',
+            from: 'Senja', to: 'Tysfjord / Base di Stetind (NO)',
+            lat: 68.1650, lon: 16.5930, km: 245, hours: '3h 45m',
+            surface: 'road', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Bivacco libero in riva al Tysfjord esattamente sotto la parete di Stetind',
+            notes: 'Scendi verso sud attraverso i fiordi di Narvik fino all’obelisco di granito più iconico di Norvegia: Stetind (1.392 m). Notte silenziosa sotto la parete.',
+          },
+          {
+            id: 'sc-13', day: 13, date: '2027-10-04', title: 'Stetind (Halls Fortopp 1.314 m Fast & Light) → Svolvær (Lofoten)',
+            from: 'Stetind / Tysfjord', to: 'Svolvær, Isole Lofoten (NO)',
+            lat: 68.2342, lon: 14.5683, km: 195, hours: '5h montagna + 3h guida',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Spiazzo vista fiordo vicino Svolvær / Kabelvåg (Lofoten)',
+            notes: 'Mattina: salita fast & light (~1.250 m D+) fino alla spalla panoramica Halls Fortopp (1.314 m; la cresta finale di vetta richiede corda). Pomeriggio: ingresso trionfale alle Lofoten lungo la E10!',
+          },
+          {
+            id: 'sc-14', day: 14, date: '2027-10-05', title: 'Lofoten Nord · Henningsvær → Himmeltindan (931 m) → Uttakleiv Beach',
+            from: 'Svolvær', to: 'Uttakleiv / Haukland Beach (Lofoten)',
+            lat: 68.2108, lon: 13.5210, km: 95, hours: '1h 50m + 4h montagna',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Uttakleiv Beach / Haukland Beach (spot Aurora #1 delle Lofoten!)',
+            notes: 'Sosta veloce al villaggio su scogli di Henningsvær, poi salita fast & light su Himmeltindan (931 m) partendo direttamente dalla spiaggia bianca di Haukland. Notte sul mare ad Uttakleiv.',
+          },
+          {
+            id: 'sc-15', day: 15, date: '2027-10-06', title: 'Lofoten Centro · Fredvang → Ryten (543 m) & Kvalvika Beach',
+            from: 'Uttakleiv', to: 'Fredvang / Ramberg (Lofoten)',
+            lat: 68.0846, lon: 13.1066, km: 55, hours: '1h 10m + 4h montagna',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 0,
+            sleep: 'Bivacco in tenda sopra Kvalvika Beach o Duster a Ramberg/Flakstad',
+            notes: 'I ponti panoramici di Fredvang e salita fast & light con ramponcini su Ryten (543 m) affacciato sulla spiaggia selvaggia di Kvalvika. Se il meteo è limpido, bivacco in tenda in cresta sotto l’Aurora!',
+          },
+          {
+            id: 'sc-16', day: 16, date: '2027-10-07', title: 'Lofoten Sud · Hermannsdalstinden (1.029 m) o Reinebringen & Å',
+            from: 'Ramberg', to: 'Reine / Moskenes (Lofoten)',
+            lat: 67.9325, lon: 13.0886, km: 45, hours: '1h 00m + 6h montagna',
+            surface: 'trek', status: 'planned', tollEur: 0, stayEur: 25,
+            sleep: 'Moskenes Camping (doccia calda prima del traghetto)',
+            notes: 'Grande classica fast & light sul tetto di Moskenesøya (Hermannsdalstinden 1.029 m) oppure cresta di Reinebringen con vista sui rorbuer rossi di Reine e villaggio di Å.',
+          },
+          {
+            id: 'sc-17', day: 17, date: '2027-10-08', title: 'Lofoten Jolly Meteo + Traghetto serale Moskenes → Bodø',
+            from: 'Moskenes (Lofoten)', to: 'Bodø (NO)',
+            lat: 67.2804, lon: 14.4049, km: 20, hours: '30m + 3h 30m nave',
+            surface: 'ferry', status: 'planned', tollEur: 95, stayEur: 0,
+            sleep: 'Area sosta tranquilla appena a sud di Bodø verso Saltstraumen',
+            notes: 'Mattina/pomeriggio di margine alle Lofoten (per meteo o ultimo trekking). Prenota il traghetto Torghatten Nord Moskenes → Bodø (3h30 sul Vestfjorden) con anticipo!',
+          },
+          {
+            id: 'sc-18', day: 18, date: '2027-10-09', title: 'Bodø → Saltstraumen → Kystriksveien (Fv17) → Svartisen → Kilboghamn',
+            from: 'Bodø', to: 'Kilboghamn (Fv17 · Circolo Polare)',
+            lat: 66.4892, lon: 13.2269, km: 215, hours: '4h 30m (incl. 2 traghetti)',
+            surface: 'ferry', status: 'planned', tollEur: 36, stayEur: 0,
+            sleep: 'Bivacco libero panoramico lungo la Fv17 vista ghiacciaio/fiordi',
+            notes: 'Inizia la leggendaria Fv17 Kystriksveien (la strada costiera più bella del mondo)! Vortici di marea di Saltstraumen, vista sul ghiacciaio Svartisen e riattraversamento del Circolo Polare Artico sul traghetto Jektvik–Kilboghamn.',
+          },
+          {
+            id: 'sc-19', day: 19, date: '2027-10-10', title: 'Fv17 · Kilboghamn → Monti Sette Sorelle → Brønnøysund (Torghatten)',
+            from: 'Kilboghamn', to: 'Brønnøysund / Torghatten (Fv17)',
+            lat: 65.3987, lon: 12.0894, km: 235, hours: '4h 50m (incl. 2 traghetti)',
+            surface: 'ferry', status: 'planned', tollEur: 38, stayEur: 0,
+            sleep: 'Area panoramica sotto la montagna forata di Torghatten',
+            notes: 'Seconda tappa sulla Fv17: se hai gambe fresche, salita veloce di 2h30 su una delle cime delle Sette Sorelle (Syv Søstre, 1.000 m dal mare!) a Sandnessjøen, poi tramonto a Torghatten.',
+          },
+          {
+            id: 'sc-20', day: 20, date: '2027-10-11', title: 'Fv17 · Brønnøysund → Steinkjer → Trondheim',
+            from: 'Brønnøysund', to: 'Trondheim (NO)',
+            lat: 63.4305, lon: 10.3951, km: 355, hours: '5h 40m (incl. 2 traghetti)',
+            surface: 'ferry', status: 'planned', tollEur: 34, stayEur: 25,
+            sleep: 'Area camper / Campeggio Trondheim (doccia calda, lavatrice e spesa)',
+            notes: 'Ultimi due traghetti della Fv17 e arrivo nella vivace Trondheim (case su palafitte di Bakklandet e cattedrale di Nidaros). Ottima tappa tecnica per ricaricare scorte e fare bucato.',
+          },
+          {
+            id: 'sc-21', day: 21, date: '2027-10-12', title: 'Trondheim → Kristiansund → Atlanterhavsveien (Strada Atlantica) → Molde',
+            from: 'Trondheim', to: 'Averøy / Molde (NO)',
+            lat: 63.0169, lon: 7.3490, km: 245, hours: '4h 15m',
+            surface: 'ferry', status: 'planned', tollEur: 18, stayEur: 0,
+            sleep: 'Spiazzo sull’oceano presso Eldhusøya / Strada Atlantica',
+            notes: 'Traghetto Halsa–Kanestraum, poi la celebre Strada Atlantica (Atlanterhavsveien) con il ponte curvo Storseisundet sospeso sulle onde d’ottobre!',
+          },
+          {
+            id: 'sc-22', day: 22, date: '2027-10-13', title: 'Molde → Aursjøvegen (70 km pista 4x4!) → Åndalsnes / Romsdalen',
+            from: 'Molde / Sunndalsøra', to: 'Åndalsnes / Trollveggen (NO)',
+            lat: 62.5675, lon: 7.6871, km: 220, hours: '4h 45m',
+            surface: 'offroad', status: 'planned', tollEur: 15, stayEur: 0,
+            sleep: 'Bivacco libero nella valle Romsdalen sotto la parete Trollveggen',
+            notes: 'PERLA OFF-ROAD: pista gravel alpina Aursjøvegen (70 km tra canyon, cascata Mardalsfossen e tunnel scavati nella roccia). Controlla apertura autunnale su vegvesen.no (in caso di chiusura neve, passaggio diretto via E136 lungo il fiordo!).',
+          },
+          {
+            id: 'sc-23', day: 23, date: '2027-10-14', title: 'Åndalsnes → Trollstigen → Geirangerfjord → Gamle Strynefjellsvegen → Lom',
+            from: 'Åndalsnes', to: 'Lom / Jotunheimen (NO)',
+            lat: 61.8380, lon: 8.5681, km: 195, hours: '4h 20m',
+            surface: 'offroad', status: 'planned', tollEur: 18, stayEur: 0,
+            sleep: 'Spiazzo tranquillo lungo la valle Visdalen verso Spiterstulen',
+            notes: 'Giornata di grandi passi: Trollstigen → traghetto Linge–Eidsdal → Geirangerfjord → sterrata storica Gamle Strynefjellsvegen (27 km) fino a Lom. (Se a metà ottobre Trollstigen o Fv258 fossero chiuse per neve, alternativa asfaltata aperta tutto l’anno: E136 + Rv15!)',
+          },
+          {
+            id: 'sc-24', day: 24, date: '2027-10-15', title: 'Jotunheimen · Galdhøpiggen (2.469 m, tetto Scandinavia) da Spiterstulen',
+            from: 'Lom / Visdalen', to: 'Spiterstulen → Galdhøpiggen 2.469 m',
+            lat: 61.6365, lon: 8.3125, km: 40, hours: '1h guida + 6h alpinismo',
+            surface: 'trek', status: 'planned', tollEur: 12, stayEur: 0,
+            sleep: 'Bivacco in quota presso Spiterstulen o passo Sognefjellet (1.434 m)',
+            notes: 'GRANDE SALITA FAST & LIGHT (1 piccozza + ramponi): da Spiterstulen sali al tetto della Scandinavia (2.469 m · 1.360 m D+) su cresta nevosa pulita SENZA crepacci, ideale in solitaria! (Evita la via da Juvasshytta se sei da solo.)',
+          },
+          {
+            id: 'sc-25', day: 25, date: '2027-10-16', title: 'Lom → Sognefjellet (1.434 m) → Aurlandsfjellet (Snow Road) → Flåm',
+            from: 'Lom / Jotunheimen', to: 'Flåm / Aurlandsfjord (NO)',
+            lat: 60.8638, lon: 7.1140, km: 225, hours: '4h 30m',
+            surface: 'ferry', status: 'planned', tollEur: 16, stayEur: 0,
+            sleep: 'Balcone panoramico Aurlandsfjellet / Stegastein o valle di Flåm',
+            notes: 'Sognefjellet (passo più alto del Nord Europa), traghetto Mannheller–Fodnes, chiesa in legno di Borgund e Snow Road Fv243 sopra il tunnel di Lærdal (in caso di neve sul passo c’è sempre il tunnel da 24,5 km aperto H24).',
+          },
+          {
+            id: 'sc-26', day: 26, date: '2027-10-17', title: 'Flåm → Bergen (Bryggen) → Hardangerfjord → Odda',
+            from: 'Flåm', to: 'Odda (Hardangerfjord)',
+            lat: 60.0691, lon: 6.5456, km: 295, hours: '5h 00m',
+            surface: 'road', status: 'planned', tollEur: 18, stayEur: 25,
+            sleep: 'Odda Camping (ultima doccia calda e preparazione rientro)',
+            notes: 'Mattina a Bergen (molo storico Bryggen e mercato del pesce), poi rientro lungo la riva nord dell’Hardangerfjord, cascata Steinsdalsfossen e ponte Hardangerbrua fino a Odda.',
+          },
+          {
+            id: 'sc-27', day: 27, date: '2027-10-18', title: 'Odda → Ryfylke (Rv13) → Låtefossen → Preikestolen (604 m)',
+            from: 'Odda', to: 'Preikestolen Basecamp (NO)',
+            lat: 58.9864, lon: 6.1904, km: 225, hours: '4h 30m + 2h30 trek',
+            surface: 'ferry', status: 'planned', tollEur: 41, stayEur: 0,
+            sleep: 'Bivacco libero nei boschi vicino Jørpeland / Ryfylke',
+            notes: 'Cascata Låtefossen, National Scenic Route Ryfylke (Rv13) + traghetto Nesvik–Hjelmeland (16 €). Parcheggio Preikestolen (25 €) e salita pomeridiana sul pulpito di roccia a picco sul Lysefjord (ad ottobre quasi deserto!).',
+          },
+          {
+            id: 'sc-28', day: 28, date: '2027-10-19', title: 'Preikestolen → Kristiansand → Traghetto Hirtshals → Flensburg (DE)',
+            from: 'Preikestolen (NO)', to: 'Flensburg (DE)',
+            lat: 54.7937, lon: 9.4469, km: 495, hours: '5h 30m + 2h 15m nave',
+            surface: 'ferry', status: 'planned', tollEur: 135, stayEur: 0,
+            sleep: 'Area sosta confine Danimarca–Germania (Flensburg)',
+            notes: 'Trasferimento mattutino fino al porto di Kristiansand, imbarco Fjord Line / Color Line verso Hirtshals (2h15, prenota prima!) e discesa nello Jutland fino al confine tedesco.',
+          },
+          {
+            id: 'sc-29', day: 29, date: '2027-10-20', title: 'Flensburg (DE) → Amburgo → Monaco → Innsbruck (AT)',
+            from: 'Flensburg (DE)', to: 'Innsbruck / Tirolo (AT)',
+            lat: 47.2692, lon: 11.4041, km: 940, hours: '9h 30m',
+            surface: 'road', status: 'planned', tollEur: 0, stayEur: 15,
+            sleep: 'Area camper Tirolo / Brennero (AT)',
+            notes: 'Grande tappa di rientro sulla Autobahn tedesca a 110–115 km/h costanti. Fai il pieno gasolio in Austria (risparmi rispetto all’Italia) e controlla la vignetta austriaca per il rientro.',
+          },
+          {
+            id: 'sc-30', day: 30, date: '2027-10-21', title: 'Innsbruck → Passo del Brennero → Rientro a Cassino (03043)!',
+            from: 'Innsbruck (AT)', to: 'Cassino (03043)',
+            lat: 41.4900, lon: 13.8300, km: 840, hours: '8h 30m',
+            surface: 'road', status: 'planned', tollEur: 66, stayEur: 0,
+            sleep: 'Casa — Cassino 03043! (Entra il 2° stipendio del 21 ottobre)',
+            notes: 'Ultimo giorno: Brennero (12 €) + A22/A1 (54 €) fino a casa a Cassino 03043! 9.400 km totali, 6 paesi, Alpi Artiche + Aurora + Fiordi: importa subito le tracce FIT e le foto dentro Diario Viandante!',
+          },
+        ],
+        checklist: [
+          { id: 'sc-c1', cat: 'Dacia Duster 4x4 & Meccanica', text: 'Tagliando completo prima dei 9.400 km (olio, filtri gasolio/aria, pastiglie freno, controllo cinghie)', done: false },
+          { id: 'sc-c2', cat: 'Dacia Duster 4x4 & Meccanica', text: 'Gomme invernali M+S / 3PMSF o A/T invernali + catene da neve montabili su 4x4 + compressore 12V', done: false },
+          { id: 'sc-c3', cat: 'Dacia Duster 4x4 & Meccanica', text: 'Antigelo radiatore a -35°C, liquido lavavetri invernale -20°C, controllo batteria a freddo', done: false },
+          { id: 'sc-c4', cat: 'Dacia Duster 4x4 & Meccanica', text: 'Strops, grilli, cavi avviamento, fusibili/lampadine scorta, 1L olio motore e tanica 10L (vuota sui traghetti!)', done: false },
+          { id: 'sc-c5', cat: 'Alpinismo Fast & Light (Ramponi & Piccozza)', text: 'Ramponi 12 punte + ramponcini leggeri da trail running (per Segla, Ryten, sentieri ghiacciati)', done: false },
+          { id: 'sc-c6', cat: 'Alpinismo Fast & Light (Ramponi & Piccozza)', text: '1 piccozza leggera alpinismo (es. Petzl Ride/Gully 240–300g) + zaino fast & light 20L', done: false },
+          { id: 'sc-c7', cat: 'Alpinismo Fast & Light (Ramponi & Piccozza)', text: 'Scarponi ramponabili leggeri + scarpe trail GTX + ghette + bastoncini telescopici', done: false },
+          { id: 'sc-c8', cat: 'Alpinismo Fast & Light (Ramponi & Piccozza)', text: 'Guscio Gore-Tex, piumino caldo da sosta, 2 paia guanti impermeabili, frontale potente + batterie di scorta', done: false },
+          { id: 'sc-c9', cat: 'Campeggio & Bivacco (Allemannsretten)', text: 'Tenda 4 stagioni antivento (o allestimento letto interno Duster ben isolato) + materassino R-value >= 4.5', done: false },
+          { id: 'sc-c10', cat: 'Campeggio & Bivacco (Allemannsretten)', text: 'Sacco a pelo comfort -5°C / -10°C (in ottobre ad Abisko e Jotunheimen si va sotto zero di notte!)', done: false },
+          { id: 'sc-c11', cat: 'Campeggio & Bivacco (Allemannsretten)', text: 'Fornello, bombole gas invernali (propano/isobutano), moka, pentolino, thermos 1L e tanica acqua 15L', done: false },
+          { id: 'sc-c12', cat: 'Campeggio & Bivacco (Allemannsretten)', text: 'Scorta cambusa fatta in Italia/Svezia (pasta, tonno, legumi, avena, frutta secca) per risparmiare 300+ €', done: false },
+          { id: 'sc-c13', cat: 'Documenti, AutoPASS & Traghetti', text: 'Registrazione targa su Epass24 / AutoPASS + FerryPay per traghetti Fv17 e pedaggi automatici', done: false },
+          { id: 'sc-c14', cat: 'Documenti, AutoPASS & Traghetti', text: 'Prenotazione traghetti: Puttgarden–Rødby, Moskenes–Bodø (Lofoten) e Kristiansand–Hirtshals', done: false },
+          { id: 'sc-c15', cat: 'Documenti, AutoPASS & Traghetti', text: 'Vignetta Austria ASFINAG (andata + ritorno) + Carta Verde + 2 carte senza commissioni SEK/NOK', done: false },
+          { id: 'sc-c16', cat: 'Documenti, AutoPASS & Traghetti', text: 'App installate: Vegvesen Trafikk (passi aperti), Varsom (valanghe), Park4Night, Yr.no (meteo), My Aurora Forecast', done: false },
+          { id: 'sc-c17', cat: 'Trekking, Foto & Sicurezza', text: 'Treppiede leggero + obiettivo luminoso (f/1.8–f/2.8) per fotografare l’Aurora Boreale + powerbank 20.000 mAh', done: false },
+          { id: 'sc-c18', cat: 'Trekking, Foto & Sicurezza', text: 'Orologio Garmin + GPX esportato da Roadbook Studio su OsmAnd offline + kit pronto soccorso + coperta termica', done: false },
+        ],
+      },
+      {
         id: 'rb-norvegia-4x4',
-        name: 'Norvegia 4x4 — Fiordi, Preikestolen & Strada Atlantica',
+        name: 'Norvegia 4x4 — Fiordi, Preikestolen & Strada Atlantica (16gg Estate)',
         subtitle: '16 giorni in Dacia Duster 4x4 1.5 dCi dal Centro Italia ai fiordi norvegesi: Preikestolen, Trolltunga, Bergen, Aurlandsfjellet, Sognefjellet, sterrati alpini (Gamle Strynefjellsvegen, Aursjøvegen, Peer Gynt Vegen), Geiranger, Trollstigen e Atlanterhavsveien.',
         season: 'Luglio – Agosto',
         startDate: '',
@@ -238,16 +512,21 @@
   }
 
   function loadState() {
+    const defaults = makeDefaultRoadbooks();
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.roadbooks) && parsed.roadbooks.length) {
+          if (!parsed.roadbooks.some((r) => r.id === 'rb-scandinavia-30gg')) {
+            parsed.roadbooks.unshift(defaults[0]);
+            parsed.activeId = 'rb-scandinavia-30gg';
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); } catch { /* quota */ }
+          }
           return parsed;
         }
       }
     } catch { /* fallback to defaults */ }
-    const defaults = makeDefaultRoadbooks();
     return { activeId: defaults[0].id, roadbooks: defaults };
   }
 
@@ -729,6 +1008,7 @@
   function computeMetrics(rb) {
     const days = rb.stages.length;
     const totalKm = rb.stages.reduce((s, x) => s + (Number(x.km) || 0), 0);
+    const trekStages = rb.stages.filter((x) => x.surface === 'trek').length;
     const offroadStages = rb.stages.filter((x) => x.surface === 'offroad').length;
     const ferryStages = rb.stages.filter((x) => x.surface === 'ferry').length;
     const liters = Math.round((totalKm * (Number(rb.consumptionL100) || 6.5)) / 100);
@@ -739,7 +1019,7 @@
     const totalEur = fuelEur + tollEur + stayEur + foodEur;
     const crew = Math.max(1, Number(rb.crew) || 1);
     return {
-      days, totalKm, offroadStages, ferryStages, liters, fuelEur, tollEur, stayEur, foodEur, totalEur,
+      days, totalKm, trekStages, offroadStages, ferryStages, liters, fuelEur, tollEur, stayEur, foodEur, totalEur,
       perDayEur: days ? Math.round(totalEur / days) : 0,
       perPersonEur: Math.round(totalEur / crew),
       crew,
@@ -760,8 +1040,12 @@
     document.getElementById('rbTitle').textContent = rb.name;
     document.getElementById('rbSubtitle').textContent = rb.subtitle || 'Pianifica tappe, sterrati, bivacchi, traghetti, carburante e checklist — poi esporta in GPX o stampa in PDF.';
 
+    const stageMix = m.trekStages > 0
+      ? `${m.trekStages} Fast & Light · ${m.offroadStages} 4x4 · ${m.ferryStages} traghetti`
+      : `${m.offroadStages} sterrati 4x4 · ${m.ferryStages} traghetti`;
+
     const kpis = [
-      [`${m.days} giorni`, `${m.offroadStages} sterrati 4x4 · ${m.ferryStages} traghetti`],
+      [`${m.days} giorni`, stageMix],
       [`${m.totalKm.toLocaleString('it-IT', { useGrouping: 'always' })} km`, `~${m.liters.toLocaleString('it-IT', { useGrouping: 'always' })} L (${rb.consumptionL100} L/100km)`],
       [`${m.totalEur.toLocaleString('it-IT', { useGrouping: 'always' })} €`, `~${m.perDayEur} €/giorno · Gasolio ${m.fuelEur} €`],
       [`${m.tollEur.toLocaleString('it-IT', { useGrouping: 'always' })} €`, `Traghetti/pedaggi · Pernotti ${m.stayEur} €`],
@@ -782,6 +1066,7 @@
     const listEl = document.getElementById('stageList');
     const sorted = [...rb.stages].toSorted((a, b) => a.day - b.day);
     const filtered = sorted.filter((s) => {
+      if (ui.filter === 'trek') return s.surface === 'trek';
       if (ui.filter === 'offroad') return s.surface === 'offroad';
       if (ui.filter === 'ferry') return s.surface === 'ferry';
       return true;
@@ -1297,11 +1582,13 @@
   const setFilter = (val) => {
     ui.filter = val;
     document.getElementById('btnFilterAll').setAttribute('aria-pressed', val === 'all' ? 'true' : 'false');
+    document.getElementById('btnFilterTrek')?.setAttribute('aria-pressed', val === 'trek' ? 'true' : 'false');
     document.getElementById('btnFilterOffroad').setAttribute('aria-pressed', val === 'offroad' ? 'true' : 'false');
     document.getElementById('btnFilterFerry').setAttribute('aria-pressed', val === 'ferry' ? 'true' : 'false');
     renderStages();
   };
   document.getElementById('btnFilterAll').addEventListener('click', () => setFilter('all'));
+  document.getElementById('btnFilterTrek')?.addEventListener('click', () => setFilter('trek'));
   document.getElementById('btnFilterOffroad').addEventListener('click', () => setFilter('offroad'));
   document.getElementById('btnFilterFerry').addEventListener('click', () => setFilter('ferry'));
 
@@ -1338,7 +1625,7 @@
   });
 
   document.getElementById('btnMapFit').addEventListener('click', fitMapToRoute);
-  document.getElementById('btnMapNord').addEventListener('click', () => { view.lat = 60.8; view.lon = 8.4; view.zoom = 5.2; requestMapDraw(); });
+  document.getElementById('btnMapNord').addEventListener('click', () => { view.lat = 64.2; view.lon = 15.2; view.zoom = 4.4; requestMapDraw(); });
   document.getElementById('btnMapAlps').addEventListener('click', () => { view.lat = 44.8; view.lon = 9.5; view.zoom = 5.8; requestMapDraw(); });
   document.getElementById('btnZoomIn').addEventListener('click', () => zoomAround(0.8, (canvas.clientWidth || 560) / 2, (canvas.clientHeight || 520) / 2));
   document.getElementById('btnZoomOut').addEventListener('click', () => zoomAround(-0.8, (canvas.clientWidth || 560) / 2, (canvas.clientHeight || 520) / 2));
@@ -1396,7 +1683,7 @@
     document.getElementById('backupDialog').close();
     renderAll();
     fitMapToRoute();
-    showToast('Template Norvegia 4x4 e Alpi Occidentali ripristinati!');
+    showToast('Template Scandinavia 30gg, Norvegia 4x4 e Alpi Occidentali ripristinati!');
   });
 
   // Dialog close buttons + light-dismiss fallback
